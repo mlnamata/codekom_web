@@ -67,9 +67,6 @@ Brána v budově řídí topení a čidla i bez internetu. U zámků to zálež�
 
 Úsporu energie chceme měřit. Kolik obec ušetří, napíšeme až z vlastních naměřených dat z budov.
 
-- Fotka `prezentace-topeni`. Alt text: Termostatická hlavice na radiátoru v obecním sále. Popisek: Ilustrační fotografie vytvořená umělou inteligencí.
-- Fotka `prezentace-zamek`. Alt text: Vstupní dveře obecní budovy se zámkem a klávesnicí na kód. Popisek: Ilustrační fotografie vytvořená umělou inteligencí.
-
 Co nedělá: nenahrazuje certifikované požární a zabezpečovací systémy. Zařízení do budov a jejich montáž nejsou součástí měsíční ceny. Ruční zálohu, tedy klíč a ovládání topení na místě, zajišťuje obec. Aplikace budovy v první verzi jen zobrazuje, ovládání na dálku přibude později a bude vyžadovat zvláštní oprávnění.
 
 ## AI asistent
@@ -85,47 +82,38 @@ Asistent je součástí úrovně Advance.
 
 Co nedělá: není úředník. Jeho odpověď není právní rada, rozhodnutí obce ani závazný slib. Může se splést, proto u důležitých věcí odkáže na úřad.
 
-## Senzorika, IoT a chytrá obec (živá data)
+## Co připravujeme
 
-Propojení webu a aplikace s reálným děním v obci prostřednictvím senzorických sítí LoRaWAN a NB-IoT.
+Tyhle doplňky nejsou součástí pěti modulů nahoře. Napište, který by se vám hodil, v nabídce uvedeme, jestli a kdy ho dodáme.
 
-- Environmentální senzory: zobrazení aktuální kvality ovzduší, teploty vozovky v zimě, vlhkosti půdy pro zeleň nebo stavu hladiny místního potoka s automatickým varováním při povodni.
-- Sledování komunální techniky a GPS trasy: přehledná mapa s polohou obecních sypačů, traktorů a zametacích vozů. Občan v zimě vidí, které ulice jsou protažené a kde technika zrovna pracuje.
-- Chytré parkování a doprava: informace o obsazenosti parkovišť v centru obce nebo aktuální stav obecních nabíjecích stanic pro elektromobily.
-- Živé odjezdy spojů: napojení na API dopravců s digitální odjezdovou tabulí na webu, která ukazuje reálná zpoždění autobusů a vlaků.
+### Čidla a doprava
 
-## Komunitní sdílení a lokální ekonomika
+- Hladina potoka, kvalita ovzduší, teplota vozovky a vlhkost půdy z čidel v obci (sítě LoRaWAN a NB-IoT).
+- Sypače a traktory na mapě: občan vidí, které ulice jsou protažené.
+- Volná místa na parkovištích a stav nabíjecích stanic.
+- Odjezdy autobusů a vlaků se zpožděním.
 
-Nástroje pro podporu sousedských vztahů a efektivní využití obecního majetku.
+### Sousedé
 
-- Obecní půjčovna: rezervační systém pro nářadí a vybavení, které obec půjčuje občanům. Štípačky na dřevo, stavební nářadí, elektrocentrály, party stany nebo pivní sety na oslavy.
-- Lokální tržiště a darovna: sousedský bazar, kde mohou místní nabídnout přebytky ze zahrady, zbylý stavební materiál nebo věci za odvoz.
-- Sousedská spolujízda: zabezpečená nástěnka pro občany, kteří denně dojíždějí do stejného města za prací či studiem a chtějí sdílet náklady.
-- Burza dobrovolnictví a brigád: prostor, kde obec i místní spolky poptávají pomoc se sázením stromů či úklidem lesa a občané se mohou jednoduše přihlásit.
+- Půjčovna obecního nářadí: štípačka, elektrocentrála, party stan nebo pivní set.
+- Bazar a darovna pro přebytky ze zahrady a věci za odvoz.
+- Spolujízda do práce a do školy.
+- Brigády: obec nebo spolek napíše, kde potřebuje pomoc, a lidé se přihlásí.
+- Body za nahlášenou závadu, včas zaplacený poplatek nebo brigádu, například na vstup na koupaliště.
 
-## Pokročilá správa majetku a infrastruktury
+### Obecní majetek
 
-Přehledná evidence obecního fondu a moderní energetika.
+- Obecní byty: pořadník, žádosti a parcely k prodeji.
+- Výroba elektřiny z obecní fotovoltaiky pro energetické společenství.
+- Pasport hřbitova s upozorněním na konec nájmu hrobu.
 
-- Obecní nemovitosti a byty: agenda bydlení, pořadníky na obecní byty, žádosti o startovací bydlení a evidence volných parcel k prodeji.
-- Komunitní energetika: přehledný panel pro energetické komunity. Občané vidí aktuální výrobu z obecních fotovoltaik na střeše školy a mohou odebírat přebytky elektřiny.
-- Hřbitov a digitální pasport: digitální pasport hrobových míst s notifikacemi před vypršením nájemní smlouvy nebo možností virtuální piety u významných rodáků obce.
+### Bezpečí a zastupitelé
 
-## Bezpečnost a krizové situace
-
-Praktické nástroje pro ochranu zdraví, majetku a rychlou pomoc v nouzi.
-
-- Ztráty a nálezy: evidence nalezených věcí a registr odchycených zvířat s fotografií, místem nálezu a kontaktem na smluvní útulek.
-- AED a první pomoc: interaktivní mapa s přesným umístěním automatických externích defibrilátorů v obci včetně informace, zda je daná budova zrovna otevřená.
-- Webkamery: dodáme a zapojíme webkamery na obecní budovy. Snímek návsi, sněhu na silnici nebo hladiny potoka je na webu obce a v řídicím panelu. Obličeje a registrační značky se před zveřejněním rozmažou. Zařízení jsou v [katalogu](/katalog).
-
-## Zákulisní portály a zapojení občanů
-
-Nástroje pro vedení obce, aktivní občany i vývojáře.
-
-- Zastupitelský portál: neveřejná sekce pro radní a zastupitele s podklady k jednání, diskuzemi k projektům a historií hlasování.
-- Občanské body a odměny: systém oceňující aktivní občany. Za nahlášení závady, včasnou platbu poplatků nebo účast na brigádě získá občan výhody, například volný vstup na koupaliště.
-- Developer portál a webhooky: otevřená data obce přes bezpečné rozhraní pro napojení do systémů chytrých domácností nebo lokálních aplikací.
+- Webkamery na obecních budovách. Obličeje a registrační značky se před zveřejněním rozmažou. Zařízení jsou v [katalogu](/katalog).
+- Mapa defibrilátorů (AED) i s tím, jestli je budova zrovna otevřená.
+- Ztráty a nálezy včetně odchycených zvířat.
+- Neveřejná část pro zastupitele: podklady k jednání, diskuze a historie hlasování.
+- Otevřená data obce přes API pro vývojáře.
 
 ## Co neděláme s daty obce
 

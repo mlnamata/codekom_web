@@ -82,7 +82,7 @@ export const SOUCASTKY_CHYTRA_OBEC: SoucastkaKatalogu[] = [
     jednotka: 'ks',
     kategorie: 'Hlídání energií',
     popis: 'Impulzní snímač pro měřidla v obecních objektech s baterií a dálkovým přenosem.',
-    prinos: 'Průběžný přehled o spotřebě a okamžité upozornění na havárii potrubí nebo protékající vodu v obecní budově.',
+    prinos: 'Obec vidí spotřebu po budovách a hned se dozví o prasklém potrubí nebo protékající vodě.',
   },
   {
     klic: 'cidlo-hladiny',
@@ -109,7 +109,7 @@ export const SOUCASTKY_CHYTRA_OBEC: SoucastkaKatalogu[] = [
     jednotka: 'ks',
     kategorie: 'Veřejný prostor 24/7',
     popis: 'Odolný venkovní e-ink nebo dotykový panel s nízkou spotřebou chráněný proti vandalismu a počasí.',
-    prinos: 'Zajišťuje nepřetržitý přístup k vyvěšeným dokumentům a zprávám přímo před budovou úřadu pro všechny občany.',
+    prinos: 'Vyvěšené dokumenty si lidé přečtou před úřadem i v noci.',
   },
   // Zařízení z prompty/04-iot-budovy.md (codecom), poznámky [OVĚŘIT] převzaté odtud.
   { klic: 'danfoss-ally', nazev: 'Danfoss Ally, termostatická hlavice', jednotka: 'ks', kategorie: 'Úspora vytápění', popis: 'Hlavice na radiátor řízená bránou v budově podle plánu.', prinos: 'Při ztrátě spojení drží nastavenou teplotu.', standard: 'Zigbee, přímo k bráně bez Ally Gateway', bezInternetu: 'ano', poznamka: 'Funkce otevřeného okna a předehřevu v hlavici [OVĚŘIT]. Chování přes ZHA [OVĚŘIT].' },
@@ -191,7 +191,7 @@ export const DOPLNKOVE_SLUZBY = [
   {
     nazev: 'Prezenční školení na obecním úřadě',
     cena: 'od 3 500 Kč za půlden',
-    popis: 'Praktický workshop pro starostu, účetní, zastupitele a redaktory místních spolků přímo u vás na úřadě.',
+    popis: 'Půl dne u vás na úřadě se starostou, účetní, zastupiteli a redaktory spolků.',
   },
   {
     nazev: 'Balíček SMS zpráv pro občany',

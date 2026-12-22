@@ -8,6 +8,8 @@
 
 ## Hotovo
 
+- Druhý průchod proti znakům AI (22. 12. 2026): v Co umíme je 17 nehotových nápadů staženo z pěti reklamně psaných sekcí do jedné části „Co připravujeme“, titulek podstránky je cedule jen s názvem, závěrečná výzva je žlutá směrovka, z Co umíme a detailu šablon zmizely ilustrační fotky z AI, zjednodušené popisy v ceníku a katalogu.
+
 - Nový vzhled bez znaků AI webu a cesta k nákupu (22. 12. 2026): písmo Overpass, smaltovaná cedule místo stejných fotek v titulku, na úvodu vývěska s posuvníkem dne. Pryč jsou záře, přechodový text, obří slova, popisky verzálkami, dlaždice s metrikami, vyjíždění sekcí a skleněné karty. Kalkulačka je v ceníku první a umí vytisknout podklad pro radu s návrhem usnesení a zkopírovat text poptávky. Návštěvník nevidí `[DOPLNIT]` ani `[OVĚŘIT]`. Portál obce v Co umíme je přepsaný a každá záložka funguje. Opravené staré názvy šablon v Pro koho. Typecheck, lint, 46 testů, build a 59 testů v prohlížeči prošly.
 
 - Připravenost k prodeji (20. 11. 2026): Obchodní podmínky (návrh), postup spolupráce na úvodu, shodná cena pomoci s dotacemi, PDF přegenerovaná, průchod 43 stránek bez chyb, 51 testů v prohlížeči. Co musí zakladatel doplnit: `docs/pripravenost-k-prodeji.md`.

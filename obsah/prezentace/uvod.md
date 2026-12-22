@@ -8,7 +8,7 @@ adresa: "/"
 
 # Web, úřední deska a aplikace pro všechny obce a města
 
-CodeKom je web pro obec s elektronickou úřední deskou, aplikací pro občany a hlášením obce do mobilu. Je pro starosty, účetní i týmy obcí a měst všech velikostí, kteří chtějí moderní a spolehlivý systém bez starostí.
+CodeKom je web pro obec s elektronickou úřední deskou, aplikací pro občany a hlášením obce do mobilu. Je pro starosty, účetní i týmy obcí a měst všech velikostí.
 
 Obec dostane web, který splňuje zákonné požadavky na přístupnost, úřední desku s evidencí vyvěšení, která nejde smazat, a ceník, který vidí předem.
 

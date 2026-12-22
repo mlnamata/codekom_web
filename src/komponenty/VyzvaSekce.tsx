@@ -7,7 +7,7 @@ export interface TlacitkoVyzvy {
   primarni?: boolean
 }
 
-/** Závěr stránky: co má obec udělat teď. Vyplněný telefon a e-mail jsou vidět přímo tady. */
+/** Závěr stránky ve tvaru žluté směrovky: co má obec udělat teď. Vyplněný telefon a e-mail jsou vidět přímo tady. */
 export function VyzvaSekce({
   nadpis = 'Napište nám',
   perex = 'Napište, jak se obec jmenuje a co se vám na dnešním webu nelíbí. Odpovíme a pošleme nabídku, kterou můžete předložit radě.',
@@ -23,19 +23,19 @@ export function VyzvaSekce({
   const telefon = udajFirmy('telefon')
   const email = udajFirmy('e-mail')
   return (
-    <section aria-labelledby="vyzva" className="mt-20 grid gap-8 rounded-3xl bg-plocha px-7 py-10 md:mt-24 md:grid-cols-[1fr_auto] md:items-end md:px-12 md:py-12">
+    <section aria-labelledby="vyzva" className="smerovka mt-20 md:mt-24">
       <div>
         <h2 id="vyzva">{nadpis}</h2>
-        <p className="mt-3 max-w-[56ch]">{perex}</p>
+        <p className="mt-3 max-w-[56ch] text-balance">{perex}</p>
         {telefon || email ? (
           <p className="mt-4 flex flex-wrap gap-x-8 text-[20px] font-bold">
             {telefon ? (
-              <a href={odkazTel(telefon)} className="inline-flex min-h-11 items-center text-akcent-tmavy">
+              <a href={odkazTel(telefon)} className="inline-flex min-h-11 items-center text-noc">
                 {telefon}
               </a>
             ) : null}
             {email ? (
-              <a href={odkazMailto(email)} className="inline-flex min-h-11 items-center break-all text-akcent-tmavy">
+              <a href={odkazMailto(email)} className="inline-flex min-h-11 items-center break-all text-noc">
                 {email}
               </a>
             ) : null}

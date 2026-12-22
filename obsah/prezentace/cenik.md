@@ -113,10 +113,10 @@ Komponenty pro modul Chytré budovy a chytrou obec. Fungují spolehlivě a auton
 
 - **Chytrá termostatická hlavice:** od 1 490 Kč za kus. Bezdrátová digitální hlavice na radiátory v budovách obce (sál, knihovna, hasičárna, úřad). Vytápí podle kalendáře akcí a provozu, šetří výdaje na otop.
 - **Elektronická klika s PIN klávesnicí:** od 4 800 Kč za kus. Kódový zámek pro dveře do společenského sálu, klubovny nebo tělocvičny. Časový kód platí jen po dobu rezervace přes Digitální úřad.
-- **Dálkový odečet vodoměru a elektroměru:** od 2 900 Kč za kus. Snímač se sledováním spotřeby a okamžitým hlášením havárie nebo protékající vody.
+- **Dálkový odečet vodoměru a elektroměru:** od 2 900 Kč za kus. Snímač sleduje spotřebu a hned ohlásí havárii nebo protékající vodu.
 - **Záplavové a hladinové čidlo:** od 3 900 Kč za kus. Ultrazvukové sledování výšky hladiny potoka nebo rybníka. Při nebezpečí ihned odešle krizové hlášení starostovi a do mobilní aplikace občanů.
 - **Obecní meteostanice:** od 6 900 Kč za kus. Měření teploty, větru a srážek s živým zobrazením na webu obce pro hasiče, zemědělce i občany.
-- **Venkovní elektronická úřední deska:** od 45 000 Kč za kus. Odolný venkovní e-ink nebo dotykový panel s nízkou spotřebou pro nepřetržitý přístup k dokumentům 24 hodin denně.
+- **Venkovní elektronická úřední deska:** od 45 000 Kč za kus. Odolný e-ink nebo dotykový panel před úřadem. Dokumenty si na něm lidé přečtou i v noci.
 
 Celý katalog zařízení, včetně hlavic, zámků, elektroměrů, čidel, webkamer a brány pro modul Chytré budovy, je na stránce [Katalog zařízení](/katalog).
 

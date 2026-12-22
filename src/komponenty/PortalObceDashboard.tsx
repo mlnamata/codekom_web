@@ -74,7 +74,7 @@ function Tabulka({ popis, hlava, radky }: { popis: string; hlava: string[]; radk
           {radky.map((r, i) => (
             <tr key={i} className="border-b border-linka align-top">
               {r.map((b, j) => (
-                <td key={j} className="py-3 pr-4">
+                <td key={j} className="py-3 pr-4 first:w-3/5">
                   {b}
                 </td>
               ))}

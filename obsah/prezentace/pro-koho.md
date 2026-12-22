@@ -6,7 +6,7 @@ adresa: "/pro-koho"
 
 # Pro koho je CodeKom
 
-CodeKom je pro všechny obce a města bez ohledu na počet obyvatel: od malých vesniček až po města s tisíci obyvateli. Každá samospráva získá funkce odpovídající jejím potřebám a možnostem úřadu.
+CodeKom je pro všechny obce a města bez ohledu na počet obyvatel. Vesnici, kde web dělá starosta po večerech, stačí Základ. Město se třemi odbory potřebuje schvalování a víc uživatelů.
 
 ## Malá obec
 

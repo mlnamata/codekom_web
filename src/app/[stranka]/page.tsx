@@ -63,7 +63,7 @@ function perex(text: string): ReactNode[] {
   return (zobrazitZnacky() ? text : proNavstevnika(text)).split(/(\[[^\]]+\]\([^)]+\))/g).map((kus, i) => {
     const m = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(kus)
     return m ? (
-      <Link key={i} href={m[2]!} className="font-semibold text-white underline hover:no-underline">
+      <Link key={i} href={m[2]!} className="font-semibold text-akcent-tmavy underline hover:no-underline">
         {m[1]}
       </Link>
     ) : (
@@ -215,7 +215,7 @@ function ObecnaStranka({ s }: { s: { soubor: string; telo: string; title: string
       {s.soubor === 'co-umime' ? (
         <section aria-labelledby="navrh-portalu" className="mt-14">
           <h2 id="navrh-portalu">Vyzkoušejte si portál obce</h2>
-          <p className="mt-3 max-w-[42em]">Návrh, jak může portál vypadat pro občana. Údaje jsou ukázkové, nic se neodesílá.</p>
+          <p className="mt-3 max-w-[42em]">Návrh, jak může portál vypadat pro občana. Údaje jsou ukázkové, nic se neodesílá. Půjčovnu nářadí a čidla zatím připravujeme.</p>
           <PortalObceDashboard />
         </section>
       ) : null}

@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { FotoAi } from '@/komponenty/FotoAi'
 import { PrepinacPalet } from '@/komponenty/PrepinacPalet'
 import { VyzvaSekce } from '@/komponenty/VyzvaSekce'
 import { odkazAplikace, odkazDema } from '@/lib/demo'
@@ -68,11 +67,8 @@ export default async function DetailSablony({ params }: { params: Promise<{ klic
             <p className="mt-4 max-w-[60ch]">Všechny šablony mají úřední desku, rychlé úkony, kontakt na úřad a povinnou patičku a na telefonu sbalené menu.</p>
           </section>
           <section aria-labelledby="foto-uvod" className="mt-12">
-            <h2 id="foto-uvod">Fotografie v úvodu</h2>
-            <p className="mt-3 max-w-[60ch]">Obec sem vloží vlastní fotku. V ukázce je ilustrační fotografie vytvořená umělou inteligencí.</p>
-            <div className="mt-5">
-              <FotoAi src={s.foto} alt={`Fotografie z úvodu šablony ${s.nazev}.`} />
-            </div>
+            <h2 id="foto-uvod">Co do ní dodáte</h2>
+            <p className="mt-3 max-w-[60ch]">Znak obce, kontakty a vlastní fotku do úvodu. Fotka v ukázce je jen ilustrační, vytvořila ji umělá inteligence.</p>
           </section>
           <p className="mt-10">
             <Link href="/cenik#kalkulacka" className="tlacitko">

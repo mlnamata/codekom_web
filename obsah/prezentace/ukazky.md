@@ -187,7 +187,7 @@ Fotka úvodu šablony má v rohu štítek AI.
 ### Canopus
 
 - Klíč: `sklo`
-- Pro koho: pro obce, které chtějí moderní vzhled s fotkou přes celou šířku.
+- Pro koho: pro obce, které mají dobrou fotku a chtějí ji přes celou šířku.
 - Čím se liší: světlé matné skleněné plochy nad fotkou přes celou šířku, nejčastější úkony vedle úvodu.
 - Barevné varianty: Ledová modrá, Mátová, Růžový křemen.
 - Alt text: Úvodní stránka šablony Canopus pro obec Javoří Lhota, paleta Ledová modrá.
