@@ -8,6 +8,8 @@
 
 ## Hotovo
 
+- Nový vzhled a propojení s codecom (22. 12. 2026): petrolejová paleta a písmo Schibsted Grotesk místo černé s fialovou a Interu, úvodní pásy bez odznaků, metrik a obřích slov, texty v řádcích místo číslovaných karet. Na úvodu a u úrovní jsou skutečné snímky úřední desky, aplikace a administrace z ukázkové obce. Ceny se berou ze sdíleného balíčku `@codekom/cenik`, `pnpm lint` hlídá shodu s codecom. Opravené názvy šablon v textu Pro koho. U částí, které zatím běží jen v ukázce (čidla, půjčovna, byty a energie, bezpečnost, podklady zastupitelů), je napsáno, že ostrý provoz připravujeme. Portál obce Veselá zůstal a je označený jako návrh. Typecheck, lint, 37 testů, obsah, build a 51 testů v prohlížeči prošlo.
+
 - Připravenost k prodeji (20. 11. 2026): Obchodní podmínky (návrh), postup spolupráce na úvodu, shodná cena pomoci s dotacemi, PDF přegenerovaná, průchod 43 stránek bez chyb, 51 testů v prohlížeči. Co musí zakladatel doplnit: `docs/pripravenost-k-prodeji.md`.
 
 - Seznam šablon srovnaný s codecom (8. 11. 2026): hvězdné názvy, skleněné šablony 21 Canopus, 22 Achernar a 23 Bellatrix, nové snímky všech 23 šablon, počty 23 šablon a 69 variant.

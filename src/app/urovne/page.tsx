@@ -16,7 +16,6 @@ function Bunka({ h }: { h: Hodnota }) {
   if (h === true)
     return (
       <span className="inline-flex items-center gap-1.5 font-semibold text-akcent-tmavy">
-        <span className="size-2 rounded-full bg-akcent-tmavy" aria-hidden="true" />
         Ano
       </span>
     )
@@ -28,28 +27,11 @@ export default function Urovne() {
   return (
     <div className="obal pb-24">
       <StrankaHero
-        slovoPozadi="ÚROVNĚ"
-        rubrika="Tři úrovně editoru"
-        nadpis={
-          <>
-            Vyberte si, co chcete <span className="text-gradient">na webu sami ovládat</span>
-          </>
-        }
+        nadpis="Vyberte si, co chcete na webu sami ovládat"
         popis="Úroveň určuje, co obec smí na webu změnit. Všechny tři jsou jedna aplikace, úroveň jen zapíná funkce. Ani v nejvyšší úrovni nejde rozbít přístupnost ani povinné části webu: editor takovou změnu nepustí do publikace."
-        odznaky={[
-          'Základ: píšu obsah (3 uživatelé)',
-          'Pokročilý: skládám stránky (10 uživatelů)',
-          'Advance: upravuji skoro vše (neomezeně)',
-          'Přechod na vyšší úroveň kdykoli se zachováním obsahu',
-        ]}
         tlacitka={[
           { href: '#matice', text: 'Podrobné srovnání funkcí', primarni: true },
           { href: '/cenik', text: 'Ceník a kalkulačka' },
-        ]}
-        metriky={[
-          ['3 úrovně', 'podle vašeho času'],
-          ['WCAG 2.2 AA', 'přístupnost v každé úrovni'],
-          ['Přechod kdykoli', 'obsah zůstává zachován'],
         ]}
       />
 
@@ -62,13 +44,11 @@ export default function Urovne() {
           {UROVNE.map((u) => (
             <div
               key={u.klic}
-              className="sklo-svetle flex flex-col rounded-3xl p-8 transition-transform duration-200 hover:-translate-y-1 hover:shadow-xl"
+              className="flex flex-col border-t-2 border-cerna pt-5"
             >
               <div className="flex-1">
-                <span className="text-[13px] font-bold uppercase tracking-wider text-akcent-tmavy">
-                  „{u.princip}“
-                </span>
-                <h3 className="mt-1 text-[32px] font-bold">{u.nazev}</h3>
+                <h3 className="text-[26px]">{u.nazev}</h3>
+                <p className="mt-1 font-semibold">{u.princip}</p>
                 <p className="mt-3 text-[15px] leading-relaxed text-text">{u.popis}</p>
                 <p className="mt-4 text-[14px] text-sediva">{u.proKoho}</p>
               </div>
@@ -95,17 +75,16 @@ export default function Urovne() {
       {/* Matice funkcí */}
       <section id="matice" aria-labelledby="porovnani-funkci" className="mt-24 scroll-mt-28">
         <div className="max-w-[42em]">
-          <p className="rubrika">Kompletní srovnání</p>
-          <h2 id="porovnani-funkci" className="mt-1 text-[28px] md:text-[40px]">
+          <h2 id="porovnani-funkci" className="mt-1 text-[26px] md:text-[34px]">
             Podrobné porovnání funkcí
           </h2>
           <p className="mt-3 text-[16px] text-sediva">
-            Přehledná tabulka možností jednotlivých úrovní. Tabulku lze na telefonu posouvat do stran.
+            Na telefonu tabulku posunete do strany.
           </p>
         </div>
 
         <div
-          className="sklo-svetle mt-8 overflow-x-auto rounded-3xl border border-linka/80 p-4 md:p-6 shadow-xl"
+          className="border border-linka bg-white mt-8 overflow-x-auto rounded-xl border border-linka/80 p-4 md:p-6"
           role="region"
           aria-label="Porovnání tří úrovní, tabulku posuňte do strany"
           tabIndex={0}
@@ -145,8 +124,7 @@ export default function Urovne() {
       {/* Ceny podle velikosti obce */}
       <section aria-labelledby="ceny-podle-velikosti" className="mt-24">
         <div className="max-w-[42em]">
-          <p className="rubrika">Financování</p>
-          <h2 id="ceny-podle-velikosti" className="mt-1 text-[28px] md:text-[38px]">
+          <h2 id="ceny-podle-velikosti" className="mt-1 text-[26px] md:text-[34px]">
             Ceny podle velikosti obce
           </h2>
           <p className="mt-3 text-[16px] text-sediva">
@@ -155,7 +133,7 @@ export default function Urovne() {
         </div>
 
         <div
-          className="sklo-svetle mt-8 overflow-x-auto rounded-3xl border border-linka/80 p-4 md:p-6 shadow-xl"
+          className="border border-linka bg-white mt-8 overflow-x-auto rounded-xl border border-linka/80 p-4 md:p-6"
           role="region"
           aria-label="Ceny úrovní podle velikosti obce"
           tabIndex={0}
@@ -195,8 +173,7 @@ export default function Urovne() {
 
       {/* Role a bloky */}
       <div className="mt-24 grid gap-8 lg:grid-cols-2">
-        <section aria-labelledby="role-uzivatelu" className="sklo-svetle rounded-3xl p-8 shadow-xl">
-          <p className="rubrika">Správa práv</p>
+        <section aria-labelledby="role-uzivatelu" className="border border-linka bg-white rounded-xl p-8">
           <h2 id="role-uzivatelu" className="mt-1 text-[26px] font-bold">
             Role uživatelů
           </h2>
@@ -216,13 +193,12 @@ export default function Urovne() {
           </ul>
         </section>
 
-        <section aria-labelledby="bloky-stranek" className="sklo-svetle rounded-3xl p-8 shadow-xl">
-          <p className="rubrika">Obsahové prvky</p>
+        <section aria-labelledby="bloky-stranek" className="border border-linka bg-white rounded-xl p-8">
           <h2 id="bloky-stranek" className="mt-1 text-[26px] font-bold">
             Bloky do stránek
           </h2>
           <p className="mt-2 text-[15px] text-sediva">
-            Připravené komponenty pro tvorbu moderních a přehledných stránek obce.
+            Z čeho jde stránku poskládat.
           </p>
           <ul className="mt-6 space-y-3.5 divide-y divide-linka/60 text-[15px]">
             {BLOKY.map((b) => (
@@ -249,7 +225,7 @@ export default function Urovne() {
 
       <VyzvaSekce
         nadpis="Pomůžeme vybrat správnou úroveň"
-        perex="Zavolejte nebo napište. Společně projdeme, kolik lidí bude na webu pracovat a jaká úroveň bude pro vaši obec nejvhodnější."
+        perex="Napište, kolik lidí bude na webu pracovat a co na něm chcete měnit. Doporučíme úroveň."
       />
     </div>
   )

@@ -35,9 +35,9 @@ export function PrepinacPalet({
               type="button"
               aria-pressed={x.index === vybrana}
               onClick={() => setVybrana(x.index)}
-              className={`inline-flex min-h-11 items-center gap-2.5 rounded-full border px-5 text-[15px] font-semibold transition-all duration-200 ${
+              className={`inline-flex min-h-11 items-center gap-2.5 rounded-lg border px-5 text-[15px] font-semibold ${
                 x.index === vybrana
-                  ? 'border-noc bg-noc text-white shadow-md'
+                  ? 'border-noc bg-noc text-white'
                   : 'border-linka bg-white text-text hover:border-text hover:bg-plocha'
               }`}
             >
@@ -68,7 +68,7 @@ export function PrepinacPalet({
         Zobrazená varianta {p.nazev}
       </p>
 
-      <div className="mt-6 overflow-hidden rounded-3xl border border-linka/80 bg-plocha shadow-2xl">
+      <div className="mt-6 overflow-hidden rounded-xl border border-linka/80 bg-plocha">
         <Image
           src={p.snimek}
           alt={`Úvodní stránka šablony ${nazev} pro obec Javoří Lhota, paleta ${p.nazev}.`}

@@ -49,7 +49,7 @@ export function Karusel({ children, popis, popisPasu }: { children: ReactNode; p
     <div role="region" aria-roledescription="karusel" aria-label={popis}>
       <div className="flex items-center justify-end gap-2">
         {pozice.celkem ? (
-          <p className="mr-auto text-[15px] text-sediva" aria-hidden="true">
+          <p className="stitek mr-auto" aria-hidden="true">
             {pozice.od === pozice.do ? pozice.od : `${pozice.od}–${pozice.do}`} z {pozice.celkem}
           </p>
         ) : null}

@@ -45,14 +45,12 @@ function rozeberUvod(uvodText: string) {
   return { nadpis, zbytek, doplnek }
 }
 
-/** Doplněk úvodu (kontakty, seznamy, další odstavce) ve skleněné kartě pod úvodním pásem. */
+/** Doplněk úvodu (kontakty, seznamy, další odstavce) pod úvodním pásem. */
 function DoplnekUvodu({ md }: { md: string }) {
   if (!md) return null
   return (
-    <section className="mt-12">
-      <div className="sklo-svetle rounded-3xl p-7 md:p-10">
-        <Markdown html={naHtml(md)} />
-      </div>
+    <section className="prosa mt-10">
+      <Markdown html={naHtml(md)} />
     </section>
   )
 }
@@ -62,7 +60,7 @@ function perex(text: string): ReactNode[] {
   return text.split(/(\[[^\]]+\]\([^)]+\))/g).map((kus, i) => {
     const m = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(kus)
     return m ? (
-      <Link key={i} href={m[2]!} className="font-semibold text-white underline hover:no-underline">
+      <Link key={i} href={m[2]!} className="font-semibold underline hover:no-underline">
         {m[1]}
       </Link>
     ) : (
@@ -88,144 +86,64 @@ function rozdelPodsekce(telo: string): { uvod: string; podsekce: { nadpis: strin
 }
 
 interface KonfiguracePodstranky {
-  rubrika: string
-  slovoPozadi: string
-  odznaky: string[]
   tlacitka: { href: string; text: string; primarni?: boolean }[]
-  metriky: [string, string][]
+  prosta?: boolean
 }
 
 const KONFIGURACE_STRANEK: Record<string, KonfiguracePodstranky> = {
   'co-umime': {
-    rubrika: 'Pět propojených modulů',
-    slovoPozadi: 'FUNKCE',
-    odznaky: ['Web a úřední deska', 'Aplikace pro občany', 'Digitální úřad', 'Chytré budovy', 'AI asistent'],
     tlacitka: [
       { href: '/ukazky', text: 'Prohlédnout 23 šablon', primarni: true },
       { href: '/cenik', text: 'Ceník modulů' },
     ],
-    metriky: [
-      ['5 modulů', 'v jednom systému'],
-      ['Data v EU', 'databáze a zálohy ve Frankfurtu'],
-      ['Export zdarma', 'vašich dat kdykoli'],
-    ],
   },
   'pro-koho': {
-    rubrika: 'Pro koho je CodeKom',
-    slovoPozadi: 'PRO KOHO',
-    odznaky: ['Obce do 500 obyvatel', 'Obce 500–2 000 obyvatel', 'Města všech velikostí', 'Školy, hasiči a spolky', 'Svazky obcí a MAS'],
     tlacitka: [
       { href: '/ukazky', text: 'Prohlédnout šablony', primarni: true },
       { href: '/cenik', text: 'Kalkulačka cen' },
     ],
-    metriky: [
-      ['Pro každou obec', 'bez omezení velikosti'],
-      ['23 šablon', 've 3 variantách'],
-      ['Smlouva férově', 'výpověď kdykoli'],
-    ],
   },
   prechod: {
-    rubrika: 'Přechod na CodeKom',
-    slovoPozadi: 'PŘECHOD',
-    odznaky: ['30 dní zkušební doba', 'Převod stávající desky', 'Školení podle úrovně', 'Smlouva na dobu neurčitou'],
     tlacitka: [
       { href: '/kontakt', text: 'Nezávazně poptat přechod', primarni: true },
       { href: '/ke-stazeni', text: 'Podklady pro radu' },
     ],
-    metriky: [
-      ['30 dní', 'zkušební doba s vrácením'],
-      ['Evidence vyvěšení', 'převedeme s původními dny'],
-      ['Převod dat', 'zajistíme za vás'],
-    ],
   },
   kontakt: {
-    rubrika: 'Rádi vám ukážeme cestu',
-    slovoPozadi: 'KONTAKT',
-    odznaky: ['Telefon nebo e-mail', 'Nabídka pro radu obce', 'Podklady ke stažení'],
     tlacitka: [
       { href: '/ke-stazeni', text: 'Podklady pro jednání rady', primarni: true },
       { href: '/cenik', text: 'Kalkulačka cen' },
     ],
-    metriky: [
-      ['Odpovíme', 'a pošleme nabídku'],
-      ['Bez závazků', 'nabídka je nezávazná'],
-      ['Bez formuláře', 'web nic nesbírá'],
-    ],
   },
   'o-nas': {
-    rubrika: 'Kdo jsme a jak pracujeme',
-    slovoPozadi: 'O NÁS',
-    odznaky: ['Český vývoj', 'Data v EU a servery v ČR', 'Přístupnost WCAG 2.2 AA', 'Férové podmínky'],
     tlacitka: [
       { href: '/kontakt', text: 'Spojit se s námi', primarni: true },
       { href: '/co-umime', text: 'Co vše umíme' },
     ],
-    metriky: [
-      ['Data v EU', 'AI asistent na serveru v ČR'],
-      ['WCAG 2.2 AA', 'zákon žádá 2.1 AA'],
-      ['Smlouva', 'na dobu neurčitou'],
-    ],
   },
   dotace: {
-    rubrika: 'Financování a dotační tituly',
-    slovoPozadi: 'DOTACE',
-    odznaky: ['Běžný rozpočet obce', 'IROP a digitalizace', 'Podpora mikroregionů', 'Podklady k žádosti'],
     tlacitka: [
       { href: '/kontakt', text: 'Konzultovat financování', primarni: true },
       { href: '/ke-stazeni', text: 'Vzor usnesení' },
     ],
-    metriky: [
-      ['Pod limitem', 'veřejných zakázek malého rozsahu'],
-      ['Podklady', 'pro radu i dotační žádost'],
-      ['Férové ceny', 'od 590 Kč měsíčně'],
-    ],
   },
   'bezpecnost-a-pravo': {
-    rubrika: 'Právní jistota a ochrana údajů',
-    slovoPozadi: 'BEZPEČNOST',
-    odznaky: ['Vyhláška č. 515/2020 Sb.', 'Zákon č. 99/2019 Sb.', 'GDPR v Evropské unii', 'Vyvěšený dokument nejde smazat'],
     tlacitka: [
       { href: '/ke-stazeni', text: 'Vzor smlouvy GDPR', primarni: true },
       { href: '/kontakt', text: 'Konzultace s námi' },
     ],
-    metriky: [
-      ['Servery v EU', 'databáze i zálohy v unii'],
-      ['Verzování', 'každá změna je nová verze'],
-      ['Auditovatelnost', 'záznam každé změny'],
-    ],
   },
   pristupnost: {
-    rubrika: 'Přístupnost podle zákona',
-    slovoPozadi: 'PŘÍSTUPNOST',
-    odznaky: ['Zákon č. 99/2019 Sb.', 'Standard WCAG 2.2 AA', 'Kontrola před publikací', 'Automatické testy axe'],
-    tlacitka: [{ href: '/kontakt', text: 'Kontaktovat nás', primarni: true }],
-    metriky: [
-      ['WCAG 2.2 AA', 'nad rámec zákona'],
-      ['Bez bariér', 'pro všechny občany'],
-      ['Kontrola', 'automatická v editoru'],
-    ],
+    tlacitka: [],
+    prosta: true,
   },
   'zasady-osobnich-udaju': {
-    rubrika: 'Ochrana soukromí',
-    slovoPozadi: 'GDPR',
-    odznaky: ['Nařízení GDPR', 'Zákon č. 110/2019 Sb.', 'Bez sledování občanů', 'Data v EU'],
-    tlacitka: [{ href: '/kontakt', text: 'Kontaktovat nás', primarni: true }],
-    metriky: [
-      ['Data v EU', 'databáze i zálohy v unii'],
-      ['Zabezpečení', 'šifrování přenosu i dat'],
-      ['Transparentnost', 'žádné skryté sledování'],
-    ],
+    tlacitka: [],
+    prosta: true,
   },
   cookies: {
-    rubrika: 'Soubory cookies',
-    slovoPozadi: 'COOKIES',
-    odznaky: ['Zákon č. 127/2005 Sb.', 'Žádné cookies třetích stran', 'Žádné reklamní sledování', 'Čistý web'],
-    tlacitka: [{ href: '/kontakt', text: 'Kontaktovat nás', primarni: true }],
-    metriky: [
-      ['0 cookies', 'třetích stran a reklamy'],
-      ['Čistý web', 'bez otravných lišt'],
-      ['Nic neukládáme', 'do vašeho zařízení'],
-    ],
+    tlacitka: [],
+    prosta: true,
   },
 }
 
@@ -261,78 +179,37 @@ function KeStazeni({ soubor }: { soubor: string }) {
   return (
     <div className="pb-16">
       <StrankaHero
-        slovoPozadi="KE STAŽENÍ"
-        rubrika="Podklady pro radu a zastupitelstvo"
-        nadpis={
-          <>
-            {nadpis} <span className="text-gradient">pro obec i město</span>
-          </>
-        }
+        nadpis={nadpis}
         popis={perex(zbytek)}
-        odznaky={[
-          'Vzorová smlouva o službě',
-          'Smlouva o zpracování GDPR',
-          'Vzor usnesení zastupitelstva',
-          'Časté otázky a odpovědi',
-        ]}
         tlacitka={[
           { href: '#dokumenty', text: 'Přejít k dokumentům', primarni: true },
           { href: '#caste-otazky', text: 'Časté dotazy zastupitelů' },
-        ]}
-        metriky={[
-          ['5 dokumentů', 'připravených ke stažení'],
-          ['V otevřeném PDF', 'pro radu i zastupitelstvo'],
-          ['Právní doložky', 'podle zákona o obcích'],
         ]}
       />
       <DoplnekUvodu md={doplnek} />
 
       <section id="dokumenty" aria-labelledby="dokumenty-nadpis" className="mt-14 scroll-mt-28">
         <div className="max-w-[42em]">
-          <p className="rubrika">Oficiální dokumenty</p>
-          <h2 id="dokumenty-nadpis" className="mt-1 text-[28px] md:text-[38px] font-bold">
+          <h2 id="dokumenty-nadpis" className="mt-1 text-[26px] md:text-[34px] font-bold">
             Dokumenty ke stažení
           </h2>
           <p className="mt-2 text-[16px] text-sediva">
-            Materiály v otevřeném formátu PDF připravené pro jednání rady obce nebo zastupitelstva.
+            Pro jednání rady nebo zastupitelstva.
           </p>
         </div>
 
-        <ul className="mt-8 grid gap-5 sm:grid-cols-2">
+        <ul className="radky mt-6">
           {soubory.map((f, i) => {
             const popis = (popisy[i] ?? '').replace(/^- \*\*[^*]+\*\*\s*/, '')
             return (
-              <li
-                key={f.soubor}
-                className="sklo-svetle flex min-w-0 flex-col justify-between rounded-3xl p-7 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-full bg-akcent-tmavy/10 px-3 py-1 text-[12px] font-bold text-akcent-tmavy">
-                      PDF, {f.velikostKb} kB
-                    </span>
-                  </div>
-                  <h3 className="mt-3 text-[19px] font-bold leading-snug">
-                    <a href={`/ke-stazeni/${f.soubor}`} className="hover:text-akcent-tmavy no-underline" download>
-                      {f.nazev}
-                    </a>
-                  </h3>
-                  {popis ? (
-                    <div
-                      className="mt-2 text-[14px] leading-relaxed text-sediva"
-                      dangerouslySetInnerHTML={{ __html: naHtml(popis).replace(/^<p>|<\/p>\s*$/g, '') }}
-                    />
-                  ) : null}
+              <li key={f.soubor} className="gap-8 md:flex md:items-center md:justify-between">
+                <div className="max-w-[42em]">
+                  <h3 className="text-[19px]">{f.nazev}</h3>
+                  {popis ? <div className="mt-1 text-[16px] text-sediva" dangerouslySetInnerHTML={{ __html: naHtml(popis).replace(/^<p>|<\/p>\s*$/g, '') }} /> : null}
                 </div>
-                <div className="mt-6 pt-4 border-t border-linka/60">
-                  <a
-                    href={`/ke-stazeni/${f.soubor}`}
-                    className="tlacitko-obrys w-full !min-h-11 text-center text-[14px]"
-                    download
-                  >
-                    Stáhnout dokument (PDF)<span className="sr-only">: {f.nazev}</span>
-                  </a>
-                </div>
+                <a href={`/ke-stazeni/${f.soubor}`} className="tlacitko-obrys mt-4 shrink-0 md:mt-0" download>
+                  Stáhnout PDF, {f.velikostKb} kB<span className="sr-only">: {f.nazev}</span>
+                </a>
               </li>
             )
           })}
@@ -340,24 +217,24 @@ function KeStazeni({ soubor }: { soubor: string }) {
       </section>
 
       {ostatni.map((x) => (
-        <section key={x.nadpis} className="sklo-svetle mt-14 rounded-3xl p-8 md:p-12 shadow-xl">
-          <div className="prosa max-w-none">
+        <section key={x.nadpis} className="mt-14">
+          <div className="prosa">
             <Markdown html={naHtml(`## ${x.nadpis}\n${x.telo}`)} />
           </div>
           {x.nadpis === 'Vzor usnesení' ? <KopirovatText text={textUsneseni(x.telo)} popisek="Zkopírovat text usnesení" /> : null}
         </section>
       ))}
 
-      <section aria-label="Časté otázky" className="sklo-svetle mt-16 rounded-3xl p-8 md:p-12 shadow-xl">
-        <div className="prosa max-w-none">
+      <section aria-label="Časté otázky" className="mt-14">
+        <div className="prosa">
           <Markdown html={naRozbalovaci(naHtml(faq))} />
         </div>
       </section>
       <JsonLd data={faqJsonLd([s.telo, faq])} />
 
       <VyzvaSekce
-        nadpis="Chcete nabídku na míru?"
-        perex="Rádi vám připravíme vzorovou nabídku přímo pro vaši obec s uvedením přesné ceny a termínu zprovoznění."
+        nadpis="Potřebujete nabídku pro radu?"
+        perex="Napište jméno obce a počet obyvatel. Pošleme nabídku s přesnou cenou."
       />
     </div>
   )
@@ -372,17 +249,10 @@ function ObecnaStranka({ s }: { s: { soubor: string; telo: string; title: string
   return (
     <div className="pb-16">
       <StrankaHero
-        slovoPozadi={cfg?.slovoPozadi ?? s.soubor.toUpperCase().replace(/-/g, ' ')}
-        rubrika={cfg?.rubrika ?? 'CodeKom pro samosprávy'}
-        nadpis={
-          <>
-            {nadpis}
-          </>
-        }
+        nadpis={nadpis}
         popis={perex(zbytek)}
-        odznaky={cfg?.odznaky}
         tlacitka={cfg?.tlacitka}
-        metriky={cfg?.metriky}
+        prosta={cfg ? cfg.prosta : true}
       />
 
       <DoplnekUvodu md={doplnek} />
@@ -390,12 +260,11 @@ function ObecnaStranka({ s }: { s: { soubor: string; telo: string; title: string
       {s.soubor === 'co-umime' ? (
         <section aria-labelledby="navrh-portalu" className="mt-14">
           <div className="mb-6 max-w-[44em]">
-            <p className="rubrika">Interaktivní návrh portálu obce</p>
-            <h2 id="navrh-portalu" className="mt-1 text-[28px] md:text-[38px] font-bold">
-              Jak může vypadat jednotný portál obce
+            <h2 id="navrh-portalu" className="mt-1 text-[26px] md:text-[34px] font-bold">
+              Návrh portálu obce
             </h2>
             <p className="mt-2 text-[16px] text-sediva">
-              Ukázka propojení elektronické úřední desky, portálu občana s přímými platbami, hlášení závad, IoT senzoriky a obecní půjčovny v jednom přehledném systému.
+              Takhle může vypadat úřední deska, platby, hlášení závad, čidla a půjčovna na jedné obrazovce. Je to návrh vzhledu smyšlené obce, dá se proklikat. Hotový web a aplikaci ukazuje ukázková obec Javoří Lhota.
             </p>
           </div>
           <PortalObceDashboard />
@@ -411,8 +280,7 @@ function ObecnaStranka({ s }: { s: { soubor: string; telo: string; title: string
             return (
               <section key={sekce.nadpis} className="pt-2">
                 <div className="max-w-[44em]">
-                  <p className="rubrika">Přehled</p>
-                  <h2 className="mt-1 text-[28px] md:text-[38px] font-bold">
+                  <h2 className="mt-1 text-[26px] md:text-[34px] font-bold">
                     {sekce.nadpis}
                   </h2>
                   {podUvod ? (
@@ -422,22 +290,12 @@ function ObecnaStranka({ s }: { s: { soubor: string; telo: string; title: string
                   ) : null}
                 </div>
 
-                <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                  {podsekce.map((sub, idx) => (
-                    <div
-                      key={sub.nadpis}
-                      className="sklo-svetle flex min-w-0 flex-col justify-between rounded-3xl p-7 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl"
-                    >
-                      <div>
-                        <span className="text-[13px] font-bold uppercase tracking-wider text-akcent-tmavy">
-                          {String(idx + 1).padStart(2, '0')}
-                        </span>
-                        <h3 className="mt-2 text-[22px] font-bold tracking-tight">
-                          {sub.nadpis}
-                        </h3>
-                        <div className="prosa mt-3 max-w-none text-[15px] leading-relaxed text-sediva">
-                          <Markdown html={naHtml(sub.telo)} />
-                        </div>
+                <div className="radky mt-8">
+                  {podsekce.map((sub) => (
+                    <div key={sub.nadpis} className="gap-10 md:grid md:grid-cols-[1fr_2fr]">
+                      <h3 className="text-[20px]">{sub.nadpis}</h3>
+                      <div className="prosa mt-2 md:mt-0">
+                        <Markdown html={naHtml(sub.telo)} />
                       </div>
                     </div>
                   ))}
@@ -447,11 +305,8 @@ function ObecnaStranka({ s }: { s: { soubor: string; telo: string; title: string
           }
 
           return (
-            <section
-              key={sekce.nadpis}
-              className="sklo-svetle rounded-3xl p-8 md:p-12 shadow-xl transition-all duration-200"
-            >
-              <div className="prosa max-w-none">
+            <section key={sekce.nadpis}>
+              <div className="prosa">
                 <Markdown html={naHtml(`## ${sekce.nadpis}\n${sekce.telo}`)} />
               </div>
             </section>
@@ -459,7 +314,7 @@ function ObecnaStranka({ s }: { s: { soubor: string; telo: string; title: string
         })}
       </div>
 
-      <VyzvaSekce />
+      {s.soubor === 'kontakt' || !cfg || cfg.prosta ? null : <VyzvaSekce />}
     </div>
   )
 }

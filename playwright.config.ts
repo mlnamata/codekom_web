@@ -9,7 +9,12 @@ export default defineConfig({
   timeout: 60_000,
   workers: 1,
   reporter: [['list']],
-  use: { baseURL: URL, locale: 'cs-CZ' },
+  use: {
+    baseURL: URL,
+    locale: 'cs-CZ',
+    // Prostředí s vlastním prohlížečem (CI, cloud) předá cestu, jinak si Playwright vezme stažený.
+    ...(process.env.CHROMIUM_CESTA ? { launchOptions: { executablePath: process.env.CHROMIUM_CESTA } } : {}),
+  },
   webServer: process.env.E2E_URL ? undefined : { command: `pnpm exec next start --port ${PORT}`, url: URL, reuseExistingServer: true, timeout: 120_000 },
   projects: [
     { name: 'e2e-375', testMatch: 'e2e/**/*.spec.ts', use: { ...devices['Desktop Chrome'], viewport: { width: 375, height: 800 } } },

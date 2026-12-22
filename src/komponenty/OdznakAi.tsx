@@ -7,7 +7,7 @@ import Image from 'next/image'
 export function OdznakAi({ className = 'h-6 w-6' }: { className?: string }) {
   return (
     <span
-      className="sklo-tmave inline-flex items-center justify-center rounded-full p-1.5 shadow-lg backdrop-blur-md"
+      className="sklo-tmave inline-flex items-center justify-center rounded-full p-1.5"
     >
       <Image
         src="/brand/ai-odznak-oriznuty.png"

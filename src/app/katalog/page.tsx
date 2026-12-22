@@ -46,32 +46,19 @@ const kotva = (t: string) =>
 
 export default function Katalog() {
   const KATALOG = skupiny()
-  const pocet = SOUCASTKY_CHYTRA_OBEC.length
   return (
     <div className="obal pb-24">
       <StrankaHero
-        slovoPozadi="KATALOG"
-        rubrika="Modul Chytré budovy"
-        nadpis={
-          <>
-            Katalog <span className="text-gradient">zařízení</span>
-          </>
-        }
+        nadpis="Katalog zařízení"
         popis="Zařízení, se kterými počítá modul Chytré budovy. Brána v budově řídí topení a čidla i bez internetu. U zámků to záleží na zařízení, v katalogu je u každého uvedeno, zda funguje bez internetu. Zámek jde vždy otevřít mechanickým klíčem a ochrana proti mrazu nezávisí na cloudu."
-        odznaky={KATALOG.map((k) => k.nazev)}
         tlacitka={[
           { href: '/cenik', text: 'Ceník', primarni: true },
           { href: '/kontakt', text: 'Prohlídka budovy a nabídka' },
         ]}
-        metriky={[
-          [String(pocet), 'zařízení v katalogu'],
-          [`od ${kc(CENA_BUDOVY)}`, 'měsíčně za budovu bez DPH'],
-          [kc(HODINOVKA_EXPERTA), 'hodina montáže bez DPH'],
-        ]}
       />
 
       <p className="mt-10 max-w-[44em] text-[17px] text-sediva">
-        Zařízení se platí jednorázově podle prohlídky budovy, montáž hodinovou sazbou experta {kc(HODINOVKA_EXPERTA)} bez DPH. Ceny jsou orientační ceny „od“ bez DPH. Měsíční poplatek modulu je v{' '}
+        Zařízení se platí jednorázově podle prohlídky budovy, montáž hodinovou sazbou experta {kc(HODINOVKA_EXPERTA)} bez DPH. Ceny jsou orientační ceny „od“ bez DPH. Modul stojí od {kc(CENA_BUDOVY)} měsíčně za budovu, zbytek cen je v{' '}
         <Link href="/cenik" className="odkaz font-semibold text-akcent-tmavy">
           ceníku
         </Link>
@@ -80,12 +67,12 @@ export default function Katalog() {
 
       {KATALOG.map((skupina) => (
         <section key={skupina.nazev} id={kotva(skupina.nazev)} aria-labelledby={`k-${kotva(skupina.nazev)}`} className="mt-16 scroll-mt-28">
-          <h2 id={`k-${kotva(skupina.nazev)}`} className="text-[30px] md:text-[40px]">
+          <h2 id={`k-${kotva(skupina.nazev)}`} className="text-[26px] md:text-[34px]">
             {skupina.nazev}
           </h2>
           <ul className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {skupina.zarizeni.map((z) => (
-              <li key={z.klic} className="sklo-svetle flex flex-col rounded-3xl p-7 transition-transform duration-200 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+              <li key={z.klic} className="border border-linka bg-white flex flex-col rounded-xl p-7 motion-reduce:transition-none">
                 <h3 className="text-[21px] font-bold leading-snug">{z.nazev}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-text">{z.popis}</p>
                 <p className="mt-2 text-[15px] leading-relaxed text-sediva">{z.prinos}</p>
@@ -100,7 +87,7 @@ export default function Katalog() {
                     <div>
                       <dt className="text-[13px] font-semibold text-sediva">Funguje bez internetu</dt>
                       <dd>
-                        <span className={`mt-1 inline-block rounded-full px-3 py-1 text-[14px] font-semibold ${BARVA_INTERNETU[z.bezInternetu]}`}>
+                        <span className={`mt-1 inline-block rounded px-2 py-0.5 text-[15px] font-semibold ${BARVA_INTERNETU[z.bezInternetu]}`}>
                           {TEXT_BEZ_INTERNETU[z.bezInternetu]}
                         </span>
                       </dd>

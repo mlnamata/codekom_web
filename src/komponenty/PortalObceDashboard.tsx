@@ -71,7 +71,7 @@ export function PortalObceDashboard() {
   const [rezervaceOdeslana, setRezervaceOdeslana] = useState(false)
 
   return (
-    <div className="na-tmave relative isolate overflow-hidden rounded-3xl border border-white/15 bg-[#070c1a] text-white shadow-[0_24px_80px_rgba(0,0,0,0.65)]">
+    <div className="na-tmave relative isolate overflow-hidden rounded-3xl border border-white/15 bg-[#070c1a] text-white">
       {/* Horní lišta portálu */}
       <div className="border-b border-white/10 bg-[#0a1329]/95 px-4 py-3 backdrop-blur-md md:px-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -86,8 +86,8 @@ export function PortalObceDashboard() {
               </div>
             </div>
             <div>
-              <p className="text-[12px] font-semibold uppercase tracking-wider text-emerald-400">Oficiální informační systém</p>
-              <h3 className="!text-white text-[17px] font-bold tracking-tight md:text-[20px]">PORTÁL OBCE VESELÁ</h3>
+              <p className="text-[12px] font-semibold text-emerald-400">Návrh vzhledu, smyšlená obec</p>
+              <h3 className="!text-white text-[17px] font-bold tracking-tight md:text-[20px]">Portál obce Veselá</h3>
             </div>
           </div>
 
@@ -217,7 +217,7 @@ export function PortalObceDashboard() {
                   </button>
 
                   <div className="mt-4">
-                    <p className="text-[12px] font-bold uppercase tracking-wider text-slate-700">Platby za odpady a psy</p>
+                    <p className="text-[12px] font-bold text-slate-700">Platby za odpady a psy</p>
                     <ul className="mt-2 divide-y divide-slate-100 text-[13px]">
                       <li className="flex items-center justify-between py-2">
                         <span className="font-medium text-slate-800">Poplatek za svoz odpadu 2026</span>
@@ -231,7 +231,7 @@ export function PortalObceDashboard() {
                   </div>
 
                   <div className="mt-3 border-t border-slate-100 pt-3">
-                    <p className="text-[12px] font-bold uppercase tracking-wider text-slate-700">Platby online</p>
+                    <p className="text-[12px] font-bold text-slate-700">Platby online</p>
                     <ul className="mt-2 space-y-1.5 text-[13px]">
                       <li>
                         <button
@@ -604,7 +604,7 @@ export function PortalObceDashboard() {
                     <svg className="h-16 w-16 text-slate-800" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M3 3h6v6H3V3zm2 2v2h2V5H5zm8-2h6v6h-6V3zm2 2v2h2V5h-2zM3 13h6v6H3v-6zm2 2v2h2v-2H5zm13-2h3v2h-3v-2zm-5 0h2v3h-2v-3zm3 3h3v3h-3v-3zm-3 2h2v2h-2v-2zm-5-2h2v2H7v-2zm8-10h2v2h-2V5zm-4 4h2v2h-2V9zm-2 2h2v2H9v-2zm2 2h2v2h-2v-2zm2-2h2v2h-2v-2z" />
                     </svg>
-                    <span className="mt-1 text-[12px] font-bold uppercase tracking-wider text-slate-600">SPAYD QR KÓD</span>
+                    <span className="mt-1 text-[12px] font-bold text-slate-600">QR platba</span>
                   </div>
                 </div>
               </div>

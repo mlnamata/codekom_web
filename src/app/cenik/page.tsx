@@ -14,7 +14,6 @@ import {
   cenaSekundyPausalu,
   cislo,
   kcSekunda,
-  DOPLNIT_CENU_ZARIZENI,
   SOUCASTKY_CHYTRA_OBEC,
   STITEK_CENY,
   kc,
@@ -110,41 +109,22 @@ export default function Cenik() {
       <JsonLd data={sluzbaJsonLd()} />
 
       <StrankaHero
-        slovoPozadi="CENÍK"
-        rubrika="Přehledné ceny pro každou obec"
-        nadpis={
-          <>
-            Ceník webu, služeb{' '}
-            <span className="text-gradient">a chytré obce</span>
-          </>
-        }
-        popis="Cena webu se odvíjí od počtu obyvatel a zvolené úrovně editoru. Žádné skryté kličky: smlouva na dobu neurčitou, 30 dní na vyzkoušení s vrácením celé částky a export dat zdarma."
-        odznaky={[
-          'Smlouva na dobu neurčitou',
-          '30 dní zkušební doba',
-          'Export dat zdarma',
-          'Platba ročně i měsíčně',
-        ]}
+        nadpis="Ceník"
+        popis="Cena webu závisí na počtu obyvatel a na úrovni editoru. Smlouva je na dobu neurčitou, prvních 30 dní je na zkoušku s vrácením celé částky a export dat je zdarma."
         tlacitka={[
           { href: '#kalkulacka', text: 'Spočítat orientační cenu', primarni: true },
           { href: '#ceny-podle-velikosti', text: 'Ceny podle velikosti obce' },
-        ]}
-        metriky={[
-          [`od ${kc(CENY_WEBU.zaklad[0])}`, 'měsíčně bez DPH'],
-          ['30 dní', 'zkušební doba s vrácením'],
-          ['Výpověď kdykoli', 'smlouva na dobu neurčitou'],
         ]}
       />
 
       {/* 3 úrovně webu */}
       <section aria-labelledby="urovne-webu" className="mt-14">
         <div className="max-w-[42em]">
-          <p className="rubrika">Měsíční provoz a licence</p>
-          <h2 id="urovne-webu" className="mt-2 text-[32px] md:text-[44px]">
+          <h2 id="urovne-webu" className="mt-2 text-[28px] md:text-[36px]">
             Web obce podle úrovně editoru
           </h2>
           <p className="mt-3 text-[17px] text-sediva">
-            Všechny tři úrovně běží na stejné stabilní platformě a splňují zákon o přístupnosti i vyhlášku č. 515/2020 Sb. Úroveň jen určuje míru volnosti při úpravách.
+            Všechny tři úrovně počítají se zákonem o přístupnosti i s vyhláškou č. 515/2020 Sb. Liší se tím, kolik toho obec na webu smí měnit.
           </p>
         </div>
 
@@ -152,13 +132,11 @@ export default function Cenik() {
           {UROVNE_KARTY.map((u) => (
             <div
               key={u.klic}
-              className="sklo-svetle flex flex-col justify-between rounded-3xl p-8 transition-transform duration-200 hover:-translate-y-1"
+              className="flex flex-col justify-between border-t-2 border-cerna pt-5"
             >
               <div>
-                <span className="text-[13px] font-bold uppercase tracking-wider text-akcent-tmavy">
-                  {u.podtitul}
-                </span>
-                <h3 className="mt-1 text-[30px] font-bold">{u.nazev}</h3>
+                <h3 className="text-[26px]">{u.nazev}</h3>
+                <p className="mt-1 font-semibold">{u.podtitul}</p>
                 <p className="mt-3 text-[15px] leading-relaxed text-sediva">{u.popis}</p>
 
                 <div className="mt-6 border-y border-linka py-4">
@@ -191,12 +169,12 @@ export default function Cenik() {
           ))}
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-plocha p-5 text-[15px]">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-lg bg-plocha p-5 text-[15px]">
           <p className="text-sediva">
-            Ceny se přizpůsobují velikosti obce: do 500 obyvatel, 500–2 000 i 2 000–10 000 obyvatel a pro větší města připravíme individuální kalkulaci.
+            Ceny pro větší obce jsou v tabulce níže. Městům nad 10 000 obyvatel pošleme cenu v nabídce.
           </p>
           <Link href="/urovne" className="font-semibold text-akcent-tmavy underline hover:no-underline">
-            Zobrazit srovnávací matici všech funkcí
+            Porovnat všechny funkce
           </Link>
         </div>
       </section>
@@ -204,8 +182,7 @@ export default function Cenik() {
       {/* Úplné ceny podle velikosti obce a moduly navíc */}
       <section id="ceny-podle-velikosti" aria-labelledby="nadpis-ceny-podle-velikosti" className="mt-20 scroll-mt-28">
         <div className="max-w-[42em]">
-          <p className="rubrika">Všechny velikosti obcí</p>
-          <h2 id="nadpis-ceny-podle-velikosti" className="mt-2 text-[32px] md:text-[44px]">
+          <h2 id="nadpis-ceny-podle-velikosti" className="mt-2 text-[28px] md:text-[36px]">
             Ceny podle velikosti obce
           </h2>
           <p className="mt-3 text-[17px] text-sediva">
@@ -224,24 +201,20 @@ export default function Cenik() {
       {/* Zavedení, hodinovka a doplňkové služby */}
       <section aria-labelledby="zavedeni-sluzby" className="mt-20">
         <div className="max-w-[42em]">
-          <p className="rubrika">Zavedení a individuální péče</p>
-          <h2 id="zavedeni-sluzby" className="mt-2 text-[32px] md:text-[44px]">
-            Poplatek za nasazení a služby experta
+          <h2 id="zavedeni-sluzby" className="mt-2 text-[28px] md:text-[36px]">
+            Zavedení webu a práce navíc
           </h2>
           <p className="mt-3 text-[17px] text-sediva">
-            Při přechodu na CodeKom se obec nemusí starat o technické detaily. Web nastavíme, převedeme kontakty i úřední desku a obsluhu zaškolíme.
+            Web nastavíme, převedeme kontakty i úřední desku a obsluhu zaškolíme.
           </p>
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
+        <div className="mt-10 grid gap-12 md:grid-cols-2">
           {/* Jednorázové zavedení */}
-          <div className="sklo-svetle rounded-3xl p-8">
-            <span className="text-[13px] font-bold uppercase tracking-wider text-akcent-tmavy">
-              Jednorázově
-            </span>
-            <h3 className="mt-2 text-[26px] font-bold">Poplatek za nasazení webu</h3>
+          <div>
+            <h3 className="text-[22px]">Poplatek za nasazení webu</h3>
             <p className="mt-3 text-[16px] text-sediva">
-              Kompletní příprava webu na klíč od <strong>{kc(POPLATEK_NASAZENI.zaklad)}</strong> bez DPH podle zvolené úrovně:
+              Příprava webu od <strong>{kc(POPLATEK_NASAZENI.zaklad)}</strong> bez DPH podle zvolené úrovně:
             </p>
             <ul className="mt-6 space-y-3 text-[15px]">
               {[
@@ -260,13 +233,10 @@ export default function Cenik() {
           </div>
 
           {/* Hodinová sazba experta */}
-          <div className="sklo-svetle rounded-3xl p-8">
-            <span className="text-[13px] font-bold uppercase tracking-wider text-akcent-tmavy">
-              Zakázková práce
-            </span>
-            <h3 className="mt-2 text-[26px] font-bold">Hodinová sazba experta: {HODINOVKA_EXPERTA} Kč</h3>
+          <div>
+            <h3 className="text-[22px]">Hodinová sazba experta: {HODINOVKA_EXPERTA} Kč</h3>
             <p className="mt-3 text-[16px] text-sediva">
-              Potřebujete specifické grafické práce, pomoc se starým archivem nebo konzultaci? Náš specialista je k dispozici za pevnou hodinovou sazbu <strong>{HODINOVKA_EXPERTA} Kč / hod</strong> bez DPH.
+              Grafika, pomoc se starým archivem nebo konzultace. Cena je bez DPH.
             </p>
             <div className="mt-6 space-y-3">
               {DOPLNKOVE_SLUZBY.slice(1).map((s) => (
@@ -286,8 +256,7 @@ export default function Cenik() {
       {/* AI hlasový bot na telefonní lince */}
       <section id="hlasovy-bot" aria-labelledby="nadpis-hlasovy-bot" className="mt-20 scroll-mt-28">
         <div className="max-w-[42em]">
-          <p className="rubrika">Doplněk na připlacení</p>
-          <h2 id="nadpis-hlasovy-bot" className="mt-2 text-[32px] md:text-[44px]">
+          <h2 id="nadpis-hlasovy-bot" className="mt-2 text-[28px] md:text-[36px]">
             AI hlasový bot na telefonní lince
           </h2>
           <p className="mt-3 text-[17px] text-sediva">
@@ -295,8 +264,8 @@ export default function Cenik() {
           </p>
         </div>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <li className="sklo-svetle flex flex-col rounded-3xl p-7">
-            <span className="text-[13px] font-bold uppercase tracking-wider text-akcent-tmavy">Bez paušálu</span>
+          <li className="border border-linka bg-white flex flex-col rounded-xl p-7">
+            <h3 className="text-[19px]">Bez paušálu</h3>
             <p className="mt-3 text-[32px] font-extrabold tracking-tight">
               {kcSekunda(HLASOVY_BOT.zaSekundu)}
               <span className="block text-[15px] font-normal text-sediva">za sekundu hovoru</span>
@@ -304,8 +273,8 @@ export default function Cenik() {
             <p className="mt-4 text-[15px] text-sediva">Žádný měsíční poplatek. Hodí se na vyzkoušení nebo pro linku s málo hovory.</p>
           </li>
           {HLASOVY_BOT.pausaly.map((p) => (
-            <li key={p.klic} className="sklo-svetle flex flex-col rounded-3xl p-7">
-              <span className="text-[13px] font-bold uppercase tracking-wider text-akcent-tmavy">Paušál {p.nazev}</span>
+            <li key={p.klic} className="border border-linka bg-white flex flex-col rounded-xl p-7">
+              <h3 className="text-[19px]">Paušál {p.nazev}</h3>
               <p className="mt-3 text-[32px] font-extrabold tracking-tight">
                 {kc(p.mesicne)}
                 <span className="block text-[15px] font-normal text-sediva">měsíčně</span>
@@ -322,7 +291,7 @@ export default function Cenik() {
         </ul>
         <ul className="mt-6 grid gap-3 md:grid-cols-2">
           {HLASOVY_BOT.pravidla.map((r) => (
-            <li key={r} className="flex items-start gap-2.5 rounded-2xl bg-plocha p-4 text-[16px]">
+            <li key={r} className="flex items-start gap-2.5 rounded-lg bg-plocha p-4 text-[16px]">
               <span className="mt-2 size-1.5 shrink-0 rounded-full bg-akcent-tmavy" aria-hidden="true" />
               <span>{r}</span>
             </li>
@@ -334,22 +303,20 @@ export default function Cenik() {
       {/* Digitální doplňky */}
       <section id="digitalni-doplnky" aria-labelledby="nadpis-doplnky" className="mt-20 scroll-mt-28">
         <div className="max-w-[44em]">
-          <p className="rubrika">Digitální doplňky</p>
-          <h2 id="nadpis-doplnky" className="mt-2 text-[32px] md:text-[44px]">
+          <h2 id="nadpis-doplnky" className="mt-2 text-[28px] md:text-[36px]">
             Další digitální služby pro úřad a občany
           </h2>
           <p className="mt-3 text-[17px] text-sediva">
             Doplňky jdou přikoupit ke kterékoli úrovni a kdykoli zrušit. Měsíční doplňky přičte i kalkulačka níže.
           </p>
         </div>
-        <ul className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="radky mt-8">
           {DIGITALNI_DOPLNKY.map((d) => (
-            <li key={d.klic} className="sklo-svetle flex flex-col rounded-3xl p-7">
-              <h3 className="text-[20px] font-bold leading-snug">{d.nazev}</h3>
-              <p className="mt-2 flex-1 text-[15px] leading-relaxed text-sediva">{d.popis}</p>
-              <p className="mt-4 border-t border-linka pt-3">
-                <span className="text-[22px] font-bold text-noc">od {kc(d.cenaOd)}</span>{' '}
-                <span className="text-[14px] text-sediva">{d.jednotka} bez DPH</span>
+            <li key={d.klic} className="gap-8 md:grid md:grid-cols-[1.2fr_2fr_11em]">
+              <h3 className="text-[18px]">{d.nazev}</h3>
+              <p className="mt-1 text-[16px] text-sediva md:mt-0">{d.popis}</p>
+              <p className="mt-2 md:mt-0 md:text-right">
+                <strong>od {kc(d.cenaOd)}</strong> <span className="block text-[15px] text-sediva">{d.jednotka}</span>
               </p>
             </li>
           ))}
@@ -360,12 +327,11 @@ export default function Cenik() {
       {/* Kalkulačka */}
       <section id="kalkulacka" aria-labelledby="nadpis-kalkulacka" className="mt-20 scroll-mt-28">
         <div className="max-w-[42em]">
-          <p className="rubrika">Interaktivní odhad</p>
-          <h2 id="nadpis-kalkulacka" className="mt-2 text-[32px] md:text-[44px]">
+          <h2 id="nadpis-kalkulacka" className="mt-2 text-[28px] md:text-[36px]">
             Spočítejte orientační cenu
           </h2>
           <p className="mt-3 text-[17px] text-sediva">
-            Zvolte parametry vaší obce a zjistěte orientační měsíční i jednorázové náklady. Přesnou nabídku pro radu či zastupitelstvo vám rádi pošleme.
+            Vyberte velikost obce a úroveň editoru. Přesnou nabídku pro radu pošleme na vyžádání.
           </p>
         </div>
         <KalkulackaCeniku />
@@ -374,51 +340,25 @@ export default function Cenik() {
       {/* Katalog součástek pro chytrou obec */}
       <section id="soucastky" aria-labelledby="katalog-soucastky" className="mt-24 scroll-mt-28">
         <div className="max-w-[44em]">
-          <p className="rubrika">Modul Chytré budovy a IoT</p>
-          <h2 id="katalog-soucastky" className="mt-2 text-[32px] md:text-[44px]">
-            Katalog součástek pro chytřejší obec
+          <h2 id="katalog-soucastky" className="mt-2 text-[28px] md:text-[36px]">
+            Zařízení do obecních budov
           </h2>
           <p className="mt-3 text-[17px] text-sediva">
-            Prvky, které propojují web a aplikaci CodeKom s fyzickým světem v obci. Fungují spolehlivě a samostatně i bez připojení k internetu.
+            Topení a čidla řídí brána v budově i bez internetu. U zámků a kamer to záleží na zařízení, v katalogu je to u každého napsané.
           </p>
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {SOUCASTKY_CHYTRA_OBEC.filter((x) => x.cenaOd !== undefined).map((item) => (
-            <div
-              key={item.klic}
-              className="sklo-svetle flex flex-col justify-between rounded-3xl p-7 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl"
-            >
-              <div>
-                <span className="inline-block rounded-full bg-white px-3 py-1 text-[12px] font-bold uppercase tracking-wider text-akcent-tmavy border border-linka">
-                  {item.kategorie}
-                </span>
-                <h3 className="mt-4 text-[22px] font-bold leading-snug">{item.nazev}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-sediva">{item.popis}</p>
-
-                <div className="mt-4 rounded-2xl bg-white/70 p-4 border border-linka/60">
-                  <span className="block text-[12px] font-semibold uppercase tracking-wider text-sediva">
-                    Přínos pro obec
-                  </span>
-                  <p className="mt-1 text-[14px] leading-relaxed text-text font-medium">
-                    {item.prinos}
-                  </p>
-                </div>
-              </div>
-
-              <div className="mt-6 border-t border-linka pt-4 flex items-baseline justify-between">
-                <div>
-                  <span className="block text-[12px] text-sediva">Orientačně od</span>
-                  <span className="text-[22px] font-bold text-noc">
-                    {item.cenaOd !== undefined ? kc(item.cenaOd) : DOPLNIT_CENU_ZARIZENI}
-                  </span>
-                  <span className="text-[13px] text-sediva"> / {item.jednotka}</span>
-                </div>
-                <span className="text-[12px] text-sediva">bez DPH</span>
-              </div>
-            </div>
+        <ul className="radky mt-8">
+          {SOUCASTKY_CHYTRA_OBEC.filter((x) => x.cenaOd !== undefined).map((x) => (
+            <li key={x.klic} className="gap-8 md:grid md:grid-cols-[1.2fr_2fr_11em]">
+              <h3 className="text-[18px]">{x.nazev}</h3>
+              <p className="mt-1 text-[16px] text-sediva md:mt-0">{x.prinos}</p>
+              <p className="mt-2 md:mt-0 md:text-right">
+                <strong>od {kc(x.cenaOd ?? 0)}</strong> <span className="block text-[15px] text-sediva">za {x.jednotka} bez DPH</span>
+              </p>
+            </li>
           ))}
-        </div>
+        </ul>
         <p className="stitek mt-4">{STITEK_CENY}</p>
         <p className="mt-6">
           <Link href="/katalog" className="tlacitko">
@@ -429,7 +369,7 @@ export default function Cenik() {
 
       {/* Jak se platí a co v ceně není, z cenik.md */}
       <div className="mt-24 grid gap-6 md:grid-cols-2">
-        <section aria-labelledby="jak-se-plati" className="sklo-svetle rounded-3xl p-8">
+        <section aria-labelledby="jak-se-plati" className="border border-linka bg-white rounded-xl p-8">
           <h2 id="jak-se-plati" className="text-[26px] font-bold">
             Jak se platí
           </h2>
@@ -437,7 +377,7 @@ export default function Cenik() {
             <Markdown html={naHtml(cast('Jak se platí'))} />
           </div>
         </section>
-        <section aria-labelledby="co-v-cene-neni" className="sklo-svetle rounded-3xl p-8">
+        <section aria-labelledby="co-v-cene-neni" className="border border-linka bg-white rounded-xl p-8">
           <h2 id="co-v-cene-neni" className="text-[26px] font-bold">
             Co v ceně není
           </h2>
@@ -449,18 +389,17 @@ export default function Cenik() {
 
       {/* Garance a férová smlouva */}
       <section aria-labelledby="podminky-zaruky" className="mt-24">
-        <div className="na-tmave zare relative isolate overflow-hidden rounded-[32px] bg-noc px-6 py-14 md:px-14 md:py-16">
-          <p className="rubrika">Jistota pro zastupitele</p>
-          <h2 id="podminky-zaruky" className="mt-2 text-[32px] md:text-[46px]">
+        <div className="na-tmave obzor relative isolate overflow-hidden rounded-xl bg-noc px-6 py-14 md:px-14 md:py-16">
+          <h2 id="podminky-zaruky" className="mt-2 text-[28px] md:text-[36px]">
             Férové podmínky z naší smlouvy
           </h2>
           <p className="mt-3 max-w-[38em] text-[17px] text-white/90">
-            Smlouvu navrhujeme tak, aby obec chránila a neuvazovala. Vzorovou smlouvu i podmínky si můžete stáhnout a zkontrolovat.
+            Vzorovou smlouvu si můžete stáhnout a dát zkontrolovat.
           </p>
 
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             {PODMINKY_SMLOUVY.map((p) => (
-              <div key={p.titul} className="sklo rounded-2xl p-6">
+              <div key={p.titul} className="sklo rounded-lg p-6">
                 <h3 className="text-[20px] font-bold text-white">{p.titul}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-white/90">{p.text}</p>
               </div>
@@ -480,7 +419,7 @@ export default function Cenik() {
 
       <VyzvaSekce
         nadpis="Připravíme nabídku pro vaši obec"
-        perex="Napište nám velikost vaší obce a jaké moduly byste rádi využili. Pošleme přesnou písemnou nabídku pro jednání rady."
+        perex="Napište počet obyvatel a které části chcete. Pošleme písemnou nabídku pro jednání rady."
       />
     </div>
   )

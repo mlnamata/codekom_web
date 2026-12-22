@@ -22,7 +22,7 @@ const UROVNE: { klic: KlicUrovne; nazev: string }[] = [
 ]
 
 const poleInput =
-  'mt-2 block min-h-12 w-full rounded-2xl border border-linka bg-white px-4 text-[16px] text-text transition-all focus:border-akcent-tmavy focus:outline-none focus:ring-2 focus:ring-akcent-tmavy/20'
+  'mt-2 block min-h-12 w-full rounded-lg border border-linka bg-white px-4 text-[16px] text-text transition-all focus:border-akcent-tmavy focus:outline-none focus:ring-2 focus:ring-akcent-tmavy/20'
 
 const omez = (n: number, max: number) => Math.max(0, Math.min(max, Math.floor(n) || 0))
 
@@ -119,7 +119,7 @@ export function KalkulackaCeniku() {
   const shrnuti = naMiru ? (pridavky > 0 ? `${kc(pridavky)} + web podle nabídky` : 'Cenu pošleme v nabídce') : kc(celkem)
 
   return (
-    <div className="kalkulacka sklo-svetle my-8 rounded-3xl border border-white/80 p-6 md:p-8">
+    <div className="kalkulacka border border-linka bg-white my-8 rounded-xl border border-white/80 p-6 md:p-8">
       <div className="grid gap-8 lg:grid-cols-12">
         {/* Dokud se kalkulačka nenačte, jsou pole neaktivní: změna před načtením by se ztratila a cena by neodpovídala výběru. */}
         <fieldset disabled={!nacteno} aria-busy={!nacteno} className="m-0 grid min-w-0 gap-5 border-0 p-0 lg:col-span-7">
@@ -207,15 +207,15 @@ export function KalkulackaCeniku() {
 
         {/* Na telefonu je výsledek až pod formulářem, proto lišta s cenou drží u spodního okraje obrazovky. */}
         <div className="neTisknout sticky bottom-3 z-20 -mt-2 lg:hidden" aria-hidden="true">
-          <div className="na-tmave flex items-center justify-between gap-3 rounded-2xl bg-noc px-5 py-3 text-white shadow-2xl">
+          <div className="na-tmave flex items-center justify-between gap-3 rounded-lg bg-noc px-5 py-3 text-white">
             <span className="text-[14px] text-sediva-tma">Měsíčně od</span>
             <span className="text-[20px] font-extrabold">{shrnuti}</span>
           </div>
         </div>
 
-        <div className="vysledek na-tmave flex flex-col justify-between rounded-2xl bg-noc p-6 text-white lg:col-span-5">
+        <div className="vysledek na-tmave flex flex-col justify-between rounded-lg bg-noc p-6 text-white lg:col-span-5">
           <div aria-live="polite">
-            <span className="text-[14px] font-semibold uppercase tracking-wider text-sediva-tma">Měsíční poplatek</span>
+            <span className="text-[14px] font-semibold text-sediva-tma">Měsíční poplatek</span>
             {naMiru ? (
               <>
                 <span className="mt-1 block text-[28px] font-extrabold leading-tight text-white">Cenu pošleme v nabídce</span>
@@ -242,7 +242,7 @@ export function KalkulackaCeniku() {
             ) : null}
 
             <div className="mt-6 border-t border-white/10 pt-4">
-              <span className="text-[13px] font-semibold uppercase tracking-wider text-sediva-tma">Jednorázově</span>
+              <span className="text-[13px] font-semibold text-sediva-tma">Jednorázově</span>
               <p className="mt-1 text-[24px] font-bold text-white">od {kc(jednorazove)}</p>
               <ul className="mt-1 space-y-1 text-[14px] text-white/85">
                 <li>Nasazení od {kc(POPLATEK_NASAZENI[n.uroven])}</li>

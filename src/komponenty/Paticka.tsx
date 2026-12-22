@@ -38,7 +38,7 @@ const SLOUPCE = [
 
 export function Paticka() {
   return (
-    <footer className="na-tmave zare mt-24 bg-noc text-white">
+    <footer className="na-tmave obzor mt-24 bg-noc text-white">
       <div className="obal grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <img src="/brand-svg/logo-bile.svg" alt="CodeKom, Tvoříme kódy pro lidi." width={941} height={630} className="h-auto w-[180px]" />
@@ -48,7 +48,7 @@ export function Paticka() {
         </div>
         {SLOUPCE.map((s) => (
           <nav key={s.nadpis} aria-label={s.nadpis}>
-            <h2 className="mb-2 text-[15px] font-medium text-sediva-tma" style={{ color: '#a9afbd' }}>
+            <h2 className="mb-2 text-[16px] font-semibold">
               {s.nadpis}
             </h2>
             <ul>

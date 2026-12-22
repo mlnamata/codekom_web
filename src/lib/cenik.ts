@@ -1,32 +1,11 @@
-/** Orientační ceny „od“ podle docs/navrh-platformy/04-admin-editor.md, platí ke 4. 11. 2026. */
+import { CENA_BUDOVY, CENA_URADU, CENY_WEBU, HODINOVKA_EXPERTA, POPLATEK_NASAZENI, VELIKOSTI, type KlicUrovne } from '@codekom/cenik'
+
+/** Ceny jsou společné s platformou, mění se v codecom (packages/cenik). */
+export { CENA_BUDOVY, CENA_URADU, CENY_WEBU, HODINOVKA_EXPERTA, POPLATEK_NASAZENI, VELIKOSTI }
+export type { KlicUrovne }
+
+/** Štítek u každé orientační ceny (docs/navrh-platformy/04-admin-editor.md). */
 export const STITEK_CENY = 'Orientační cena, přesnou pošleme v nabídce. Platí ke 4. 11. 2026.'
-
-export const VELIKOSTI = [
-  { klic: 'do500', nazev: 'do 500 obyvatel' },
-  { klic: '500-2000', nazev: '500–2 000 obyvatel' },
-  { klic: '2000-10000', nazev: '2 000–10 000 obyvatel' },
-] as const
-
-export type KlicUrovne = 'zaklad' | 'pokrocily' | 'advance'
-
-export const CENY_WEBU: Record<KlicUrovne, [number, number, number]> = {
-  zaklad: [590, 990, 1690],
-  pokrocily: [890, 1490, 2490],
-  advance: [1490, 2290, 3790],
-}
-
-export const CENA_URADU: [number, number, number] = [600, 1000, 2000]
-export const CENA_BUDOVY = 390
-
-/** Jednorázový poplatek za zavedení, nastavení šablony a základní migraci. */
-export const POPLATEK_NASAZENI: Record<KlicUrovne, number> = {
-  zaklad: 4900,
-  pokrocily: 8900,
-  advance: 14900,
-}
-
-/** Hodinová sazba specialisty pro individuální zakázkové úpravy a konzultace. */
-export const HODINOVKA_EXPERTA = 750
 
 /** Funguje zařízení bez internetu: ano, ne, nebo to ještě ověřujeme. */
 export type BezInternetu = 'ano' | 'ne' | 'overit'
@@ -191,7 +170,7 @@ export const DOPLNKOVE_SLUZBY = [
   {
     nazev: 'Prezenční školení na obecním úřadě',
     cena: 'od 3 500 Kč za půlden',
-    popis: 'Praktický workshop pro starostu, účetní, zastupitele a redaktory místních spolků přímo u vás na úřadě.',
+    popis: 'Školení pro starostu, účetní, zastupitele a redaktory spolků u vás na úřadě.',
   },
   {
     nazev: 'Balíček SMS zpráv pro občany',
