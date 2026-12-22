@@ -15,7 +15,7 @@ CodeKom je pro všechny obce a města bez ohledu na počet obyvatel: od malých 
 Web často dělal někdo známý, žádosti jsou na papíře a klíče od sálu předává starosta osobně.
 
 - Úroveň editoru Základ je navržená pro člověka, který má na web jednu až dvě hodiny týdně.
-- Šablony Náves, Zvonice nebo Lupa mají málo prvků a jasné místo pro každou věc.
+- Šablony [Sirius](/ukazky/naves), [Vega](/ukazky/zvonice) nebo [Pollux](/ukazky/lupa) mají málo prvků a jasné místo pro každou věc.
 - Rezervace sálu s časovým kódem do zámku a topení na dálku z modulu Chytré budovy.
 
 ### Od 500 do 2 000 obyvatel
@@ -23,7 +23,7 @@ Web často dělal někdo známý, žádosti jsou na papíře a klíče od sálu 
 Web, hlášení občanům a poplatky bývají u různých dodavatelů a účty za energie budov jsou vysoké.
 
 - Jeden systém místo několika dodavatelů: web, úřední deska, aplikace, poplatky a rezervace.
-- Šablona Lípa s hledáním „Co potřebujete vyřídit?“.
+- Šablona [Deneb](/ukazky/lipa) s hledáním „Co potřebujete vyřídit?“.
 - Měření spotřeby energie po budovách.
 
 ## Města a větší obce
@@ -31,12 +31,12 @@ Web, hlášení občanům a poplatky bývají u různých dodavatelů a účty z
 Pro města a obce od 2 000 do 10 000 obyvatel i pro větší sídla s více budovami, odbory a redaktory, kteří na webu pracují.
 
 - Úrovně Pokročilý a Advance se schvalováním před zveřejněním a s více uživateli.
-- Šablona Radnice s nabídkou pro občany, podnikatele a návštěvníky.
+- Šablona [Antares](/ukazky/radnice) s nabídkou pro občany, podnikatele a návštěvníky.
 - Weby organizací obce pod jednou správou.
 
 ## Mikroregion a místní akční skupina
 
-Společnou správu více obcí najednou zatím připravujeme. Šablona Mikroregion dnes ukazuje části jedné obce a co se v nich děje. Jestli máte zájem jako svazek obcí nebo MAS, [napište nám](/kontakt).
+Společnou správu více obcí najednou zatím připravujeme. Šablona [Fomalhaut](/ukazky/mikroregion) dnes ukazuje části jedné obce a co se v nich děje. Jestli máte zájem jako svazek obcí nebo MAS, [napište nám](/kontakt).
 
 ## Organizace obce
 

@@ -17,9 +17,8 @@ const ODKAZY: [string, string][] = [
 export default function NenalezenaStranka() {
   return (
     <div className="obal py-24 md:py-32">
-      <p className="rubrika">Chyba 404</p>
-      <h1 className="mt-2 text-[40px] md:text-[60px]">Tuhle stránku jsme nenašli</h1>
-      <p className="mt-4 max-w-[36em] text-[18px] text-sediva">
+      <h1 className="mt-2 text-[38px] md:text-[56px]">Tuhle stránku jsme nenašli</h1>
+      <p className="mt-4 max-w-[36em] ">
         Adresa je možná překlepnutá, nebo stránka už neexistuje. Pokračujte na úvodní stránku nebo do jedné z hlavních částí webu.
       </p>
       <p className="mt-8">

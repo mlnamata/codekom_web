@@ -43,3 +43,9 @@ export function dosadFirmu(text: string): string {
     return udajFirmy(klic) ?? cela
   })
 }
+
+export const odkazTel = (telefon: string): string => `tel:${telefon.replace(/[^\d+]/g, '')}`
+
+export function odkazMailto(email: string, predmet = 'Dotaz na web CodeKom pro obec', telo = ''): string {
+  return `mailto:${email}?subject=${encodeURIComponent(predmet)}${telo ? `&body=${encodeURIComponent(telo)}` : ''}`
+}

@@ -8,14 +8,14 @@ export const NAVIGACE = [
   { href: '/ukazky', text: 'Šablony' },
   { href: '/urovne', text: 'Úrovně' },
   { href: '/cenik', text: 'Ceník' },
-  { href: '/katalog', text: 'Katalog' },
   { href: '/co-umime', text: 'Co umíme' },
   { href: '/pro-koho', text: 'Pro koho' },
   { href: '/prechod', text: 'Přechod' },
+  { href: '/ke-stazeni', text: 'Ke stažení' },
 ]
 
 /**
- * Tmavé skleněné záhlaví s aktivním stavem a rozmazáním pozadí.
+ * Světlé záhlaví, aktivní stránka má modrou linku.
  * Na telefonu rozbalovací nabídka v `<details>` fungující i bez JavaScriptu.
  */
 export function Hlavicka() {
@@ -54,19 +54,19 @@ export function Hlavicka() {
   }
 
   return (
-    <header className="na-tmave sticky top-0 z-40 border-b border-white/10 bg-[#07080c]/94 backdrop-blur-xl shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
+    <header className="sticky top-0 z-40 border-b border-linka bg-white/90 backdrop-blur-md">
       <a
         href="#obsah"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-white focus:px-4 focus:py-3 focus:font-semibold focus:text-noc focus:shadow-2xl focus:outline-3 focus:outline-akcent-tmavy"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-white focus:px-4 focus:py-3 focus:font-semibold focus:text-noc"
       >
         Přeskočit na obsah
       </a>
       <div className="obal flex min-h-[72px] items-center justify-between gap-6">
         <Link href="/" className="inline-flex min-h-11 shrink-0 items-center transition-opacity hover:opacity-90" aria-label="CodeKom, úvodní stránka">
-          <Logo bile />
+          <Logo />
         </Link>
         <nav aria-label="Hlavní" className="hidden xl:block">
-          <ul className="flex items-center gap-0.5 rounded-full border border-white/15 bg-white/[0.05] p-1.5 shadow-inner backdrop-blur-md">
+          <ul className="flex items-center gap-1">
             {NAVIGACE.map((n) => {
               const akt = jeAktivni(n.href)
               return (
@@ -74,11 +74,7 @@ export function Hlavicka() {
                   <Link
                     href={n.href}
                     aria-current={akt ? 'page' : undefined}
-                    className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-3 text-[15px] font-medium no-underline transition-all duration-200 ${
-                      akt
-                        ? 'border border-white/20 bg-white/15 font-semibold text-white shadow-xs'
-                        : 'text-white/80 hover:bg-white/10 hover:text-white'
-                    }`}
+                    className={`inline-flex min-h-11 items-center whitespace-nowrap px-2.5 text-[16px] font-semibold no-underline decoration-2 underline-offset-8 hover:underline ${akt ? 'text-akcent-tmavy underline' : 'text-text'}`}
                   >
                     {n.text}
                   </Link>
@@ -91,13 +87,13 @@ export function Hlavicka() {
           Napište nám
         </Link>
         <details ref={menu} className="relative xl:hidden">
-          <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 font-medium text-white transition-colors hover:bg-white/10 select-none [&::-webkit-details-marker]:hidden">
-            <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true" className="stroke-white">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-xl border-2 border-akcent-tmavy px-4 font-bold text-akcent-tmavy select-none [&::-webkit-details-marker]:hidden">
+            <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true" className="stroke-current">
               <path d="M1 1h16M1 7h16M1 13h16" strokeWidth="2" strokeLinecap="round" />
             </svg>
             <span>Menu</span>
           </summary>
-          <nav aria-label="Hlavní" className="absolute right-0 top-14 w-68 rounded-2xl border border-white/15 bg-[#0c0e14]/98 p-3 shadow-2xl shadow-black/80 backdrop-blur-2xl z-50">
+          <nav aria-label="Hlavní" className="absolute right-0 top-14 z-50 w-68 rounded-2xl border border-linka bg-white p-3 shadow-lg">
             <ul className="flex flex-col gap-1">
               {NAVIGACE.map((n) => {
                 const akt = jeAktivni(n.href)
@@ -106,18 +102,14 @@ export function Hlavicka() {
                     <Link
                       href={n.href}
                       aria-current={akt ? 'page' : undefined}
-                      className={`flex min-h-11 items-center rounded-xl px-3.5 text-[15px] no-underline transition-colors ${
-                        akt
-                          ? 'border border-white/15 bg-white/15 font-semibold text-white'
-                          : 'text-white/85 hover:bg-white/10 hover:text-white'
-                      }`}
+                      className={`flex min-h-11 items-center rounded-xl px-3.5 font-semibold no-underline hover:bg-plocha ${akt ? 'bg-plocha text-akcent-tmavy' : 'text-text'}`}
                     >
                       {n.text}
                     </Link>
                   </li>
                 )
               })}
-              <li className="mt-2 border-t border-white/10 pt-2">
+              <li className="mt-2 border-t border-linka pt-3">
                 <Link href="/kontakt" className="tlacitko w-full">
                   Napište nám
                 </Link>

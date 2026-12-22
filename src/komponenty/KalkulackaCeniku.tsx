@@ -3,38 +3,23 @@ import { useEffect, useState, type ChangeEvent } from 'react'
 import {
   HODINOVKA_EXPERTA,
   MESICNI_DOPLNKY,
-  POPLATEK_NASAZENI,
   STITEK_CENY,
   VELIKOSTI_KALKULACKY,
   cenaDoplnku,
   cenaHlasovehoBota,
   jeNaMiru,
   kc,
-  spocitej,
-  spocitejJednorazove,
   type KlicUrovne,
 } from '@/lib/cenik'
+import { PodkladProRadu } from '@/komponenty/PodkladProRadu'
+import { odkazMailto } from '@/lib/firma'
+import { NAZVY_UROVNI, sestavPodklad, textPoptavky, type Nastaveni } from '@/lib/podklad'
 
-const UROVNE: { klic: KlicUrovne; nazev: string }[] = [
-  { klic: 'zaklad', nazev: 'Základ' },
-  { klic: 'pokrocily', nazev: 'Pokročilý' },
-  { klic: 'advance', nazev: 'Advance' },
-]
+const UROVNE = (Object.keys(NAZVY_UROVNI) as KlicUrovne[]).map((klic) => ({ klic, nazev: NAZVY_UROVNI[klic] }))
 
-const poleInput =
-  'mt-2 block min-h-12 w-full rounded-2xl border border-linka bg-white px-4 text-[16px] text-text transition-all focus:border-akcent-tmavy focus:outline-none focus:ring-2 focus:ring-akcent-tmavy/20'
+const poleInput = 'mt-1.5 block min-h-12 w-full rounded-xl border-2 border-[#8792a1] bg-white px-3 text-[18px] text-text focus:border-akcent-tmavy'
 
 const omez = (n: number, max: number) => Math.max(0, Math.min(max, Math.floor(n) || 0))
-
-interface Nastaveni {
-  velikost: number
-  uroven: KlicUrovne
-  urad: boolean
-  budovy: number
-  hodiny: number
-  sekundy: number
-  doplnky: string[]
-}
 
 const VYCHOZI: Nastaveni = { velikost: 0, uroven: 'zaklad', urad: false, budovy: 0, hodiny: 0, sekundy: 0, doplnky: [] }
 
@@ -66,10 +51,14 @@ function doAdresy(n: Nastaveni): string {
   return q ? `?${q}` : ''
 }
 
-export function KalkulackaCeniku() {
+/** `email` a `kontakt` jsou z proměnných FIRMA_*. Bez e-mailu zůstane jen kopírování textu poptávky. */
+export function KalkulackaCeniku({ email, kontakt }: { email: string | null; kontakt: string }) {
   const [n, setN] = useState<Nastaveni>(VYCHOZI)
   const [nacteno, setNacteno] = useState(false)
   const [zprava, setZprava] = useState('')
+  /** Název obce je jen v paměti stránky: nejde do adresy ani na server. */
+  const [obec, setObec] = useState('')
+  const [odkaz, setOdkaz] = useState('')
   const zmen = (cast: Partial<Nastaveni>) => setN((stare) => ({ ...stare, ...cast }))
 
   // Po načtení převezme nastavení z odkazu, pak ho při každé změně zapisuje zpět do adresy.
@@ -83,47 +72,48 @@ export function KalkulackaCeniku() {
     if (!nacteno) return
     const adresa = `${window.location.pathname}${doAdresy(n)}${window.location.hash}`
     window.history.replaceState(null, '', adresa)
+    // Odkaz potřebuje adresu webu, kterou zná až prohlížeč.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setOdkaz(`${window.location.origin}${window.location.pathname}${doAdresy(n)}#kalkulacka`)
   }, [n, nacteno])
 
   const naMiru = jeNaMiru(n.velikost)
-  const mesicniCena = spocitej(n.velikost, n.uroven, n.urad, n.budovy)
-  const jednorazove = spocitejJednorazove(n.uroven, n.hodiny)
+  const podklad = sestavPodklad(n)
   const bot = cenaHlasovehoBota(n.sekundy)
   const doplnky = cenaDoplnku(n.doplnky)
   const pridavky = bot.cena + doplnky
-  const celkem = mesicniCena + pridavky
   const cislo = (max: number, klic: 'budovy' | 'hodiny' | 'sekundy') => (e: ChangeEvent<HTMLInputElement>) =>
     zmen({ [klic]: omez(Number(e.target.value), max) })
 
-  const kopirujOdkaz = async () => {
-    const odkaz = `${window.location.origin}${window.location.pathname}${doAdresy(n)}#kalkulacka`
+  const kopiruj = async (text: string, hotovo: string) => {
     try {
-      await navigator.clipboard.writeText(odkaz)
-      setZprava('Odkaz na výpočet je zkopírovaný. Vložte ho do e-mailu pro radu.')
+      await navigator.clipboard.writeText(text)
+      setZprava(hotovo)
     } catch {
-      setZprava(`Odkaz se nepodařilo zkopírovat. Zkopírujte ho z adresního řádku: ${odkaz}`)
+      setZprava('Prohlížeč kopírování nepovolil. Zkopírujte adresu stránky z adresního řádku, výpočet je v ní uložený.')
     }
   }
 
   const vytiskni = () => {
     const html = document.documentElement
-    html.classList.add('tisk-kalkulacky')
+    html.classList.add('tisk-podkladu')
     const uklid = () => {
-      html.classList.remove('tisk-kalkulacky')
+      html.classList.remove('tisk-podkladu')
       window.removeEventListener('afterprint', uklid)
     }
     window.addEventListener('afterprint', uklid)
     window.print()
   }
 
-  const shrnuti = naMiru ? (pridavky > 0 ? `${kc(pridavky)} + web podle nabídky` : 'Cenu pošleme v nabídce') : kc(celkem)
+  const shrnuti = naMiru ? (pridavky > 0 ? `${kc(pridavky)} + web podle nabídky` : 'Cenu pošleme v nabídce') : kc(podklad.mesicneCelkem ?? 0)
 
   return (
-    <div className="kalkulacka sklo-svetle my-8 rounded-3xl border border-white/80 p-6 md:p-8">
-      <div className="grid gap-8 lg:grid-cols-12">
+    <>
+    <div className="mt-8">
+      <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
         {/* Dokud se kalkulačka nenačte, jsou pole neaktivní: změna před načtením by se ztratila a cena by neodpovídala výběru. */}
         <fieldset disabled={!nacteno} aria-busy={!nacteno} className="m-0 grid min-w-0 gap-5 border-0 p-0 lg:col-span-7">
-          <label className="block font-medium text-text">
+          <label className="block font-bold text-text">
             Velikost obce
             <select className={poleInput} value={n.velikost} onChange={(e) => zmen({ velikost: Number(e.target.value) })}>
               {VELIKOSTI_KALKULACKY.map((v, i) => (
@@ -134,7 +124,7 @@ export function KalkulackaCeniku() {
             </select>
           </label>
 
-          <label className="block font-medium text-text">
+          <label className="block font-bold text-text">
             Úroveň webu
             <select className={poleInput} value={n.uroven} onChange={(e) => zmen({ uroven: e.target.value as KlicUrovne })}>
               {UROVNE.map((u) => (
@@ -146,7 +136,7 @@ export function KalkulackaCeniku() {
           </label>
 
           <fieldset>
-            <legend className="font-medium text-text">Digitální úřad</legend>
+            <legend className="font-bold text-text">Digitální úřad</legend>
             <div className="mt-2 flex gap-6">
               {(
                 [
@@ -155,41 +145,41 @@ export function KalkulackaCeniku() {
                 ] as const
               ).map(([h, t]) => (
                 <label key={t} className="inline-flex min-h-11 cursor-pointer items-center gap-2.5">
-                  <input type="radio" name="urad" className="size-5 accent-noc" checked={n.urad === h} onChange={() => zmen({ urad: h })} />
+                  <input type="radio" name="urad" className="size-5 accent-smalt" checked={n.urad === h} onChange={() => zmen({ urad: h })} />
                   <span className="text-[16px]">{t}</span>
                 </label>
               ))}
             </div>
           </fieldset>
 
-          <label className="block font-medium text-text">
+          <label className="block font-bold text-text">
             Počet budov s modulem Chytré budovy
             <input type="number" min={0} max={50} inputMode="numeric" className={poleInput} value={n.budovy} onChange={cislo(50, 'budovy')} />
           </label>
 
-          <label className="block font-medium text-text">
+          <label className="block font-bold text-text">
             Hodiny práce experta navíc
-            <span className="block text-[14px] font-normal text-sediva">{kc(HODINOVKA_EXPERTA)} za hodinu bez DPH, jednorázově</span>
+            <span className="block text-[16px] font-normal text-sediva">{kc(HODINOVKA_EXPERTA)} za hodinu bez DPH, jednorázově</span>
             <input type="number" min={0} max={500} inputMode="numeric" className={poleInput} value={n.hodiny} onChange={cislo(500, 'hodiny')} />
           </label>
 
-          <label className="block font-medium text-text">
+          <label className="block font-bold text-text">
             Sekundy hovorů AI hlasového bota za měsíc
-            <span className="block text-[14px] font-normal text-sediva">
+            <span className="block text-[16px] font-normal text-sediva">
               Účtuje se po sekundách (100&nbsp;minut = 6&nbsp;000&nbsp;sekund), počítáme nejlevnější variantu
             </span>
             <input type="number" min={0} max={6000000} inputMode="numeric" className={poleInput} value={n.sekundy} onChange={cislo(6000000, 'sekundy')} />
           </label>
 
           <fieldset>
-            <legend className="font-medium text-text">Měsíční digitální doplňky</legend>
+            <legend className="font-bold text-text">Měsíční digitální doplňky</legend>
             <ul className="mt-2 grid gap-1 sm:grid-cols-2">
               {MESICNI_DOPLNKY.map((d) => (
                 <li key={d.klic}>
                   <label className="flex min-h-11 cursor-pointer items-start gap-2.5 py-1.5">
                     <input
                       type="checkbox"
-                      className="mt-0.5 size-5 shrink-0 accent-noc"
+                      className="mt-0.5 size-5 shrink-0 accent-smalt"
                       checked={n.doplnky.includes(d.klic)}
                       onChange={(e) =>
                         zmen({ doplnky: e.target.checked ? [...n.doplnky, d.klic] : n.doplnky.filter((k) => k !== d.klic) })
@@ -207,70 +197,87 @@ export function KalkulackaCeniku() {
 
         {/* Na telefonu je výsledek až pod formulářem, proto lišta s cenou drží u spodního okraje obrazovky. */}
         <div className="neTisknout sticky bottom-3 z-20 -mt-2 lg:hidden" aria-hidden="true">
-          <div className="na-tmave flex items-center justify-between gap-3 rounded-2xl bg-noc px-5 py-3 text-white shadow-2xl">
-            <span className="text-[14px] text-sediva-tma">Měsíčně od</span>
+          <div className="na-tmave flex items-center justify-between gap-3 rounded-2xl bg-noc px-5 py-3 text-white shadow-lg">
+            <span className="text-[16px]">Měsíčně od</span>
             <span className="text-[20px] font-extrabold">{shrnuti}</span>
           </div>
         </div>
 
-        <div className="vysledek na-tmave flex flex-col justify-between rounded-2xl bg-noc p-6 text-white lg:col-span-5">
+        <div className="vysledek na-tmave rounded-3xl bg-noc p-6 text-white md:p-7 lg:sticky lg:top-24 lg:col-span-5 lg:self-start">
           <div aria-live="polite">
-            <span className="text-[14px] font-semibold uppercase tracking-wider text-sediva-tma">Měsíční poplatek</span>
             {naMiru ? (
               <>
-                <span className="mt-1 block text-[28px] font-extrabold leading-tight text-white">Cenu pošleme v nabídce</span>
-                <span className="block text-[15px] text-white/80">pro obce nad 10 000 obyvatel</span>
+                <p className="text-[28px] font-extrabold leading-tight">Cenu pošleme v nabídce</p>
+                <p className="mt-1">pro obce nad 10 000 obyvatel</p>
               </>
             ) : (
               <>
-                <span className="mt-1 block text-sediva-tma">Orientačně od</span>
-                <span className="block text-[42px] font-extrabold leading-tight text-white" style={{ fontFamily: 'var(--font-nadpis)' }}>
-                  {kc(celkem)}
-                </span>
-                <span className="block text-[15px] text-white/80">měsíčně bez DPH</span>
+                <p>Orientačně od</p>
+                <p className="text-[48px] font-extrabold leading-none tracking-tight">{kc(podklad.mesicneCelkem ?? 0)}</p>
+                <p className="mt-1">měsíčně bez DPH</p>
               </>
             )}
             {n.sekundy > 0 ? (
-              <p className="mt-2 text-[15px] text-white/90">
+              <p className="mt-2 text-[16px]">
                 {naMiru ? 'Hlasový bot' : 'Z toho hlasový bot'} {kc(bot.cena)}, {bot.nazev}
               </p>
             ) : null}
             {doplnky > 0 ? (
-              <p className="mt-1 text-[15px] text-white/90">
+              <p className="mt-1 text-[16px]">
                 {naMiru ? 'Digitální doplňky' : 'Z toho digitální doplňky'} {kc(doplnky)}
               </p>
             ) : null}
 
-            <div className="mt-6 border-t border-white/10 pt-4">
-              <span className="text-[13px] font-semibold uppercase tracking-wider text-sediva-tma">Jednorázově</span>
-              <p className="mt-1 text-[24px] font-bold text-white">od {kc(jednorazove)}</p>
-              <ul className="mt-1 space-y-1 text-[14px] text-white/85">
-                <li>Nasazení od {kc(POPLATEK_NASAZENI[n.uroven])}</li>
-                {n.hodiny > 0 ? (
-                  <li>
-                    Práce experta {n.hodiny} h × {kc(HODINOVKA_EXPERTA)} = {kc(n.hodiny * HODINOVKA_EXPERTA)}
-                  </li>
-                ) : null}
-              </ul>
-              <p className="mt-1 text-[13px] text-sediva-tma">bez DPH</p>
-            </div>
+            <dl className="mt-5 border-t border-white/30 pt-4 text-[17px]">
+              <div className="flex justify-between gap-4 py-1">
+                <dt>Jednorázově nasazení{n.hodiny > 0 ? ` a ${n.hodiny} h experta` : ''}</dt>
+                <dd className="whitespace-nowrap font-bold">od {kc(podklad.jednorazoveCelkem)}</dd>
+              </div>
+              {podklad.prvniRok !== null && podklad.rocneCelkem !== null ? (
+                <>
+                  <div className="flex justify-between gap-4 py-1">
+                    <dt>První rok celkem</dt>
+                    <dd className="whitespace-nowrap font-bold">od {kc(podklad.prvniRok)}</dd>
+                  </div>
+                  <div className="flex justify-between gap-4 py-1">
+                    <dt>Každý další rok</dt>
+                    <dd className="whitespace-nowrap font-bold">od {kc(podklad.rocneCelkem)}</dd>
+                  </div>
+                </>
+              ) : null}
+            </dl>
           </div>
 
-          <div className="neTisknout mt-6 grid gap-2 border-t border-white/10 pt-4">
-            <button type="button" onClick={kopirujOdkaz} className="tlacitko-obrys !min-h-11 w-full">
+          <div className="mt-5 grid gap-2.5 border-t border-white/30 pt-5">
+            <label className="block font-bold">
+              Název obce
+              <span className="block text-[15px] font-normal text-sediva-tma">Do podkladu a poptávky. Nikam se neodesílá ani neukládá.</span>
+              <input type="text" autoComplete="off" maxLength={80} disabled={!nacteno} className={poleInput} value={obec} onChange={(e) => setObec(e.target.value)} />
+            </label>
+            <button type="button" onClick={vytiskni} disabled={!nacteno} className="tlacitko mt-2 w-full">
+              Vytisknout podklad pro radu
+            </button>
+            {email ? (
+              <a href={odkazMailto(email, `Poptávka webu pro obec ${obec}`.trim(), textPoptavky(n, obec, odkaz))} className="tlacitko-obrys w-full">
+                Napsat poptávku e-mailem
+              </a>
+            ) : null}
+            <button type="button" disabled={!nacteno} onClick={() => kopiruj(textPoptavky(n, obec, odkaz), 'Text poptávky je zkopírovaný. Vložte ho do e-mailu nebo datové zprávy.')} className="tlacitko-obrys w-full">
+              Zkopírovat text poptávky
+            </button>
+            <button type="button" disabled={!nacteno} onClick={() => kopiruj(odkaz, 'Odkaz na výpočet je zkopírovaný. Pošlete ho radě.')} className="tlacitko-obrys w-full">
               Zkopírovat odkaz na výpočet
             </button>
-            <button type="button" onClick={vytiskni} className="tlacitko-obrys !min-h-11 w-full">
-              Vytisknout výpočet
-            </button>
-            <p className="min-h-5 text-[13px] text-white/85" role="status">
+            <p className="min-h-6 text-[16px]" role="status">
               {zprava}
             </p>
           </div>
 
-          <p className="stitek mt-4 border-t border-white/10 pt-4 text-[13px] text-sediva-tma">{STITEK_CENY}</p>
+          <p className="stitek">{STITEK_CENY}</p>
         </div>
       </div>
     </div>
+    <PodkladProRadu n={n} obec={obec} odkaz={odkaz} kontakt={kontakt} />
+    </>
   )
 }

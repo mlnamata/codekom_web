@@ -57,10 +57,10 @@ Podrobnosti jsou na stránce [Co umíme](/co-umime).
 
 Úvodní stránky čtyř ze 23 šablon na ukázkové obci:
 
-- Snímek `naves-0-1280`. Alt text: Úvodní stránka šablony Náves pro obec Javoří Lhota, paleta Luční.
-- Snímek `lipa-0-1280`. Alt text: Úvodní stránka šablony Lípa pro obec Javoří Lhota, paleta Lipová.
-- Snímek `lupa-0-1280`. Alt text: Úvodní stránka šablony Lupa pro obec Javoří Lhota, paleta Žlutá.
-- Snímek `urad-0-1280`. Alt text: Úvodní stránka šablony Úřad pro obec Javoří Lhota, paleta Státní modrá.
+- Snímek `naves-0-1280`. Alt text: Úvodní stránka šablony Sirius pro obec Javoří Lhota, paleta Luční.
+- Snímek `lipa-0-1280`. Alt text: Úvodní stránka šablony Deneb pro obec Javoří Lhota, paleta Lipová.
+- Snímek `lupa-0-1280`. Alt text: Úvodní stránka šablony Pollux pro obec Javoří Lhota, paleta Žlutá.
+- Snímek `urad-0-1280`. Alt text: Úvodní stránka šablony Betelgeuse pro obec Javoří Lhota, paleta Státní modrá.
 
 Všech 23 najdete v [galerii ukázek](/ukazky).
 

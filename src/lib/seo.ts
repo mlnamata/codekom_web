@@ -1,8 +1,10 @@
 import { CENY_WEBU } from './cenik'
+import { udajFirmy } from './firma'
+import { proNavstevnika } from './znacky'
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
 
-/** Jen ověřené údaje. IČO, adresa a kontakty jsou [DOPLNIT], proto ve strukturovaných datech nejsou. */
+/** IČO, e-mail a telefon se přidají, jen když jsou vyplněné v proměnných FIRMA_*. */
 export const organizaceJsonLd = () => ({
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -10,6 +12,9 @@ export const organizaceJsonLd = () => ({
   url: SITE,
   logo: `${SITE}/brand-svg/logo-cerne.svg`,
   slogan: 'Tvoříme kódy pro lidi.',
+  ...(udajFirmy('IČO') ? { identifier: udajFirmy('IČO') } : {}),
+  ...(udajFirmy('e-mail') ? { email: udajFirmy('e-mail') } : {}),
+  ...(udajFirmy('telefon') ? { telephone: udajFirmy('telefon') } : {}),
 })
 
 /** Cena jen jako orientační „od“, bez označení za závaznou nabídku. */
@@ -38,7 +43,7 @@ export function otazky(md: string): { otazka: string; odpoved: string }[] {
       .replace(/[*_`]/g, '')
       .replace(/\s+/g, ' ')
       .trim()
-    if (odpoved) vysledek.push({ otazka, odpoved })
+    if (odpoved) vysledek.push({ otazka, odpoved: proNavstevnika(odpoved) })
   }
   return vysledek
 }

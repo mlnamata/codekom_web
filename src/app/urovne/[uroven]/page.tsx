@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { StrankaHero } from '@/komponenty/StrankaHero'
 import { VyzvaSekce } from '@/komponenty/VyzvaSekce'
 import { STITEK_CENY, VELIKOSTI, kc } from '@/lib/cenik'
 import { odkazAdministrace } from '@/lib/demo'
@@ -33,7 +32,7 @@ export default async function DetailUrovne({ params }: { params: Promise<{ urove
   const admin = odkazAdministrace(u.klic)
 
   return (
-    <div className="obal pb-24">
+    <div className="obal">
       <nav aria-label="Drobečková navigace" className="pt-6 text-[14px] text-sediva">
         <Link href="/urovne" className="inline-flex min-h-11 items-center underline hover:text-text hover:no-underline">
           Úrovně
@@ -46,125 +45,68 @@ export default async function DetailUrovne({ params }: { params: Promise<{ urove
         </span>
       </nav>
 
-      <StrankaHero
-        slovoPozadi={u.nazev.toUpperCase()}
-        rubrika={`Úroveň ${i + 1} ze 3: „${u.princip}“`}
-        nadpis={
-          <>
-            Úroveň <span className="text-gradient">{u.nazev}</span>
-          </>
-        }
-        popis={u.popis}
-        odznaky={[
-          u.uzivatele,
-          'Přístupnost WCAG 2.2 AA',
-          'Kontrola přístupnosti před publikací',
-          'Smlouva na dobu neurčitou',
-        ]}
-        tlacitka={[
-          { href: '/cenik', text: 'Spočítat cenu v kalkulačce', primarni: true },
-          { href: '/ukazky', text: 'Prohlédnout šablony' },
-        ]}
-        metriky={[
-          [`od ${kc(u.ceny[0])}`, 'měsíčně bez DPH'],
-          [u.uzivatele, 'v ceně úrovně'],
-          ['Výpověď kdykoli', 'smlouva na dobu neurčitou'],
-        ]}
-      />
-
-      {/* Ceny a pro koho */}
-      <div className="mt-14 grid gap-8 lg:grid-cols-12">
-        <div className="sklo-svetle rounded-3xl p-8 lg:col-span-7">
-          <span className="text-[13px] font-bold uppercase tracking-wider text-akcent-tmavy">
-            Základní filozofie
-          </span>
-          <h2 className="mt-2 text-[28px] font-bold">Pro koho je úroveň {u.nazev}</h2>
-          <p className="mt-4 text-[17px] leading-relaxed text-text font-medium">{u.proKoho}</p>
-          <p className="mt-3 text-[15px] leading-relaxed text-sediva">
-            Ani v nejvyšší úrovni editoru nelze porušit pravidla přístupnosti (WCAG 2.2 AA) ani rozbít povinné části webu. Systém automaticky kontroluje kontrast, strukturu nadpisů i alt popisy.
+      <h1 className="mt-2 text-[38px] md:text-[56px]">Úroveň {u.nazev}</h1>
+      <div className="mt-4 grid gap-10 md:grid-cols-[1.4fr_1fr] md:gap-16">
+        <div>
+          <p className="text-[21px]">{u.popis}</p>
+          <h2 className="mt-8 !text-[24px]">Pro koho je</h2>
+          <p className="mt-2">{u.proKoho}</p>
+          <h2 className="mt-6 !text-[24px]">Uživatelé a podpora</h2>
+          <p className="mt-2">
+            {u.uzivatele}. {u.podpora}
+          </p>
+          <p className="mt-8">
+            <Link href={`/cenik?u=${u.klic}#kalkulacka`} className="tlacitko">
+              Spočítat cenu s úrovní {u.nazev}
+            </Link>
           </p>
         </div>
-
-        <aside aria-label="Ceny úrovně" className="sklo-svetle flex flex-col justify-between rounded-3xl p-8 lg:col-span-5">
-          <div>
-            <span className="text-[13px] font-bold uppercase tracking-wider text-akcent-tmavy">
-              Měsíční licence
-            </span>
-            <h2 className="mt-2 text-[26px] font-bold">Cena podle velikosti</h2>
-            <ul className="mt-6 space-y-3">
-              {VELIKOSTI.map((v, j) => (
-                <li key={v.klic} className="flex items-baseline justify-between border-b border-linka/60 pb-3">
-                  <span className="text-[15px] text-sediva">{v.nazev}</span>
-                  <span className="text-[20px] font-bold text-noc">od {kc(u.ceny[j]!)}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-2 text-[12px] text-sediva">měsíčně bez DPH</p>
-          </div>
-          <p className="stitek mt-6 border-t border-linka pt-4">{STITEK_CENY}</p>
+        <aside aria-label="Ceny úrovně">
+          <h2 className="!text-[24px]">Cena podle velikosti obce</h2>
+          <ul className="mt-4 border-t-2 border-noc">
+            {VELIKOSTI.map((v, j) => (
+              <li key={v.klic} className="flex items-baseline justify-between gap-4 border-b border-linka py-3">
+                <span>{v.nazev}</span>
+                <span className="whitespace-nowrap text-[21px] font-extrabold text-noc">od {kc(u.ceny[j]!)}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="stitek mt-3">Měsíčně bez DPH. {STITEK_CENY}</p>
         </aside>
       </div>
 
-      {/* Co v úrovni uděláte */}
       <section aria-labelledby="co-udelate" className="mt-20">
-        <div className="max-w-[42em]">
-          <p className="rubrika">Funkce a možnosti</p>
-          <h2 id="co-udelate" className="mt-1 text-[28px] md:text-[38px]">
-            Co v úrovni {u.nazev} uděláte
-          </h2>
-        </div>
-        <ol className="mt-8 grid gap-4 sm:grid-cols-2">
-          {u.coUdelate.map((t, j) => (
-            <li
-              key={t}
-              className="sklo-svetle flex items-start gap-4 rounded-2xl p-6 transition-transform hover:-translate-y-0.5"
-            >
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-noc text-[15px] font-bold text-white">
-                {String(j + 1).padStart(2, '0')}
-              </span>
-              <span className="text-[16px] font-medium leading-snug text-text">{t}</span>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* Jak vypadá administrace */}
-      <section aria-labelledby="obrazovky-admin" className="na-tmave zare relative isolate mt-20 overflow-hidden rounded-[32px] bg-noc px-6 py-14 md:px-14 md:py-16">
-        <p className="rubrika">Ukázka prostředí</p>
-        <h2 id="obrazovky-admin" className="mt-2 text-[30px] md:text-[42px] text-white">
-          Jak vypadá administrace
-        </h2>
-        <p className="mt-3 max-w-[40em] text-[17px] text-white/80">
-          Tři obrazovky, na kterých je úroveň {u.nazev} nejlépe vidět. Všechny si můžete proklikat v ukázce bez nutnosti přihlašování.
-        </p>
-
-        <ul className="mt-10 grid gap-6 md:grid-cols-3">
-          {u.obrazovky.map((o) => (
-            <li key={o.nazev} className="sklo rounded-2xl p-6">
-              <h3 className="text-[20px] font-bold text-white">{o.nazev}</h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-white/80">{o.popis}</p>
-            </li>
+        <h2 id="co-udelate">Co v úrovni {u.nazev} uděláte</h2>
+        <ul className="mt-6 max-w-[46em] list-disc space-y-3 pl-6 marker:text-akcent-tmavy">
+          {u.coUdelate.map((t) => (
+            <li key={t}>{t}</li>
           ))}
         </ul>
+      </section>
 
+      <section aria-labelledby="obrazovky-admin" className="na-tmave mt-20 rounded-3xl bg-noc px-7 py-10 md:px-12 md:py-14">
+        <h2 id="obrazovky-admin">Jak vypadá administrace</h2>
+        <p className="mt-3 max-w-[40em]">Na těchto třech obrazovkách je úroveň {u.nazev} nejlépe vidět.{admin ? ' V ukázce si je proklikáte bez přihlášení.' : ''}</p>
+        <dl className="mt-7 border-t border-white/40">
+          {u.obrazovky.map((o) => (
+            <div key={o.nazev} className="grid gap-x-8 gap-y-1 border-b border-white/40 py-4 md:grid-cols-[240px_1fr]">
+              <dt className="text-[20px] font-extrabold">{o.nazev}</dt>
+              <dd>{o.popis}</dd>
+            </div>
+          ))}
+        </dl>
         {admin ? (
-          <div className="mt-10 border-t border-white/10 pt-6">
+          <p className="mt-8">
             <a href={admin} className="tlacitko" rel="noopener noreferrer">
-              Otevřít živou ukázku administrace
+              Otevřít ukázku administrace
             </a>
-          </div>
+          </p>
         ) : null}
       </section>
 
-      {/* Co platí ve všech úrovních */}
       <section aria-labelledby="vsechny-urovne" className="mt-20">
-        <div className="max-w-[42em]">
-          <p className="rubrika">Společný základ</p>
-          <h2 id="vsechny-urovne" className="mt-1 text-[28px] md:text-[38px]">
-            Co platí ve všech úrovních
-          </h2>
-        </div>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <h2 id="vsechny-urovne">Co platí ve všech úrovních</h2>
+        <ul className="mt-6 grid gap-x-14 gap-y-3 md:grid-cols-2">
           {[
             'Úřední deska s archivem a záznamem o vyvěšení, který nejde smazat.',
             'Povinně zveřejňované informace, prohlášení o přístupnosti a GDPR.',
@@ -173,9 +115,8 @@ export default async function DetailUrovne({ params }: { params: Promise<{ urove
             'Aplikace pro občany s oznámeními a krizovými hlášeními.',
             'Přechod na vyšší úroveň kdykoli, obsah se zachová.',
           ].map((t) => (
-            <li key={t} className="sklo-svetle flex items-start gap-3 rounded-2xl p-6">
-              <span className="mt-1 size-2 rounded-full bg-akcent-tmavy shrink-0" aria-hidden="true" />
-              <span className="text-[15px] leading-relaxed text-text font-medium">{t}</span>
+            <li key={t} className="border-b border-linka pb-3">
+              {t}
             </li>
           ))}
         </ul>
@@ -184,15 +125,10 @@ export default async function DetailUrovne({ params }: { params: Promise<{ urove
       {/* Rozdíly oproti vyšší úrovni */}
       {vyssi ? (
         <section aria-labelledby="rozdily-urovni" className="mt-20">
-          <div className="max-w-[42em]">
-            <p className="rubrika">Srovnání</p>
-            <h2 id="rozdily-urovni" className="mt-1 text-[28px] md:text-[38px]">
-              Co přidá úroveň {vyssi.nazev}
-            </h2>
-          </div>
+          <h2 id="rozdily-urovni">Co přidá úroveň {vyssi.nazev}</h2>
 
           <div
-            className="sklo-svetle mt-8 overflow-x-auto rounded-3xl border border-linka/80 p-4 md:p-6 shadow-xl"
+            className="karta mt-6 overflow-x-auto p-3 md:p-5"
             role="region"
             aria-label={`Rozdíly úrovní ${u.nazev} a ${vyssi.nazev}, posuňte do strany`}
             tabIndex={0}
@@ -214,9 +150,9 @@ export default async function DetailUrovne({ params }: { params: Promise<{ urove
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-linka/60 text-[15px]">
+              <tbody className="divide-y divide-linka text-[17px]">
                 {navic.map((r) => (
-                  <tr key={r.funkce} className="hover:bg-white/40">
+                  <tr key={r.funkce} className="">
                     <th scope="row" className="py-3.5 pr-4 font-normal text-text">
                       {r.funkce}
                     </th>
@@ -238,7 +174,7 @@ export default async function DetailUrovne({ params }: { params: Promise<{ urove
           </div>
           <div className="mt-6">
             <Link href={`/urovne/${vyssi.klic}`} className="font-semibold text-akcent-tmavy underline hover:no-underline">
-              Zobrazit podrobnosti o úrovni {vyssi.nazev} &rarr;
+              Podrobně o úrovni {vyssi.nazev}
             </Link>
           </div>
         </section>
@@ -248,7 +184,7 @@ export default async function DetailUrovne({ params }: { params: Promise<{ urove
       <nav aria-label="Ostatní úrovně" className="mt-16 flex flex-wrap justify-between gap-4 border-t border-linka pt-6">
         {nizsi ? (
           <Link href={`/urovne/${nizsi.klic}`} className="tlacitko-obrys !min-h-11">
-            &larr; Nižší úroveň: {nizsi.nazev}
+            Nižší úroveň: {nizsi.nazev}
           </Link>
         ) : (
           <span />
@@ -260,7 +196,7 @@ export default async function DetailUrovne({ params }: { params: Promise<{ urove
 
       <VyzvaSekce
         nadpis={`Zaujala vás úroveň ${u.nazev}?`}
-        perex="Rádi vám připravíme nezávaznou nabídku s touto úrovní editoru přesně pro potřeby a velikost vaší obce."
+        perex="Napište jméno a velikost obce. Pošleme písemnou nabídku s touto úrovní editoru."
       />
     </div>
   )

@@ -150,3 +150,57 @@ test('úvod ukazuje postup spolupráce a vede na celý přechod', async ({ page 
   await page.getByRole('link', { name: 'Celý postup přechodu' }).click()
   await expect(page).toHaveURL(/\/prechod$/)
 })
+
+test('vývěska na úvodu snímá dokumenty podle dne', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  const den = page.getByRole('slider', { name: /Posuňte den/ })
+  const visi = page.locator('.vyveska .list[aria-hidden="false"]')
+  await den.fill('10')
+  await expect(visi).toHaveCount(3)
+  await expect(visi.filter({ hasText: 'Návrh rozpočtu' })).toBeVisible()
+  await den.fill('30')
+  await expect(visi).toHaveCount(0)
+})
+
+test('z kalkulačky jde vytisknout podklad pro radu a zkopírovat poptávka', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.addInitScript(() => {
+    window.print = () => document.documentElement.setAttribute('data-tisk', '1')
+  })
+  await page.goto('/cenik')
+  await page.getByLabel('Název obce').fill('Javoří Lhota')
+  await page.getByRole('button', { name: 'Zkopírovat text poptávky' }).click()
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain('pro obec Javoří Lhota')
+
+  const podklad = page.locator('.podklad')
+  await expect(podklad).toBeHidden()
+  await page.getByRole('button', { name: 'Vytisknout podklad pro radu' }).click()
+  await expect(page.locator('html')).toHaveAttribute('data-tisk', '1')
+  await page.emulateMedia({ media: 'print' })
+  await expect(podklad).toBeVisible()
+  await expect(podklad).toContainText('pro obec Javoří Lhota')
+  await expect(podklad).toContainText('První rok')
+  await expect(page.locator('footer')).toBeHidden()
+})
+
+test('ukázka portálu obce opravdu reaguje', async ({ page }) => {
+  await page.goto('/co-umime')
+  await page.getByLabel('Hledat na desce').fill('rozpočt')
+  await expect(page.getByRole('region', { name: 'Vyvěšené dokumenty' }).locator('tbody tr')).toHaveCount(1)
+  await page.getByRole('button', { name: 'Hlášení závad' }).click()
+  await page.getByLabel('Co se rozbilo a kde').fill('Rozbitá lavička')
+  await page.getByRole('button', { name: 'Nahlásit závadu' }).click()
+  await expect(page.getByRole('region', { name: 'Nahlášené závady' })).toContainText('Rozbitá lavička')
+})
+
+test('žádná stránka neukazuje značky [DOPLNIT] a nepřetéká do strany', async ({ page, request }) => {
+  const mapa = await (await request.get('/sitemap.xml')).text()
+  const cesty = [...mapa.matchAll(/<loc>https?:\/\/[^/<]+([^<]*)<\/loc>/g)].map((m) => m[1] || '/')
+  expect(cesty.length).toBeGreaterThan(20)
+  for (const cesta of cesty) {
+    await page.goto(cesta, { waitUntil: 'domcontentloaded' })
+    expect(await page.locator('body').innerText(), cesta).not.toMatch(/\[(DOPLNIT|OVĚŘIT)/)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), cesta).toBeLessThanOrEqual(0)
+  }
+})

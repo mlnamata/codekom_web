@@ -1,6 +1,6 @@
 # Prezentační web CodeKom
 
-Web pro starosty a účetní: úvod, galerie 20 šablon s barevnými variantami, tři úrovně editoru, ceník s kalkulačkou a texty z `obsah/prezentace`. Nic nesbírá: žádný formulář, cookies ani měření.
+Web pro starosty a účetní: úvod, galerie 23 šablon s barevnými variantami, tři úrovně editoru, ceník s kalkulačkou a texty z `obsah/prezentace`. Nic nesbírá: žádný formulář, cookies ani měření.
 
 ## Spuštění
 
@@ -24,10 +24,11 @@ Web vznikl v monorepu `mlnamata/codecom` (`apps/prezentace`) a 4. 11. 2026 se p�
 
 ## Cesta návštěvníka
 
-1. Úvod `/`: co obec získá, 4 snímky šablon, tři úrovně, důvody, moduly.
+1. Úvod `/`: vývěska, na které jde posouvat den, 23 šablon, moduly s cenami, důvody, úrovně, postup, otázky.
 2. Šablony `/ukazky` a detail `/ukazky/<klic>`: přepínač 3 palet, odkaz do živé ukázky.
 3. Úrovně `/urovne` a `/urovne/<zaklad|pokrocily|advance>`: matice funkcí, role, bloky a odkaz do ukázky administrace dané úrovně.
-4. Ceník `/cenik` s kalkulačkou, Ke stažení, Kontakt.
+4. Ceník `/cenik`: kalkulačka, ze které jde vytisknout podklad pro radu (A4 s návrhem usnesení) nebo zkopírovat text poptávky.
+5. Ke stažení, Kontakt.
 
 ## Kontroly
 

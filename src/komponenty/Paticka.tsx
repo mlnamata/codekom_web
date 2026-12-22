@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { udajFirmy } from '@/lib/firma'
+import { odkazMailto, odkazTel, udajFirmy } from '@/lib/firma'
 
 const SLOUPCE = [
   {
@@ -37,18 +37,30 @@ const SLOUPCE = [
 ]
 
 export function Paticka() {
+  const ico = udajFirmy('IČO')
+  const telefon = udajFirmy('telefon')
+  const email = udajFirmy('e-mail')
   return (
-    <footer className="na-tmave zare mt-24 bg-noc text-white">
-      <div className="obal grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+    <footer className="na-tmave mt-20 bg-noc text-white">
+      <div className="obal grid gap-12 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <img src="/brand-svg/logo-bile.svg" alt="CodeKom, Tvoříme kódy pro lidi." width={941} height={630} className="h-auto w-[180px]" />
-          <p className="mt-4 text-[15px] text-sediva-tma">
-            CodeKom s.r.o., IČO {udajFirmy('IČO') ?? <mark className="doplnit">[DOPLNIT: IČO]</mark>}
-          </p>
+          {/* „s.r.o.“ se píše až s vyplněným IČO, tedy po zápisu firmy. */}
+          {ico ? <p className="mt-4 text-[16px] text-sediva-tma">CodeKom s.r.o., IČO {ico}</p> : null}
+          {telefon ? (
+            <a href={odkazTel(telefon)} className="mt-2 flex min-h-11 items-center">
+              {telefon}
+            </a>
+          ) : null}
+          {email ? (
+            <a href={odkazMailto(email)} className="flex min-h-11 items-center break-all">
+              {email}
+            </a>
+          ) : null}
         </div>
         {SLOUPCE.map((s) => (
           <nav key={s.nadpis} aria-label={s.nadpis}>
-            <h2 className="mb-2 text-[15px] font-medium text-sediva-tma" style={{ color: '#a9afbd' }}>
+            <h2 className="mb-2 !text-[18px]">
               {s.nadpis}
             </h2>
             <ul>
@@ -63,7 +75,7 @@ export function Paticka() {
           </nav>
         ))}
       </div>
-      <div className="obal border-t border-white/10 py-6 text-[14px] text-sediva-tma">
+      <div className="obal border-t border-white/25 py-6 text-[15px] text-sediva-tma">
         Web nepoužívá cookies ani měření návštěvnosti. Fotografie s odznakem AI vytvořila umělá inteligence.
       </div>
     </footer>

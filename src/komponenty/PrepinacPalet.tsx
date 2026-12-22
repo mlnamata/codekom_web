@@ -35,14 +35,14 @@ export function PrepinacPalet({
               type="button"
               aria-pressed={x.index === vybrana}
               onClick={() => setVybrana(x.index)}
-              className={`inline-flex min-h-11 items-center gap-2.5 rounded-full border px-5 text-[15px] font-semibold transition-all duration-200 ${
+              className={`inline-flex min-h-11 items-center gap-2.5 rounded-xl border-2 px-4 font-bold ${
                 x.index === vybrana
-                  ? 'border-noc bg-noc text-white shadow-md'
-                  : 'border-linka bg-white text-text hover:border-text hover:bg-plocha'
+                  ? 'border-smalt bg-smalt text-white'
+                  : 'border-linka bg-white text-text hover:border-smalt'
               }`}
             >
               <span
-                className="size-4 rounded-full border border-black/20"
+                className="h-4 w-6 rounded-sm outline-1 outline-white border border-black/20"
                 style={{ background: x.barvy[3]!.hodnota }}
                 aria-hidden="true"
               />
@@ -68,7 +68,7 @@ export function PrepinacPalet({
         Zobrazená varianta {p.nazev}
       </p>
 
-      <div className="mt-6 overflow-hidden rounded-3xl border border-linka/80 bg-plocha shadow-2xl">
+      <div className="mt-6 overflow-hidden rounded-3xl border border-linka bg-plocha">
         <Image
           src={p.snimek}
           alt={`Úvodní stránka šablony ${nazev} pro obec Javoří Lhota, paleta ${p.nazev}.`}
@@ -81,18 +81,17 @@ export function PrepinacPalet({
       </div>
 
       <ul
-        className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[14px] text-sediva"
+        className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[16px] text-sediva"
         aria-label={`Barvy palety ${p.nazev}`}
       >
         {p.barvy.map((b) => (
           <li key={b.nazev} className="inline-flex items-center gap-2">
             <span
-              className="size-4 rounded-full border border-black/20"
+              className="h-4 w-6 rounded-sm border border-black/20"
               style={{ background: b.hodnota }}
               aria-hidden="true"
             />
             <span>{b.nazev}</span>
-            <span className="font-mono text-[13px] text-sediva">{b.hodnota}</span>
           </li>
         ))}
       </ul>
