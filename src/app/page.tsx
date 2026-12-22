@@ -126,6 +126,41 @@ export default function Uvod() {
         </div>
       </section>
 
+      <section aria-labelledby="produkt" className="obal pt-16 md:pt-24">
+        <h2 id="produkt">Co uvidí občan a co úřad</h2>
+        <p className="mt-3 max-w-[38em]">Snímky z běžící ukázky smyšlené obce Javoří Lhota.</p>
+        <div className="mt-8 grid gap-x-10 gap-y-10 md:grid-cols-[1fr_260px]">
+          <div className="grid content-start gap-10">
+            <figure className="m-0">
+              <Image src="/produkt/administrace.webp" alt="Přehled administrace obce: platné krizové hlášení, seznam věcí k vyřízení a počty dokumentů, závad a rezervací." width={1600} height={1075} sizes="(min-width: 1080px) 720px, 100vw" className="h-auto w-full rounded-lg border border-linka" />
+              <figcaption className="mt-3 max-w-[38em]">
+                <strong>Úřad</strong> po přihlášení vidí, co čeká: nahlášené závady, žádosti o sál a dokumenty, kterým končí vyvěšení.
+              </figcaption>
+            </figure>
+            <figure className="m-0">
+              <Image src="/produkt/uredni-deska.webp" alt="Úřední deska obce: filtr podle kategorie a tabulka vyvěšených dokumentů s číslem jednacím, dnem vyvěšení a sejmutí." width={1600} height={1075} sizes="(min-width: 1080px) 720px, 100vw" className="h-auto w-full rounded-lg border border-linka" />
+              <figcaption className="mt-3 max-w-[38em]">
+                <strong>Občan na webu</strong> najde na desce dokument podle kategorie nebo čísla jednacího.
+              </figcaption>
+            </figure>
+          </div>
+          <div className="grid max-w-[260px] content-start gap-10">
+            <figure className="m-0">
+              <Image src="/produkt/aplikace-prehled.webp" alt="Aplikace na telefonu: nahoře krizové hlášení o vodě, pod ním poplatky k úhradě a články obce." width={640} height={1312} sizes="260px" className="h-auto w-full rounded-lg border border-linka" />
+              <figcaption className="mt-3">
+                <strong>V aplikaci</strong> je nejzávažnější hlášení vždy nahoře.
+              </figcaption>
+            </figure>
+            <figure className="m-0">
+              <Image src="/produkt/aplikace-nahlasit.webp" alt="Aplikace na telefonu: formulář pro nahlášení závady." width={640} height={1312} sizes="260px" className="h-auto w-full rounded-lg border border-linka" />
+              <figcaption className="mt-3">
+                <strong>Závadu</strong> nahlásí přímo z místa.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
       <section aria-labelledby="moduly" className="mt-16 bg-plocha py-16 md:mt-24 md:py-24">
         <div className="obal">
           <h2 id="moduly">Jeden systém místo několika dodavatelů</h2>

@@ -7,7 +7,7 @@ const koren = dirname
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  transpilePackages: ['@codekom/tokeny'],
+  transpilePackages: ['@codekom/cenik', '@codekom/tokeny'],
   turbopack: { root: koren },
   outputFileTracingRoot: koren,
   images: { formats: ['image/avif', 'image/webp'] },

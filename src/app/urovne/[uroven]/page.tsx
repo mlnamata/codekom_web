@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { VyzvaSekce } from '@/komponenty/VyzvaSekce'
@@ -87,6 +88,14 @@ export default async function DetailUrovne({ params }: { params: Promise<{ urove
       <section aria-labelledby="obrazovky-admin" className="na-tmave mt-20 rounded-3xl bg-noc px-7 py-10 md:px-12 md:py-14">
         <h2 id="obrazovky-admin">Jak vypadá administrace</h2>
         <p className="mt-3 max-w-[40em]">Na těchto třech obrazovkách je úroveň {u.nazev} nejlépe vidět.{admin ? ' V ukázce si je proklikáte bez přihlášení.' : ''}</p>
+        <Image
+          src="/produkt/administrace.webp"
+          alt="Přehled administrace obce: platné krizové hlášení, seznam věcí k vyřízení a počty dokumentů, závad a rezervací."
+          width={1600}
+          height={1075}
+          sizes="(min-width: 1080px) 1000px, 100vw"
+          className="mt-7 h-auto w-full rounded-lg"
+        />
         <dl className="mt-7 border-t border-white/40">
           {u.obrazovky.map((o) => (
             <div key={o.nazev} className="grid gap-x-8 gap-y-1 border-b border-white/40 py-4 md:grid-cols-[240px_1fr]">

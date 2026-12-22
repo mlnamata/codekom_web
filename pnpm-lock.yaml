@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@codekom/cenik':
+        specifier: workspace:*
+        version: link:packages/cenik
       '@codekom/tokeny':
         specifier: workspace:*
         version: link:packages/tokeny
@@ -84,6 +87,12 @@ importers:
       vitest:
         specifier: 3.2.7
         version: 3.2.7(@types/node@22.20.5)(jiti@2.7.0)(lightningcss@1.33.0)
+
+  packages/cenik:
+    devDependencies:
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
 
   packages/tokeny:
     devDependencies:
