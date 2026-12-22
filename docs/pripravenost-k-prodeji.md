@@ -23,6 +23,10 @@ Stav k 22. 12. 2026, repozitář `mlnamata/codekom_web`, adresa https://codekomw
 
 ## Co musíte udělat vy
 
+### 0. Zpřístupnit web na jeho adrese
+
+Ověřeno 22. 12. 2026: `https://codekomweb.vercel.app` vrací 404 (`DEPLOYMENT_NOT_FOUND`), i když nasazení ve Vercelu končí úspěšně. Projekt se tam jmenuje `codekom-web` a tuhle adresu nemá přiřazenou. Ve Vercelu otevřete projekt `codekom-web`, Settings, Domains, a přidejte `codekomweb.vercel.app` (nebo rovnou vlastní doménu a podle ní změňte `NEXT_PUBLIC_SITE_URL`). Na stejnou adresu vede i odkaz „Web CodeKom“ z živé ukázky a kanonické adresy v sitemap. Živá ukázka `codekom.vercel.app` funguje, všech 50 odkazů z webu do ní vrací 200.
+
 ### 1. Vyplnit údaje o firmě (jedním místem)
 
 Údaje se dosadí místo `[DOPLNIT: …]` na celém webu z proměnných ve Vercelu (Settings, Environment Variables) nebo do `.env.production`. Nejsou tajné. **Nejdřív vyplňte `FIRMA_EMAIL` a `FIRMA_TELEFON`: bez nich web nemá kam poslat poptávku** a na Kontaktu je jen „doplníme“. S e-mailem přibude v kalkulačce tlačítko „Napsat poptávku e-mailem“. Po změně proměnných je potřeba nové nasazení.
