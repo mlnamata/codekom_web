@@ -69,7 +69,7 @@ My mezitím upravíme šablonu, převedeme stránky, dokumenty i úřední desku
 
 Rozhodněte předem, kdo co smí. Ušetří to dohady ve chvíli, kdy se bude spěchat.
 
-1. Určete správce obce. Jako jediný vydává krizová hlášení a zve další uživatele. Musí mít zapnuté dvoufaktorové přihlášení.
+1. Určete správce obce. Jako jediný vydává krizová hlášení a zve další uživatele. Heslo k jeho účtu nesmí znát nikdo další. Správce se přihlašuje heslem a kódem z telefonu. Při prvním přihlášení si ho nastaví a uloží si záložní kódy.
 2. Určete zástupce správce pro dny, kdy je správce mimo.
 3. Vyberte redaktory. Píšou články a připravují koncepty.
 4. Domluvte školení. V úrovni Základ je to video kurz, v Pokročilém navíc hodina online, v Advance dvě hodiny na místě.

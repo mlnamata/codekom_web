@@ -8,7 +8,7 @@ adresa: "/cenik"
 
 # Ceník
 
-Cena závisí na dvou věcech: kolik má obec obyvatel a kterou úroveň editoru zvolí. Moduly Digitální úřad a Chytré budovy jdou přikoupit ke kterékoli úrovni. Ceny jsou měsíčně bez DPH.
+Cena závisí na dvou věcech: kolik má obec obyvatel a kterou úroveň editoru zvolí. Modul Digitální úřad jde přikoupit ke kterékoli úrovni. Ceny jsou měsíčně bez DPH.
 
 Všechny ceny na této stránce jsou orientační ceny „od“. Přesnou cenu pošleme v písemné nabídce, kterou můžete předložit radě nebo zastupitelstvu.
 
@@ -26,7 +26,7 @@ Měsíčně bez DPH. Orientační cena, přesnou pošleme v nabídce. Platí ke 
 
 - **Základ, píšu obsah:** články, akce, úřední deska a dokumenty jdou do pevných míst šablony, rozvržení se nemění. Pro starostu nebo účetní, 3 uživatelé.
 - **Pokročilý, skládám stránky:** na stránky přidáváte a přeskládáte bloky, upravujete menu, funguje schvalování a podweby organizací obce. 10 uživatelů.
-- **Advance, upravuji skoro vše:** volné rozvržení, vlastní barvy a písma, AI asistent. Neomezeně uživatelů.
+- **Advance, upravuji skoro vše:** volné rozvržení, vlastní barvy a písma, AI asistent připravujeme. Neomezeně uživatelů.
 
 Ve všech úrovních je úřední deska s archivem a záznamem o vyvěšení, povinně zveřejňované informace, prohlášení o přístupnosti, kontrola přístupnosti před publikací a mobilní aplikace pro občany. Na vyšší úroveň můžete přejít kdykoli a obsah se zachová.
 
@@ -35,11 +35,10 @@ Ve všech úrovních je úřední deska s archivem a záznamem o vyvěšení, po
 | Modul | do 500 obyvatel | 500–2 000 | 2 000–10 000 |
 |---|---|---|---|
 | Digitální úřad | od 600 Kč | od 1 000 Kč | od 2 000 Kč |
-| Chytré budovy, za každou budovu | od 390 Kč | od 390 Kč | od 390 Kč |
 
 Měsíčně bez DPH, připočítává se k ceně webu. Orientační cena, přesnou pošleme v nabídce. Platí ke 4. 11. 2026.
 
-Digitální úřad obsahuje poplatky a platby, rezervace, podání, hlášení závad a zastupitelstvo. Zařízení do budov a jejich montáž se platí zvlášť, jednorázově podle prohlídky budovy. Cenu pošleme v nabídce.
+Digitální úřad obsahuje poplatky a platby, rezervace, podání, hlášení závad a zastupitelstvo.
 
 ## Jednorázový poplatek za nasazení webu
 
@@ -53,49 +52,6 @@ Jednorázově bez DPH. Orientační cena, přesnou pošleme v nabídce. Platí k
 
 V ceně nasazení je nastavení zabezpečení a HTTPS certifikátu, přesměrování starých adres, zprovoznění elektronické úřední desky i mobilní aplikace pro občany.
 
-## AI hlasový bot na telefonní lince
-
-Bot zvedá hovory na lince obce a odpovídá volajícím. Účtuje se po sekundách, platí se jen čas, kdy bot skutečně hovoří s volajícím.
-
-| Varianta | Měsíčně | Sekund v ceně | Další sekunda |
-|---|---|---|---|
-| Bez paušálu | 0 Kč | 0 | 0,15 Kč |
-| Paušál Malý | 490 Kč | 6 000 (100 minut) | 0,12 Kč |
-| Paušál Střední | 1 290 Kč | 18 000 (300 minut) | 0,10 Kč |
-| Paušál Velký | 2 990 Kč | 48 000 (800 minut) | 0,08 Kč |
-
-Měsíčně bez DPH. Účtuje se po sekundách. Nevyčerpané sekundy se nepřevádějí do dalšího měsíce. Orientační cena, přesnou pošleme v nabídce. Platí ke 4. 11. 2026.
-
-- Na začátku každého hovoru řekne, že je umělá inteligence (čl. 50 AI Actu).
-- Odpovídá jen z dokumentů a údajů dané obce.
-- Na přání volajícího, nebo když si neví rady, přepojí hovor na pracovníka úřadu.
-- Mimo úřední hodiny řekne úřední hodiny a telefon úřadu, aby se volající mohl ozvat člověku.
-
-## Digitální doplňky
-
-{/* Návrh a odhad cen v docs/vylepseni-2026-11.md (9. 11. 2026). Ceny jsou odhad z běžných tržních cen [OVĚŘIT]. Data stránky: DIGITALNI_DOPLNKY v src/lib/cenik.ts. */}
-
-Doplňky jdou přikoupit ke kterékoli úrovni a kdykoli zrušit. Měsíční doplňky přičte i kalkulačka.
-
-| Doplněk | Cena |
-|---|---|
-| AI kontrola osobních údajů před vyvěšením | od 290 Kč měsíčně |
-| Přístupné dokumenty z PDF | od 390 Kč měsíčně |
-| AI asistent i pro Základ a Pokročilý | od 490 Kč měsíčně |
-| Živý přenos zastupitelstva | od 490 Kč měsíčně |
-| Hlášení rozhlasu hlasem | od 290 Kč měsíčně |
-| Jazykové verze s AI překladem | od 290 Kč měsíčně za jazyk |
-| Připomínky svozu odpadu do mobilu | od 190 Kč měsíčně |
-| Statistiky webu bez cookies | od 190 Kč měsíčně |
-| Energetický report budov | od 290 Kč měsíčně |
-| Poloha zimní techniky | od 190 Kč měsíčně za vozidlo |
-| AI zápis ze zastupitelstva | od 390 Kč za jednání |
-| Obecní zpravodaj z webu | od 690 Kč za číslo |
-| Digitalizace kroniky | od 25 Kč za stranu |
-| Roční audit přístupnosti | od 3 900 Kč ročně |
-
-Ceny bez DPH. Orientační cena, přesnou pošleme v nabídce. Platí ke 4. 11. 2026.
-
 ## Hodinová sazba experta a doplňkové služby
 
 Pro práce nad rámec standardní technické podpory nebo individuální zakázkové požadavky nabízíme služby našich specialistů.
@@ -103,22 +59,9 @@ Pro práce nad rámec standardní technické podpory nebo individuální zakázk
 - **Hodinová sazba experta:** 750 Kč za hodinu bez DPH pro individuální práce, zakázkové úpravy bloků a grafické práce.
 - **Přenesení rozsáhlého archivu ze starého webu:** od 2 900 Kč jednorázově (ruční kontrola a převedení stovek historických dokumentů a vyhlášek).
 - **Školení na místě na obecním úřadě:** od 3 500 Kč za půldenní workshop pro starostu, účetní, zastupitele a redaktory spolků.
-- **Balíček SMS zpráv pro občany:** od 990 Kč za 1 000 SMS kreditů na rozesílání krizových i běžných zpráv.
-- **AI hlasový bot na telefonní lince:** 0,15 Kč za sekundu hovoru, nebo paušál od 490 Kč měsíčně (viz výše).
+- **Digitalizace kroniky:** od 25 Kč za stranu.
+- **Roční audit přístupnosti:** od 3 900 Kč ročně (kontrola člověkem a zpráva pro zastupitelstvo).
 - **Příprava podkladů pro žádost o dotaci:** od 4 500 Kč za přípravu technické specifikace pro dotační tituly na digitalizaci obcí.
-
-## Katalog součástí pro chytrou obec
-
-Komponenty pro modul Chytré budovy a chytrou obec. Fungují spolehlivě a autonomně i při výpadku internetu:
-
-- **Chytrá termostatická hlavice:** od 1 490 Kč za kus. Bezdrátová digitální hlavice na radiátory v budovách obce (sál, knihovna, hasičárna, úřad). Vytápí podle kalendáře akcí a provozu, šetří výdaje na otop.
-- **Elektronická klika s PIN klávesnicí:** od 4 800 Kč za kus. Kódový zámek pro dveře do společenského sálu, klubovny nebo tělocvičny. Časový kód platí jen po dobu rezervace přes Digitální úřad.
-- **Dálkový odečet vodoměru a elektroměru:** od 2 900 Kč za kus. Snímač sleduje spotřebu a hned ohlásí havárii nebo protékající vodu.
-- **Záplavové a hladinové čidlo:** od 3 900 Kč za kus. Ultrazvukové sledování výšky hladiny potoka nebo rybníka. Při nebezpečí ihned odešle krizové hlášení starostovi a do mobilní aplikace občanů.
-- **Obecní meteostanice:** od 6 900 Kč za kus. Měření teploty, větru a srážek s živým zobrazením na webu obce pro hasiče, zemědělce i občany.
-- **Venkovní elektronická úřední deska:** od 45 000 Kč za kus. Odolný e-ink nebo dotykový panel před úřadem. Dokumenty si na něm lidé přečtou i v noci.
-
-Celý katalog zařízení, včetně hlavic, zámků, elektroměrů, čidel, webkamer a brány pro modul Chytré budovy, je na stránce [Katalog zařízení](/katalog).
 
 ## Spočítejte orientační cenu
 
@@ -128,10 +71,8 @@ Celý katalog zařízení, včetně hlavic, zámků, elektroměrů, čidel, webk
 - Úroveň webu: Základ, Pokročilý, Advance
 - Digitální úřad: ano, ne
 - Velikost obce nad 10 000 obyvatel: měsíční cenu pošleme v nabídce
-- Počet budov s modulem Chytré budovy: číslo od 0
 - Hodiny práce experta navíc: číslo od 0, 750 Kč za hodinu, připočte se k jednorázové ceně
-- Sekundy hovorů AI hlasového bota za měsíc: číslo od 0, účtuje se po sekundách, kalkulačka vybere nejlevnější variantu (bez paušálu nebo paušál)
-- Měsíční digitální doplňky: zaškrtávací políčka, cena se přičte k měsíčnímu poplatku
+- Zájem o připravované služby (Chytré budovy, hlasový bot, doplňky): zapíše se do poptávky s předběžnou cenou, do součtu se nepočítá
 - Odkaz na výpočet: nastavení kalkulačky je v adrese stránky, tlačítko ho zkopíruje. Web nic neukládá.
 - Vytisknout výpočet: vytiskne jen kalkulačku
 - Výsledek: Orientačně od X Kč měsíčně bez DPH a od Y Kč jednorázově bez DPH (nasazení a hodiny experta). Orientační cena, přesnou pošleme v nabídce. Platí ke 4. 11. 2026.
@@ -162,10 +103,69 @@ Podmínky jsou z návrhu smlouvy o poskytování služby (články 3, 4, 6 a 9).
 
 ## Co v ceně není
 
-- Zařízení do budov a jejich montáž.
-- SMS zprávy občanům, ty se platí podle předplacených kreditů: od 990 Kč za 1 000 SMS.
 - Pomoc s žádostí o dotaci: od 4 500 Kč za žádost.
 - Práce navíc za hodinovou sazbu experta 750 Kč bez DPH.
+
+## Co připravujeme
+
+Tyto služby ještě neběží a zatím je nejde objednat. Ceny jsou předběžné, bez DPH. Napište, o co máte zájem, a my vám řekneme, kdy to bude.
+
+### Chytré budovy
+
+Od 390 Kč měsíčně za každou budovu. Zařízení a jejich montáž se platí zvlášť, jednorázově podle prohlídky budovy.
+
+### AI hlasový bot na telefonní lince
+
+Bot zvedá hovory na lince obce a odpovídá volajícím. Účtuje se po sekundách, platí se jen čas, kdy bot skutečně hovoří s volajícím.
+
+| Varianta | Měsíčně | Sekund v ceně | Další sekunda |
+|---|---|---|---|
+| Bez paušálu | 0 Kč | 0 | 0,15 Kč |
+| Paušál Malý | 490 Kč | 6 000 (100 minut) | 0,12 Kč |
+| Paušál Střední | 1 290 Kč | 18 000 (300 minut) | 0,10 Kč |
+| Paušál Velký | 2 990 Kč | 48 000 (800 minut) | 0,08 Kč |
+
+Měsíčně bez DPH. Účtuje se po sekundách. Nevyčerpané sekundy se nepřevádějí do dalšího měsíce. Orientační cena, přesnou pošleme v nabídce. Platí ke 4. 11. 2026.
+
+- Na začátku každého hovoru řekne, že je umělá inteligence (čl. 50 AI Actu).
+- Odpovídá jen z dokumentů a údajů dané obce.
+- Na přání volajícího, nebo když si neví rady, přepojí hovor na pracovníka úřadu.
+- Mimo úřední hodiny řekne úřední hodiny a telefon úřadu, aby se volající mohl ozvat člověku.
+
+### Digitální doplňky
+
+{/* Návrh a odhad cen v docs/vylepseni-2026-11.md (9. 11. 2026). Ceny jsou odhad z běžných tržních cen [OVĚŘIT]. Data stránky: DIGITALNI_DOPLNKY v src/lib/cenik.ts. */}
+
+| Doplněk | Cena |
+|---|---|
+| AI kontrola osobních údajů před vyvěšením | od 290 Kč měsíčně |
+| Přístupné dokumenty z PDF | od 390 Kč měsíčně |
+| AI asistent i pro Základ a Pokročilý | od 490 Kč měsíčně |
+| Živý přenos zastupitelstva | od 490 Kč měsíčně |
+| Hlášení rozhlasu hlasem | od 290 Kč měsíčně |
+| Jazykové verze s AI překladem | od 290 Kč měsíčně za jazyk |
+| Připomínky svozu odpadu do mobilu | od 190 Kč měsíčně |
+| Statistiky webu bez cookies | od 190 Kč měsíčně |
+| Energetický report budov | od 290 Kč měsíčně |
+| Poloha zimní techniky | od 190 Kč měsíčně za vozidlo |
+| AI zápis ze zastupitelstva | od 390 Kč za jednání |
+| Balíček SMS zpráv pro občany | od 990 Kč za 1 000 SMS |
+| Obecní zpravodaj z webu | od 690 Kč za číslo |
+
+Ceny bez DPH. Orientační cena, přesnou pošleme v nabídce. Platí ke 4. 11. 2026.
+
+### Katalog součástí pro chytrou obec
+
+Zařízení pro modul Chytré budovy a chytrou obec:
+
+- **Chytrá termostatická hlavice:** od 1 490 Kč za kus. Bezdrátová digitální hlavice na radiátory v budovách obce (sál, knihovna, hasičárna, úřad). Vytápí podle kalendáře akcí a provozu, šetří výdaje na otop.
+- **Elektronická klika s PIN klávesnicí:** od 4 800 Kč za kus. Kódový zámek pro dveře do společenského sálu, klubovny nebo tělocvičny. Časový kód platí jen po dobu rezervace přes Digitální úřad.
+- **Dálkový odečet vodoměru a elektroměru:** od 2 900 Kč za kus. Snímač sleduje spotřebu a hned ohlásí havárii nebo protékající vodu.
+- **Záplavové a hladinové čidlo:** od 3 900 Kč za kus. Ultrazvukové sledování výšky hladiny potoka nebo rybníka. Při nebezpečí ihned odešle krizové hlášení starostovi a do mobilní aplikace občanů.
+- **Obecní meteostanice:** od 6 900 Kč za kus. Měření teploty, větru a srážek s živým zobrazením na webu obce pro hasiče, zemědělce i občany.
+- **Venkovní elektronická úřední deska:** od 45 000 Kč za kus. Odolný e-ink nebo dotykový panel před úřadem. Dokumenty si na něm lidé přečtou i v noci.
+
+Celý katalog zařízení, včetně hlavic, zámků, elektroměrů, čidel, webkamer a brány pro modul Chytré budovy, je na stránce [Katalog zařízení](/katalog).
 
 ## Podklady pro radu
 

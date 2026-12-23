@@ -120,7 +120,7 @@ export default async function DetailUrovne({ params }: { params: Promise<{ urove
             'Povinně zveřejňované informace, prohlášení o přístupnosti a GDPR.',
             'Kontrola přístupnosti před publikací, která chybu nepustí na web.',
             'Hlídání lhůt: rozpočet, závěrečný účet, sejmutí z desky.',
-            'Aplikace pro občany s oznámeními a krizovými hlášeními.',
+            'Aplikace pro občany s články, úřední deskou a krizovými hlášeními.',
             'Přechod na vyšší úroveň kdykoli, obsah se zachová.',
           ].map((t) => (
             <li key={t} className="border-b border-linka pb-3">

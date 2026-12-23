@@ -8,22 +8,20 @@ import {
   MESICNI_DOPLNKY,
   STITEK_CENY,
   VELIKOSTI_KALKULACKY,
-  cenaDoplnku,
-  cenaHlasovehoBota,
   jeNaMiru,
   kc,
   type KlicUrovne,
 } from '@/lib/cenik'
 import { PodkladProRadu } from '@/komponenty/PodkladProRadu'
 import { odkazMailto } from '@/lib/firma'
-import { NAZVY_UROVNI, jeDoplnekNavic, platneDoplnky, sestavPodklad, textPoptavky, type Nastaveni } from '@/lib/podklad'
+import { NAZVY_UROVNI, jeDoplnekNavic, sestavPodklad, textPoptavky, type Nastaveni } from '@/lib/podklad'
 
 const UROVNE = (Object.keys(NAZVY_UROVNI) as KlicUrovne[]).map((klic) => ({ klic, nazev: NAZVY_UROVNI[klic] }))
 
 const POPIS_UROVNE: Record<KlicUrovne, string> = {
   zaklad: 'Píšete obsah do hotové šablony',
   pokrocily: 'Skládáte stránky z bloků, víc lidí a schvalování',
-  advance: 'Upravujete skoro vše, AI asistent v ceně',
+  advance: 'Upravujete skoro vše včetně vzhledu a rozvržení',
 }
 
 const poleInput = 'mt-1.5 block min-h-12 w-full rounded-xl border-2 border-[#8792a1] bg-white px-3 text-[18px] text-text focus:border-akcent-tmavy'
@@ -77,7 +75,8 @@ export function KalkulackaCeniku({ email, kontakt }: { email: string | null; kon
     const zOdkazu = zAdresy(window.location.search)
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setN(zOdkazu)
-    if (zOdkazu.hodiny || zOdkazu.sekundy || zOdkazu.doplnky.length) setOtevreno(true)
+    // Odkaz s připravovanými službami je má ukázat rozbalené.
+    if (zOdkazu.budovy || zOdkazu.sekundy || zOdkazu.doplnky.length) setOtevreno(true)
     setNacteno(true)
   }, [])
   useEffect(() => {
@@ -91,10 +90,6 @@ export function KalkulackaCeniku({ email, kontakt }: { email: string | null; kon
 
   const naMiru = jeNaMiru(n.velikost)
   const podklad = sestavPodklad(n)
-  const pocetDalsich = platneDoplnky(n).length + (n.sekundy > 0 ? 1 : 0) + (n.hodiny > 0 ? 1 : 0)
-  const bot = cenaHlasovehoBota(n.sekundy)
-  const doplnky = cenaDoplnku(platneDoplnky(n))
-  const pridavky = bot.cena + doplnky
   const cislo = (max: number, klic: 'budovy' | 'hodiny') => (e: ChangeEvent<HTMLInputElement>) =>
     zmen({ [klic]: omez(Number(e.target.value), max) })
 
@@ -118,7 +113,7 @@ export function KalkulackaCeniku({ email, kontakt }: { email: string | null; kon
     window.print()
   }
 
-  const shrnuti = naMiru ? (pridavky > 0 ? `${kc(pridavky)} + web podle nabídky` : 'Cenu pošleme v nabídce') : kc(podklad.mesicneCelkem ?? 0)
+  const shrnuti = naMiru ? 'Cenu pošleme v nabídce' : kc(podklad.mesicneCelkem ?? 0)
 
   return (
     <>
@@ -153,7 +148,7 @@ export function KalkulackaCeniku({ email, kontakt }: { email: string | null; kon
           </fieldset>
 
           <fieldset className="volby">
-            <legend>Moduly navíc</legend>
+            <legend>Modul navíc</legend>
             <label className="volba">
               <input type="checkbox" checked={n.urad} onChange={(e) => zmen({ urad: e.target.checked })} />
               <span>
@@ -162,30 +157,37 @@ export function KalkulackaCeniku({ email, kontakt }: { email: string | null; kon
               </span>
               <span className="volba-cena">{naMiru ? 'v nabídce' : `od ${kc(CENA_URADU[n.velikost]!)}`}</span>
             </label>
-            <div className="volba">
-              <input type="checkbox" id="budovy-ano" checked={n.budovy > 0} onChange={(e) => zmen({ budovy: e.target.checked ? 1 : 0 })} />
-              <label htmlFor="budovy-ano">
-                <strong>Chytré budovy</strong>
-                <span className="volba-popis">Topení, zámky a čidla v obecních budovách</span>
-              </label>
-              <span className="volba-cena">od {kc(CENA_BUDOVY)} za budovu</span>
-              {n.budovy > 0 ? (
-                <label className="volba-pocet">
-                  Počet budov
-                  <input type="number" min={1} max={50} inputMode="numeric" className={poleInput} value={n.budovy} onChange={cislo(50, 'budovy')} />
-                </label>
-              ) : null}
-            </div>
           </fieldset>
+
+          <label className="block font-bold text-text">
+            Hodiny práce experta navíc
+            <span className="block text-[16px] font-normal text-sediva">{kc(HODINOVKA_EXPERTA)} za hodinu bez DPH, jednorázově</span>
+            <input type="number" min={0} max={500} inputMode="numeric" className={poleInput} value={n.hodiny} onChange={cislo(500, 'hodiny')} />
+          </label>
 
           <details className="volby volby-dalsi" open={otevreno} onToggle={(e) => setOtevreno(e.currentTarget.open)}>
             <summary>
               <span>
-                Hlasový bot, doplňky a práce navíc
-                <span className="volba-popis">{pocetDalsich ? `Vybráno: ${pocetDalsich}` : 'Nepovinné, jde přidat i později'}</span>
+                Zajímají nás i služby, které připravujete
+                <span className="volba-popis">{podklad.zajem.length ? `Vybráno: ${podklad.zajem.length}, v ceně nejsou` : 'Ještě neběží, do ceny je nepočítáme'}</span>
               </span>
             </summary>
             <div className="grid gap-5 pt-2">
+              <p className="text-[16px] text-sediva">V poptávce budou zvlášť s předběžnou cenou.</p>
+              <div className="volba">
+                <input type="checkbox" id="budovy-ano" checked={n.budovy > 0} onChange={(e) => zmen({ budovy: e.target.checked ? 1 : 0 })} />
+                <label htmlFor="budovy-ano">
+                  <strong>Chytré budovy</strong>
+                  <span className="volba-popis">Topení, zámky a čidla v obecních budovách</span>
+                </label>
+                <span className="volba-cena">od {kc(CENA_BUDOVY)} za budovu</span>
+                {n.budovy > 0 ? (
+                  <label className="volba-pocet">
+                    Počet budov
+                    <input type="number" min={1} max={50} inputMode="numeric" className={poleInput} value={n.budovy} onChange={cislo(50, 'budovy')} />
+                  </label>
+                ) : null}
+              </div>
               <label className="block font-bold text-text">
                 Minuty hovorů AI hlasového bota za měsíc
                 <span className="block text-[16px] font-normal text-sediva">Účtuje se po sekundách, počítáme nejlevnější variantu.</span>
@@ -200,7 +202,7 @@ export function KalkulackaCeniku({ email, kontakt }: { email: string | null; kon
                 />
               </label>
               <fieldset>
-                <legend className="font-bold text-text">Měsíční digitální doplňky</legend>
+                <legend className="font-bold text-text">Digitální doplňky</legend>
                 <ul className="mt-1">
                   {MESICNI_DOPLNKY.map((d) => {
                     const vCene = !jeDoplnekNavic(d.klic, n.uroven)
@@ -214,18 +216,13 @@ export function KalkulackaCeniku({ email, kontakt }: { email: string | null; kon
                             onChange={(e) => zmen({ doplnky: e.target.checked ? [...n.doplnky, d.klic] : n.doplnky.filter((x) => x !== d.klic) })}
                           />
                           <span>{d.nazev}</span>
-                          <span className="volba-cena">{vCene ? 'v ceně úrovně' : `od ${kc(d.cenaOd)}`}</span>
+                          <span className="volba-cena">{vCene ? 'bude v ceně úrovně' : `od ${kc(d.cenaOd)}`}</span>
                         </label>
                       </li>
                     )
                   })}
                 </ul>
               </fieldset>
-              <label className="block font-bold text-text">
-                Hodiny práce experta navíc
-                <span className="block text-[16px] font-normal text-sediva">{kc(HODINOVKA_EXPERTA)} za hodinu bez DPH, jednorázově</span>
-                <input type="number" min={0} max={500} inputMode="numeric" className={poleInput} value={n.hodiny} onChange={cislo(500, 'hodiny')} />
-              </label>
             </div>
           </details>
         </fieldset>
@@ -252,16 +249,7 @@ export function KalkulackaCeniku({ email, kontakt }: { email: string | null; kon
                 <p className="mt-1">měsíčně bez DPH</p>
               </>
             )}
-            {n.sekundy > 0 ? (
-              <p className="mt-2 text-[16px]">
-                {naMiru ? 'Hlasový bot' : 'Z toho hlasový bot'} {kc(bot.cena)}, {bot.nazev}
-              </p>
-            ) : null}
-            {doplnky > 0 ? (
-              <p className="mt-1 text-[16px]">
-                {naMiru ? 'Digitální doplňky' : 'Z toho digitální doplňky'} {kc(doplnky)}
-              </p>
-            ) : null}
+            {podklad.zajem.length ? <p className="mt-2 text-[16px]">Připravované služby v ceně nejsou, do poptávky je připíšeme.</p> : null}
 
             <dl className="mt-5 border-t border-white/30 pt-4 text-[17px]">
               <div className="flex justify-between gap-4 py-1">

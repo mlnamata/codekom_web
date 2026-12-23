@@ -23,9 +23,9 @@ Zkratky zdrojů: A, B, D = části `docs/pravni-dokumenty.md` (návrhy ke kontro
 | AI hlasový bot na telefonní lince za 0,15 Kč za sekundu hovoru bez paušálu, účtuje se po sekundách | cenik | docs/odhad-hlasovy-bot.md (odhad nákladů, [OVĚŘIT] proti ceníkům dodavatelů) | 2026-11-04 | orientacni |
 | Paušály hlasového bota: Malý 490 Kč / 6 000 s / další 0,12 Kč, Střední 1 290 Kč / 18 000 s / další 0,10 Kč, Velký 2 990 Kč / 48 000 s / další 0,08 Kč, měsíčně bez DPH | cenik | docs/odhad-hlasovy-bot.md (odhad nákladů, [OVĚŘIT] proti ceníkům dodavatelů) | 2026-11-04 | orientacni |
 | Hlasový bot na začátku hovoru ohlásí, že je AI, odpovídá jen z dokumentů obce, přepojí na úřad, mimo úřední hodiny řekne úřední hodiny a telefon | cenik | CLAUDE.md codecom, pravidla 4 a 6; čl. 50 AI Actu; zadání 4. 11. 2026 | 2026-11-04 | orientacni |
-| Kalkulačka počítá jednorázově nasazení a hodiny experta za 750 Kč a nejlevnější variantu hlasového bota | cenik | src/lib/cenik.ts, zadání zakladatele 4. 11. 2026 | 2026-11-04 | orientacni |
+| Kalkulačka počítá jednorázově nasazení a hodiny experta za 750 Kč, u hlasového bota ukáže předběžnou cenu nejlevnější varianty mimo součet | cenik | src/lib/cenik.ts, zadání zakladatele 4. 11. 2026 | 2026-11-04 | orientacni |
 | Digitální doplňky a jejich ceny od: AI kontrola osobních údajů 290 Kč, přístupné PDF 390 Kč, AI asistent pro Základ a Pokročilý 490 Kč, přenos zastupitelstva 490 Kč, hlášení rozhlasu hlasem 290 Kč, jazykové verze 290 Kč za jazyk, svoz odpadu 190 Kč, statistiky bez cookies 190 Kč, energetický report 290 Kč, zimní technika 190 Kč za vozidlo měsíčně; AI zápis 390 Kč za jednání, zpravodaj 690 Kč za číslo, kronika 25 Kč za stranu, audit přístupnosti 3 900 Kč ročně, vše bez DPH | cenik | docs/vylepseni-2026-11.md, odhad z tržních cen [OVĚŘIT], zadání zakladatele 9. 11. 2026 | 2026-11-09 | orientacni |
-| Kalkulačka přičte měsíční digitální doplňky, nastavení ukládá jen do adresy stránky a umí vytisknout výpočet | cenik | src/komponenty/KalkulackaCeniku.tsx | 2026-11-09 | overeno |
+| Kalkulačka uvede zájem o připravované služby zvlášť a do ceny je nepočítá, nastavení ukládá jen do adresy stránky a umí vytisknout výpočet | cenik | src/komponenty/KalkulackaCeniku.tsx | 2026-11-09 | overeno |
 | Katalog zařízení: Danfoss Ally, Shelly BLU TRV a BLU Gateway Gen3, Shelly Pro EM / Pro 3EM, Nuki Smart Lock Pro 5. gen. a Keypad 2.0, Salto KS, HA Connect ZBT-2, mini PC s HA OS, čidla Zigbee; standard a provoz bez internetu | katalog | codecom prompty/04-iot-budovy.md; poznámky [OVĚŘIT] tamtéž, ceny [DOPLNIT] | 2026-11-04 | orientacni |
 | Velikostní pásma obcí do 500, 500–2 000, 2 000–10 000 obyvatel | cenik, pro-koho, ukazky | docs/navrh-platformy/01-navrh-platformy.md | 2026-11-04 | overeno |
 | Základ 3 uživatelé, Pokročilý 10, Advance neomezeně | cenik | docs/navrh-platformy/04-admin-editor.md | 2026-11-04 | hypoteza |
@@ -96,7 +96,7 @@ Zkratky zdrojů: A, B, D = části `docs/pravni-dokumenty.md` (návrhy ke kontro
 | Data obce nepoužíváme pro sebe, neprodáváme, netrénujeme na nich modely AI | bezpecnost-a-pravo, co-umime | B čl. 2 odst. 7 | 2026-11-04 | overeno |
 | Po skončení export 30 dní, výmaz do 60 dní, ze záloh do 90 dní, písemné potvrzení | bezpecnost-a-pravo | B čl. 5 | 2026-11-04 | overeno |
 | TLS 1.2 a novější, šifrované úložiště a zálohy | bezpecnost-a-pravo | B příloha B3 | 2026-11-04 | hypoteza |
-| Dvoufázové přihlášení pro správce, zámek účtu po 5 neúspěšných pokusech | bezpecnost-a-pravo | B příloha B3 | 2026-11-04 | hypoteza |
+| Dvoufázové přihlášení pro správce, zámek účtu po 5 neúspěšných pokusech | bezpecnost-a-pravo, prirucka-starosta, pro-koho | B příloha B3; testy administrace v repozitáři codecom, 23. 12. 2026 | 2026-12-23 | overeno |
 | Oddělení dat obcí na úrovni databáze | bezpecnost-a-pravo | B příloha B3 | 2026-11-04 | hypoteza |
 | Zálohy denně, uchování 30 dní, zkouška obnovy jednou za čtvrtletí | bezpecnost-a-pravo | B příloha B3 | 2026-11-04 | hypoteza |
 | Text dotazu AI asistenta se uchovává 30 dní | bezpecnost-a-pravo | B příloha B1 („[30]“ v hranatých závorkách) | – | neovereno |

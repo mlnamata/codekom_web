@@ -17,9 +17,21 @@ describe('podklad pro radu', () => {
     expect(p.jednorazove.reduce((s, x) => s + (x.cena ?? 0), 0)).toBe(p.jednorazoveCelkem)
   })
 
-  it('AI asistenta u Advance nepočítá dvakrát', () => {
-    expect(sestavPodklad({ ...vychozi, doplnky: ['ai-asistent'] }).mesicneCelkem).toBe(590 + 490)
-    expect(sestavPodklad({ ...vychozi, uroven: 'advance', doplnky: ['ai-asistent'] }).mesicneCelkem).toBe(1490)
+  it('připravované služby nejsou v ceně, v poptávce jsou zvlášť', () => {
+    const s = { ...vychozi, budovy: 2, sekundy: 6000, doplnky: ['anonymizace'] }
+    const p = sestavPodklad(s)
+    expect(p.mesicneCelkem).toBe(590)
+    expect(p.mesicne.map((x) => x.nazev).join()).not.toMatch(/budovy|bot|osobních/i)
+    expect(p.zajem.map((x) => x.cena)).toEqual([780, 490, 290])
+    expect(textPoptavky(s, 'Lhota', '')).toContain('Zajímají nás i připravované služby')
+    expect(textPoptavky(vychozi, 'Lhota', '')).not.toContain('připravované')
+  })
+
+  it('AI asistenta u Advance nenabízí podruhé', () => {
+    const zaklad = sestavPodklad({ ...vychozi, doplnky: ['ai-asistent'] })
+    expect([zaklad.mesicneCelkem, zaklad.zajem.length]).toEqual([590, 1])
+    const advance = sestavPodklad({ ...vychozi, uroven: 'advance', doplnky: ['ai-asistent'] })
+    expect([advance.mesicneCelkem, advance.zajem.length]).toEqual([1490, 0])
   })
 
   it('nad 10 000 obyvatel neuvádí součty', () => {

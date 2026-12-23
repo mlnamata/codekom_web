@@ -59,6 +59,18 @@ export function PodkladProRadu({ n, obec, odkaz, kontakt }: { n: Nastaveni; obec
         </tfoot>
       </table>
 
+      {p.zajem.length ? (
+        <>
+          <h3>Připravované služby, o které má obec zájem</h3>
+          <p>Zatím neběží, nejsou v ceně ani v návrhu usnesení. Ceny měsíčně jsou předběžné.</p>
+          <table>
+            <tbody>
+              <Radky polozky={p.zajem} />
+            </tbody>
+          </table>
+        </>
+      ) : null}
+
       <h3>Podmínky smlouvy</h3>
       <ul>
         <li>Smlouva na dobu neurčitou, obec ji může vypovědět kdykoli bez udání důvodu. Výpovědní doba je 3 měsíce u roční licence a 1 měsíc u měsíčního předplatného.</li>

@@ -32,7 +32,7 @@ Jedna strana A4 na nástěnku v kanceláři. Vytiskněte ji a doplňte telefony.
 2. Napsat veřejnou odpověď bez jmen.
 3. „Uložit“, po opravě nastavit Vyřízeno.
 
-## Hlášení rozhlasu a SMS
+## Hlášení rozhlasu a SMS (připravujeme)
 
 1. „Rozhlas, SMS a zpravodaj“, vybrat předlohu nebo napsat text.
 2. „Přečíst hlášení nahlas“.

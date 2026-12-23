@@ -30,7 +30,7 @@ export const UROVNE: Uroven[] = [
     uzivatele: '3 uživatelé',
     ceny: CENY_WEBU.zaklad,
     coUdelate: [
-      'Napíšete zprávu a hned je na webu i v aplikaci. Hlášení pošlete rozhlasem, SMS nebo e-mailem.',
+      'Napíšete zprávu a hned je na webu i v aplikaci.',
       'Vyvěsíte dokument na úřední desku. Zadáte den sejmutí, záznam o vyvěšení se uloží sám.',
       'Přejmenujete a přeskládáte položky hlavního menu.',
       'Zvolíte znak obce a jednu ze 3 barevných variant šablony.',
@@ -75,7 +75,7 @@ export const UROVNE: Uroven[] = [
     nazev: 'Advance',
     princip: 'Upravuji skoro vše',
     popis:
-      'Volné rozvržení sekcí a sloupců, vlastní typy stránek, barvy, písma a tvary a AI asistent na webu.',
+      'Volné rozvržení sekcí a sloupců, vlastní typy stránek, barvy, písma a tvary. AI asistenta na web připravujeme.',
     proKoho: 'Město nebo obec s člověkem, který má na starosti komunikaci.',
     uzivatele: 'Neomezeně uživatelů',
     ceny: CENY_WEBU.advance,
@@ -83,14 +83,14 @@ export const UROVNE: Uroven[] = [
       'Vše z Pokročilého.',
       'Rozvrhnete části úvodní stránky do 1 až 3 sloupců a vidíte, jak se poskládají.',
       'Upravíte všech 12 barev šablony, písmo a zaoblení. Kontrast se počítá živě.',
-      'Zapnete AI asistenta, který občanům odpovídá z dokumentů obce a cituje je.',
-      'Nastavíte vlastní role a oprávnění po sekcích webu a vícestupňové schválení.',
+      'Připravujeme: AI asistent, který občanům odpoví z dokumentů obce a cituje je.',
+      'Nastavíte vlastní role a oprávnění po sekcích webu. Vícestupňové schvalování připravujeme.',
       'Dáte podweb každé organizaci obce, bez omezení počtu.',
     ],
     obrazovky: [
       { nazev: 'Vzhled', popis: 'Barvy, písmo a zaoblení rohů s náhledem. U každé dvojice barev vidíte kontrast, slabá barva nejde zveřejnit.', snimek: '/produkt/navod-vzhled.webp' },
       { nazev: 'Rozvržení sekcí', popis: 'U každého bloku vyberete část stránky a počet sloupců. Vpravo vidíte, jak se úvodní stránka poskládá.', snimek: '/produkt/navod-skladatel-advance.webp' },
-      { nazev: 'AI asistent', popis: 'Zapnutí na webu, povinné představení a zkušební otázka s odpovědí a zdrojem.', snimek: '/produkt/navod-asistent.webp' },
+      { nazev: 'AI asistent (připravujeme)', popis: 'Zapnutí na webu, povinné představení a zkušební otázka s odpovědí a zdrojem.', snimek: '/produkt/navod-asistent.webp' },
     ],
     hlavni: 0,
     podpora: 'Vlastní kontakt s odpovědí do 4 hodin, 2 hodiny školení na místě.',
@@ -107,8 +107,8 @@ export interface RadekMatice {
 
 /**
  * Matice funkcí z návrhu editoru. Každá vyšší úroveň obsahuje vše z nižší.
- * Patří sem jen hotové funkce. Naplánované zveřejnění, obnovení verzí, návrhy textu od AI a vlastní kód hotové nejsou
- * (zakladatel 23. 12. 2026) a API web už dřív uváděl jako připravované. Všechno je v obsah/prezentace/co-umime.md v části Co připravujeme.
+ * Co neběží, má hodnotu „připravujeme“. Naplánované zveřejnění, obnovení verzí, návrhy textu od AI, vlastní kód (zakladatel
+ * 23. 12. 2026) a API tu nejsou vůbec, jsou v obsah/prezentace/co-umime.md v části Co připravujeme.
  */
 export const MATICE: RadekMatice[] = [
   { oblast: 'Obsah', funkce: 'Články, akce, dokumenty, fotogalerie, zpravodaj', hodnoty: [true, true, true] },
@@ -125,15 +125,16 @@ export const MATICE: RadekMatice[] = [
   { oblast: 'Povinné', funkce: 'Hlídání lhůt (rozpočet, závěrečný účet, sejmutí z desky)', hodnoty: [true, true, true] },
   { oblast: 'Uživatelé', funkce: 'Počet uživatelů', hodnoty: ['3', '10', 'neomezeně'] },
   { oblast: 'Uživatelé', funkce: 'Role', hodnoty: ['správce, redaktor', 'a schvalovatel, deska, redaktor organizace', 'a vlastní role po sekcích'] },
-  { oblast: 'Uživatelé', funkce: 'Schvalování před zveřejněním', hodnoty: [false, true, 'vícestupňové'] },
-  { oblast: 'Uživatelé', funkce: 'Dvoufaktorové přihlášení', hodnoty: ['povinné pro správce', 'povinné pro správce a desku', 'a přihlášení účtem Microsoft nebo Google obce'] },
+  { oblast: 'Uživatelé', funkce: 'Schvalování před zveřejněním', hodnoty: [false, true, 'ano, vícestupňové připravujeme'] },
+  { oblast: 'Uživatelé', funkce: 'Dvoufázové přihlášení', hodnoty: ['povinné pro správce', 'povinné pro správce', 'povinné pro správce, účet Microsoft nebo Google připravujeme'] },
   { oblast: 'Organizace', funkce: 'Podweby (škola, MŠ, knihovna, hasiči)', hodnoty: [false, '3', 'neomezeně'] },
-  { oblast: 'Komunikace', funkce: 'Oznámení v aplikaci a e-mail', hodnoty: [true, true, true] },
-  { oblast: 'Komunikace', funkce: 'SMS', hodnoty: ['předplacené kredity', 'kredity', 'kredity a cílení podle části obce'] },
+  { oblast: 'Komunikace', funkce: 'Články a krizová hlášení v aplikaci', hodnoty: [true, true, true] },
+  { oblast: 'Komunikace', funkce: 'Upozornění na telefon a e-mailem', hodnoty: ['připravujeme', 'připravujeme', 'připravujeme'] },
+  { oblast: 'Komunikace', funkce: 'SMS', hodnoty: ['připravujeme', 'připravujeme', 'připravujeme, s cílením podle části obce'] },
   { oblast: 'Komunikace', funkce: 'Ankety a participativní rozpočet', hodnoty: [false, 'ankety', 'obojí'] },
   { oblast: 'Jazyky', funkce: 'Jazykové verze', hodnoty: [false, '1 jazyk', 'neomezeně'] },
   { oblast: 'Data', funkce: 'Rozpočet z účetnictví', hodnoty: [false, true, true] },
-  { oblast: 'AI', funkce: 'AI asistent na webu', hodnoty: [false, false, true] },
+  { oblast: 'AI', funkce: 'AI asistent na webu', hodnoty: [false, false, 'připravujeme'] },
   { oblast: 'Podpora', funkce: 'Kanály a odezva', hodnoty: ['e-mail, 2 pracovní dny', 'a telefon, 1 den', 'vlastní kontakt, 4 hodiny'] },
   { oblast: 'Podpora', funkce: 'Školení', hodnoty: ['video kurz', '1 hodina online', '2 hodiny na místě'] },
 ]

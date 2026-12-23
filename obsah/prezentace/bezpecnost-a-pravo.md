@@ -16,7 +16,7 @@ Data obcí ukládáme v Evropské unii.
 
 - Databáze, přihlašování a soubory: Supabase v regionu AWS Frankfurt.
 - Web a aplikace: Vercel v regionu Frankfurt [OVĚŘIT].
-- AI asistent: vlastní server v České republice.
+- AI asistent (připravujeme): vlastní server v České republice.
 
 Do zemí mimo EU data předáváme jen podle kapitoly V obecného nařízení o ochraně osobních údajů (GDPR) a jen podzpracovatelům ze seznamu níže.
 
@@ -86,7 +86,7 @@ Za obsah dokumentů a za dodržení lhůt odpovídá obec.
 
 Od 2. 8. 2026 platí čl. 50 nařízení o umělé inteligenci (AI Act). Kdo s AI mluví, musí vědět, že to je AI.
 
-- AI asistent vždy řekne, že je umělá inteligence.
+- AI asistent, kterého připravujeme, vždy řekne, že je umělá inteligence.
 - Odpovídá jen z dokumentů dané obce a cituje je.
 - Dotazy neukládá k jménu ani k účtu a netrénuje se na nich. Text dotazu se uchovává [OVĚŘIT: 30] dní, potom zůstanou jen anonymní statistiky.
 - Model běží na serveru v České republice.

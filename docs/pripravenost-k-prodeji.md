@@ -22,6 +22,18 @@ Stav k 23. 12. 2026, repozitář `mlnamata/codekom_web`, adresa https://codekomw
 | Právní stránky | nově Obchodní podmínky (`/obchodni-podminky`, návrh k revizi advokátem, text z článků 1 až 11 smlouvy), v patičce, na stránce Ke stažení a v sitemap. Zásady osobních údajů, Cookies a Prohlášení o přístupnosti už byly |
 | SEO a provoz | sitemap, robots, kanonické adresy s `https://codekomweb.vercel.app`, favicon, manifest, OpenGraph obrázek a vlastní stránka 404 s rozcestníkem jsou v pořádku |
 
+## Co je hotové a co ne (23. 12. 2026)
+
+Web nesmí nabízet s cenou něco, co neexistuje: obec by si to objednala smlouvou. Seznam je na jednom místě, `PRIPRAVUJEME` v `src/lib/cenik.ts`. Tyto služby mají štítek „připravujeme“, kalkulačka je nepočítá do ceny, v poptávce jsou zvlášť a v návrhu usnesení vůbec. Až služba poběží u obce, smažte její klíč.
+
+| Stav | Služby |
+| --- | --- |
+| Běží (web s databází a administrací, aplikace v prohlížeči) | web obce, úřední deska, články, akce, krizová hlášení, hlášení závad, žádosti o rezervaci, sazby poplatků, přihlášení úřadu, dvoufázové přihlášení správce, schvalování příspěvků redaktora |
+| Jen v ukázce | skladatel stránek, podweby a vlastní vzhled z úrovní Pokročilý a Advance, řídicí panel |
+| Neexistuje | AI asistent a hlasový bot, brána do budov, SMS, upozornění na telefon, vícestupňové schvalování, digitální doplňky |
+
+Aplikace zatím není v Google Play ani App Store. `[DOPLNIT: termín vydání]`
+
 ## Co musíte udělat vy
 
 ### 0. Zpřístupnit web na jeho adrese

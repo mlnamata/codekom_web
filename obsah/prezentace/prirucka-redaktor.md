@@ -6,7 +6,7 @@ adresa: "/prirucky/redaktor"
 
 # Příručka redaktora
 
-Postupy pro lidi, kteří web obce plní. Názvy polí a tlačítek jsou stejné jako v ukázce administrace, takže si každý krok můžete hned vyzkoušet. Ukázka patří smyšlené obci Javoří Lhota a její data se vracejí do původního stavu.
+Postupy pro lidi, kteří web obce plní. Názvy polí a tlačítek jsou stejné jako v ukázce administrace, takže si každý krok můžete hned vyzkoušet. Ukázka patří smyšlené obci Javoří Lhota a její data se vracejí do původního stavu. Co u obcí ještě neběží, je u postupu napsané.
 
 ## Kde začít
 
@@ -93,7 +93,7 @@ Platí pro: obce s modulem Digitální úřad.
 
 ## Poslat hlášení rozhlasu a SMS
 
-Platí pro: všechny úrovně. SMS se platí z předplacených kreditů.
+Připravujeme. Rozhlas, SMS ani e-mail zatím u žádné obce neběží, postup si vyzkoušíte v ukázce.
 
 ![Formulář hlášení s předlohami a archivem odvysílaných hlášení.](/produkt/navod-rozhlas.webp)
 
@@ -137,7 +137,7 @@ Platí pro: všechny úrovně. Základ má 3 uživatele, Pokročilý 10, Advance
 
 ## Poskládat úvodní stránku
 
-Platí pro: úroveň Pokročilý a Advance.
+Platí pro: úroveň Pokročilý a Advance. Zatím jen v ukázce.
 
 ![Skladatel úvodní stránky s bloky a náhledem, jak budou za sebou.](/produkt/navod-skladatel.webp)
 
@@ -148,18 +148,18 @@ Platí pro: úroveň Pokročilý a Advance.
 
 ## Schválit příspěvek
 
-Platí pro: úroveň Pokročilý a Advance.
+Platí pro: úroveň Pokročilý a Advance. V Základu redaktor zveřejňuje sám, jen krizové hlášení vydává vždy správce.
 
 ![Příspěvky čekající na schválení s polem pro komentář.](/produkt/navod-schvalovani.webp)
 
-1. V menu zvolte „Ke schválení“.
+1. Otevřete úvod administrace, čekající příspěvky jsou nahoře. V ukázce je najdete v menu pod „Ke schválení“.
 2. Přečtěte příspěvek a zkontrolujte jména, data a osobní údaje.
 3. Je-li v pořádku, zvolte „Schválit a zveřejnit“.
-4. Chcete-li něco změnit, napište komentář pro autora a zvolte „Vrátit s komentářem“.
+4. Chcete-li něco změnit, vraťte příspěvek s komentářem, co má autor upravit.
 
 ## Založit podweb školy nebo hasičů
 
-Platí pro: úroveň Pokročilý (3 podweby) a Advance (neomezeně).
+Platí pro: úroveň Pokročilý (3 podweby) a Advance (neomezeně). Zatím jen v ukázce.
 
 ![Seznam podwebů a pole pro novou organizaci.](/produkt/navod-podweby.webp)
 
@@ -169,7 +169,7 @@ Platí pro: úroveň Pokročilý (3 podweby) a Advance (neomezeně).
 
 ## Pohlídat poplatky
 
-Platí pro: obce s modulem Digitální úřad.
+Platí pro: obce s modulem Digitální úřad. Párování plateb, upomínky a pokladna jsou zatím jen v ukázce, u obce běží sazby poplatků.
 
 ![Přehled poplatků: po splatnosti, čeká na úhradu, uhrazeno a párování plateb z výpisu.](/produkt/navod-poplatky.webp)
 
@@ -183,7 +183,7 @@ Platí pro: obce s modulem Digitální úřad.
 
 ## Změnit barvy a písmo
 
-Platí pro: úroveň Advance. V Základu vybíráte znak a jednu ze 3 palet, v Pokročilém vlastní hlavní barvu.
+Platí pro: úroveň Advance. V Základu vybíráte znak a jednu ze 3 palet, v Pokročilém vlastní hlavní barvu. Zatím jen v ukázce.
 
 ![Nastavení vzhledu s výběrem šablony, barev a náhledem.](/produkt/navod-vzhled.webp)
 
@@ -194,7 +194,7 @@ Platí pro: úroveň Advance. V Základu vybíráte znak a jednu ze 3 palet, v P
 
 ## Zkontrolovat AI asistenta
 
-Platí pro: úroveň Advance, v nižších úrovních jako placený doplněk.
+Připravujeme pro úroveň Advance, v nižších úrovních jako placený doplněk. Postup si vyzkoušíte v ukázce.
 
 ![Nastavení AI asistenta s povinným představením a zkušební odpovědí se zdrojem.](/produkt/navod-asistent.webp)
 

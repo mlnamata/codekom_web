@@ -25,6 +25,7 @@ export default function Urovne() {
           Přehled tří úrovní editoru
         </h2>
         <KartyUrovni />
+        <p className="mt-4 max-w-[42em]">Skládání stránek, schvalování a vlastní vzhled z úrovní Pokročilý a Advance si dnes vyzkoušíte v ukázce. Kdy je zapneme u vaší obce, napíšeme v nabídce.</p>
       </section>
 
       {/* Matice funkcí */}

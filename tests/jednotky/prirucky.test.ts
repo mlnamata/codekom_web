@@ -50,7 +50,7 @@ describe('obchodní příručka', () => {
     const priklady: [string, Nastaveni][] = [
       ['450 obyvatel', zaklad],
       ['1 200 obyvatel', { ...zaklad, velikost: 1, uroven: 'pokrocily', urad: true }],
-      ['4 000 obyvatel', { ...zaklad, velikost: 2, uroven: 'advance', urad: true, budovy: 2 }],
+      ['4 000 obyvatel', { ...zaklad, velikost: 2, uroven: 'advance', urad: true }],
     ]
     for (const [obec, nastaveni] of priklady) {
       const p = sestavPodklad(nastaveni)

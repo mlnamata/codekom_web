@@ -32,7 +32,7 @@ Zabere deset minut. Otevřete dnešní web obce na telefonu a zapište si odpov�
 2. Je na úřední desce u každého dokumentu den vyvěšení a sejmutí?
 3. Má web prohlášení o přístupnosti podle zákona č. 99/2019 Sb.?
 4. Dá se web číst na telefonu bez zvětšování?
-5. Kolik má obec obyvatel a budov? Podle toho spočítejte cenu.
+5. Kolik má obec obyvatel? Podle toho spočítejte cenu.
 6. Vyberte tři šablony, které se k obci hodí. Na stránce Šablony pomůže výběr podle zaměření.
 
 ## Půlhodina se starostou
@@ -62,9 +62,9 @@ Orientační ceny bez DPH podle ceníku platného ke 4. 11. 2026. Vždy řeknět
 | --- | --- | --- | --- | --- |
 | 450 obyvatel | Základ | od 590 Kč | od 4 900 Kč | od 11 980 Kč |
 | 1 200 obyvatel | Pokročilý a Digitální úřad | od 2 490 Kč | od 8 900 Kč | od 38 780 Kč |
-| 4 000 obyvatel | Advance, Digitální úřad a dvě budovy | od 6 570 Kč | od 14 900 Kč | od 93 740 Kč |
+| 4 000 obyvatel | Advance a Digitální úřad | od 5 790 Kč | od 14 900 Kč | od 84 380 Kč |
 
-Zařízení do budov a jejich montáž se platí zvlášť podle prohlídky budovy.
+Chytré budovy, AI asistent, hlasový bot, SMS, rozhlas a digitální doplňky ještě neběží. Do ceny je nepočítejte a neslibujte termín. Když o ně má obec zájem, zapište to do poptávky zvlášť, kalkulačka to umí. Skladatel stránek, schvalování, podweby a vlastní vzhled ukazujte v ukázce a řekněte, že u obce je zapneme podle nabídky.
 
 ## Co obce namítají
 
@@ -78,7 +78,7 @@ Zařízení do budov a jejich montáž se platí zvlášť podle prohlídky budo
 
 **„Co když skončíte?“** Data si obec stáhne kdykoli zdarma. Po skončení smlouvy zůstane služba 30 dní jen pro čtení a při přechodu jinam dostane až 8 hodin práce zdarma. Doména je vždy obce.
 
-**„Umělou inteligenci nechceme.“** Není v ceně úrovně Základ ani Pokročilý a v Advance ji jde vypnout. Asistent vždy řekne, že je umělá inteligence, a jeho odpověď není rozhodnutí obce.
+**„Umělou inteligenci nechceme.“** Asistenta zatím jen připravujeme. Nebude v ceně úrovně Základ ani Pokročilý a v Advance ho půjde vypnout. Vždy řekne, že je umělá inteligence, a jeho odpověď nebude rozhodnutí obce.
 
 **„Kdo to už používá?“** Zatím nemáme schválené reference. Řekněte to rovnou a nabídněte zkušební dobu a ukázku. Žádnou obec nejmenujte bez jejího písemného souhlasu.
 
@@ -101,10 +101,8 @@ Tyhle funkce jsou v přehledu úrovní, v ukázce administrace je ale nenajdete.
 
 - Jazykové verze webu
 - Rozpočet načtený z účetnictví
-- Přihlášení účtem Microsoft nebo Google
-- Participativní rozpočet a SMS jen pro část obce
+- Participativní rozpočet
 - Opakované bloky a mega menu
-- Placený doplněk AI kontrola osobních údajů před vyvěšením
 - Hlídání lhůt rozpočtu a závěrečného účtu
 - Kontrola přístupnosti, která nepustí chybu na web
 

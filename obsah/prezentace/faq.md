@@ -38,7 +38,7 @@ Obec. CodeKom je zpracovatel podle čl. 28 GDPR a s obcí podepisuje smlouvu o z
 
 ### Kde jsou data obce?
 
-V Evropské unii: databáze ve Frankfurtu, AI asistent na serveru v České republice. Seznam podzpracovatelů je na stránce [Bezpečnost a právo](/bezpecnost-a-pravo).
+V Evropské unii: databáze ve Frankfurtu. AI asistent, kterého připravujeme, poběží na serveru v České republice. Seznam podzpracovatelů je na stránce [Bezpečnost a právo](/bezpecnost-a-pravo).
 
 ### Splní web zákon o přístupnosti?
 
@@ -50,7 +50,7 @@ Dokument, který už visel, nejde smazat. Opravu uložíte jako novou verzi a v 
 
 ### Mluví asistent jako úředník?
 
-Ne. Asistent vždy řekne, že je umělá inteligence, odpovídá jen z dokumentů obce a uvádí, odkud odpověď má. Jeho odpověď není rozhodnutí obce.
+Ne. Asistenta zatím připravujeme. Vždy řekne, že je umělá inteligence, odpovídá jen z dokumentů obce a uvádí, odkud odpověď má. Jeho odpověď není rozhodnutí obce.
 
 ## Provoz
 
@@ -70,7 +70,7 @@ Podpora je dostupná e-mailem a telefonem v pracovní dny 8–16 hodin. Když ne
 
 ### Co když v budově spadne internet?
 
-Brána v budově řídí topení a čidla i bez internetu a ochrana proti mrazu nezávisí na cloudu. U zámků to záleží na zařízení, v katalogu je u každého uvedeno, zda funguje bez internetu. Zámek jde vždy otevřít klíčem.
+Modul Chytré budovy připravujeme. Brána v budově bude řídit topení a čidla i bez internetu a ochrana proti mrazu nezávisí na cloudu. U zámků to záleží na zařízení, v katalogu je u každého uvedeno, zda funguje bez internetu. Zámek jde vždy otevřít klíčem.
 
 ## Přechod
 
