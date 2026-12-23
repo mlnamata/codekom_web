@@ -5,12 +5,14 @@ import { KalkulackaCeniku } from '@/komponenty/KalkulackaCeniku'
 import { StrankaHero } from '@/komponenty/StrankaHero'
 import { VyzvaSekce } from '@/komponenty/VyzvaSekce'
 import {
+  CENA_BUDOVY,
   DIGITALNI_DOPLNKY,
   DOPLNKOVE_SLUZBY,
   HLASOVY_BOT,
   POPLATEK_NASAZENI,
+  PRIPRAVUJEME,
+  TEXT_PRIPRAVUJEME,
   cislo,
-  kcSekunda,
   STITEK_CENY,
   kc,
 } from '@/lib/cenik'
@@ -60,13 +62,21 @@ const NASAZENI = [
   'Zaškolení: video kurz, u Pokročilého navíc 1 hodina online, u Advance 2 hodiny na místě',
 ]
 
+const DOSTUPNE = DIGITALNI_DOPLNKY.filter((d) => !PRIPRAVUJEME.has(d.klic))
+
+/** Služby, které ještě neběží. Mají vlastní oddíl na konci, aby se nepletly s tím, co jde objednat. */
+const PRIPRAVOVANE = [
+  { klic: 'budovy', nazev: 'Chytré budovy', popis: 'Topení podle rozvrhu a rezervací, čidla a zámky s časovým kódem. Zařízení a montáž se platí zvlášť.', cena: `od ${kc(CENA_BUDOVY)}`, jednotka: 'měsíčně za budovu' },
+  { klic: 'hlasovy-bot', nazev: 'AI hlasový bot na telefonní lince', popis: 'Zvedá hovory, řekne, že je umělá inteligence, odpovídá z dokumentů obce a na přání přepojí na úřad.', cena: `od ${kc(HLASOVY_BOT.pausaly[0]!.mesicne)}`, jednotka: `měsíčně, ${cislo(HLASOVY_BOT.pausaly[0]!.sekund / 60)} minut hovorů` },
+  ...DIGITALNI_DOPLNKY.filter((d) => PRIPRAVUJEME.has(d.klic)).map((d) => ({ klic: d.klic, nazev: d.nazev, popis: d.popis, cena: `od ${kc(d.cenaOd)}`, jednotka: d.jednotka })),
+]
+
 const OBSAH_STRANKY: [string, string][] = [
   ['#kalkulacka', 'Kalkulačka'],
   ['#ceny-podle-velikosti', 'Tabulka cen'],
   ['#nasazeni', 'Nasazení a služby'],
-  ['#digitalni-doplnky', 'Digitální doplňky'],
-  ['#hlasovy-bot', 'Hlasový bot'],
   ['#podminky', 'Platba a podmínky'],
+  ['#pripravujeme', 'Co připravujeme'],
 ]
 
 export default function Cenik() {
@@ -100,7 +110,7 @@ export default function Cenik() {
 
       <section id="ceny-podle-velikosti" aria-labelledby="nadpis-ceny-podle-velikosti" className="mt-20 scroll-mt-24">
         <h2 id="nadpis-ceny-podle-velikosti">Ceny podle velikosti obce</h2>
-        <p className="mt-3 max-w-[42em]">Moduly Digitální úřad a Chytré budovy jdou přikoupit ke kterékoli úrovni. Obcím nad 10 000 obyvatel cenu pošleme v nabídce.</p>
+        <p className="mt-3 max-w-[42em]">Modul Digitální úřad jde přikoupit ke kterékoli úrovni. Obcím nad 10 000 obyvatel cenu pošleme v nabídce.</p>
         <div className="prosa mt-8 max-w-none">
           <h3 id="web-podle-urovne">Web obce podle úrovně editoru</h3>
           <Markdown html={naHtml(bezPodnadpisu(cast('Web obce podle úrovně editoru')).replace(/^Měsíčně bez DPH\..*$/m, ''), { nazev: 'Web obce podle úrovně editoru' })} />
@@ -111,12 +121,6 @@ export default function Cenik() {
           <Markdown html={naHtml(cast('Moduly navíc').replace(/^Měsíčně bez DPH, připočítává se k ceně webu\..*$/m, 'Připočítává se k ceně webu.'), { nazev: 'Moduly navíc' })} />
         </div>
         <p className="stitek mt-2">Měsíčně bez DPH. {STITEK_CENY}</p>
-        <p className="mt-4">
-          Zařízení do budov (hlavice, zámky, čidla, webkamery) mají vlastní přehled:{' '}
-          <Link href="/katalog" className="odkaz font-bold text-akcent-tmavy">
-            Celý katalog zařízení
-          </Link>
-        </p>
       </section>
 
       <section id="nasazeni" aria-labelledby="nadpis-nasazeni" className="mt-20 scroll-mt-24">
@@ -134,7 +138,7 @@ export default function Cenik() {
             </ul>
           </div>
           <ul className="border-t-2 border-noc">
-            {DOPLNKOVE_SLUZBY.map((s) => (
+            {[...DOPLNKOVE_SLUZBY, ...DOSTUPNE.map((d) => ({ nazev: d.nazev, cena: `od ${kc(d.cenaOd)} ${d.jednotka}`, popis: d.popis }))].map((s) => (
               <li key={s.nazev} className="border-b border-linka py-4">
                 <h3 className="text-[19px]">{s.nazev}</h3>
                 <p className="font-bold text-akcent-tmavy">{s.cena}</p>
@@ -144,66 +148,6 @@ export default function Cenik() {
           </ul>
         </div>
         <p className="stitek mt-4">Ceny bez DPH. {STITEK_CENY}</p>
-      </section>
-
-      <section id="digitalni-doplnky" aria-labelledby="nadpis-doplnky" className="mt-20 scroll-mt-24">
-        <h2 id="nadpis-doplnky">Další digitální služby pro úřad a občany</h2>
-        <p className="mt-3 max-w-[42em]">Doplňky jdou přikoupit ke kterékoli úrovni a kdykoli zrušit. Měsíční doplňky přičte i kalkulačka.</p>
-        <ul className="mt-8 border-t-2 border-noc">
-          {DIGITALNI_DOPLNKY.map((d) => (
-            <li key={d.klic} className="grid gap-x-8 gap-y-1 border-b border-linka py-4 md:grid-cols-[270px_1fr_190px] md:items-baseline">
-              <h3 className="text-[19px]">{d.nazev}</h3>
-              <p className="text-[17px]">{d.popis}</p>
-              <p className="md:text-right">
-                <span className="text-[19px] font-extrabold text-noc">od {kc(d.cenaOd)}</span> <span className="text-[16px] text-sediva md:block">{d.jednotka}</span>
-              </p>
-            </li>
-          ))}
-        </ul>
-        <p className="stitek mt-4">Ceny bez DPH. {STITEK_CENY}</p>
-      </section>
-
-      <section id="hlasovy-bot" aria-labelledby="nadpis-hlasovy-bot" className="mt-20 scroll-mt-24">
-        <h2 id="nadpis-hlasovy-bot">AI hlasový bot na telefonní lince</h2>
-        <p className="mt-3 max-w-[42em]">Bot zvedá hovory na lince obce a odpovídá volajícím. Účtuje se po sekundách a platí se jen čas, kdy bot skutečně hovoří s volajícím.</p>
-        <div className="prosa max-w-none">
-          <div className="tabulka" role="region" aria-label="Ceny hlasového bota, tabulka" tabIndex={0}>
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">Varianta</th>
-                  <th scope="col">Měsíčně</th>
-                  <th scope="col">V ceně</th>
-                  <th scope="col">Další sekunda</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Bez paušálu</th>
-                  <td>nic</td>
-                  <td>nic, hodí se na vyzkoušení</td>
-                  <td>{kcSekunda(HLASOVY_BOT.zaSekundu)}</td>
-                </tr>
-                {HLASOVY_BOT.pausaly.map((p) => (
-                  <tr key={p.klic}>
-                    <th scope="row">{p.nazev}</th>
-                    <td>{kc(p.mesicne)}</td>
-                    <td>
-                      {cislo(p.sekund)} sekund, tedy {cislo(p.sekund / 60)} minut
-                    </td>
-                    <td>{kcSekunda(p.dalsiSekunda)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <ul>
-            {HLASOVY_BOT.pravidla.map((r) => (
-              <li key={r}>{r}</li>
-            ))}
-          </ul>
-        </div>
-        <p className="stitek mt-4">Bez DPH. Nevyčerpané sekundy se nepřevádějí do dalšího měsíce. {STITEK_CENY}</p>
       </section>
 
       <section id="podminky" aria-labelledby="podminky-zaruky" className="mt-20 scroll-mt-24">
@@ -231,6 +175,28 @@ export default function Cenik() {
         <p className="mt-8">
           <Link href="/ke-stazeni" className="tlacitko-obrys">
             Stáhnout vzorovou smlouvu
+          </Link>
+        </p>
+      </section>
+
+      <section id="pripravujeme" aria-labelledby="nadpis-pripravujeme" className="mt-20 scroll-mt-24">
+        <h2 id="nadpis-pripravujeme">Co připravujeme</h2>
+        <p className="mt-3 max-w-[42em]">{TEXT_PRIPRAVUJEME}</p>
+        <ul className="mt-8 border-t-2 border-noc">
+          {PRIPRAVOVANE.map((d) => (
+            <li key={d.klic} className="grid gap-x-8 gap-y-1 border-b border-linka py-4 md:grid-cols-[270px_1fr_190px] md:items-baseline">
+              <h3 className="text-[19px]">{d.nazev}</h3>
+              <p className="text-[17px]">{d.popis}</p>
+              <p className="text-sediva md:text-right">
+                <span className="text-[17px] font-bold">{d.cena}</span> <span className="text-[16px] md:block">{d.jednotka}</span>
+              </p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4">
+          Zařízení do budov (hlavice, zámky, čidla, webkamery) mají vlastní přehled:{' '}
+          <Link href="/katalog" className="odkaz font-bold text-akcent-tmavy">
+            Celý katalog zařízení
           </Link>
         </p>
       </section>

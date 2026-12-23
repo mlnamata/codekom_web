@@ -7,6 +7,17 @@ export type { KlicUrovne }
 /** Orientační ceny „od“ podle docs/navrh-platformy/04-admin-editor.md, platí ke 4. 11. 2026. */
 export const STITEK_CENY = 'Orientační cena, přesnou pošleme v nabídce. Platí ke 4. 11. 2026.'
 
+/**
+ * Co ještě neběží u skutečné obce (stav k 23. 12. 2026). Na webu to má štítek „Připravujeme“,
+ * nepočítá se do ceny a není v návrhu usnesení, aby si obec neobjednala něco, co neexistuje.
+ * Až služba poběží, stačí odtud její klíč smazat.
+ */
+export const PRIPRAVUJEME: ReadonlySet<string> = new Set([
+  'budovy', 'hlasovy-bot', 'ai-asistent', 'sms',
+  'anonymizace', 'pristupne-pdf', 'prenos', 'rozhlas', 'preklady', 'svoz', 'statistiky', 'energie', 'technika', 'zapis', 'zpravodaj',
+])
+export const TEXT_PRIPRAVUJEME = 'Tyto služby ještě neběží a zatím je nejde objednat. Ceny jsou předběžné. Napište, o co máte zájem, a my vám řekneme, kdy to bude.'
+
 /** Funguje zařízení bez internetu: ano, ne, nebo to ještě ověřujeme. */
 export type BezInternetu = 'ano' | 'ne' | 'overit'
 
@@ -158,11 +169,6 @@ export const DOPLNKOVE_SLUZBY = [
     popis: 'Zakázkové grafické úpravy, asistence s obsahem, konzultace přístupnosti a individuální práce nad rámec běžné podpory.',
   },
   {
-    nazev: 'AI hlasový bot na telefonní lince',
-    cena: `${kcSekunda(HLASOVY_BOT.zaSekundu)} / sekunda nebo paušál od ${kc(HLASOVY_BOT.pausaly[0]!.mesicne)}`,
-    popis: 'Hlasový bot, který odpovídá na hovory obce. Účtuje se po sekundách hovoru, s paušálem je sekunda levnější.',
-  },
-  {
     nazev: 'Přenesení rozsáhlého archivu ze starého webu',
     cena: 'od 2 900 Kč jednorázově',
     popis: 'Ruční kontrola, vyčištění a přenesení stovek starších dokumentů, vyhlášek a fotografií z dosavadního systému.',
@@ -171,11 +177,6 @@ export const DOPLNKOVE_SLUZBY = [
     nazev: 'Prezenční školení na obecním úřadě',
     cena: 'od 3 500 Kč za půlden',
     popis: 'Půl dne u vás na úřadě se starostou, účetní, zastupiteli a redaktory spolků.',
-  },
-  {
-    nazev: 'Balíček SMS zpráv pro občany',
-    cena: 'od 990 Kč za 1 000 SMS',
-    popis: 'Rychlé doručení krizových hlášení a důležitých zpráv občanům, kteří nemají chytrý telefon.',
   },
   {
     nazev: 'Příprava podkladů pro dotaci na digitalizaci',
@@ -230,7 +231,7 @@ export interface DigitalniDoplnek {
 export const DIGITALNI_DOPLNKY: DigitalniDoplnek[] = [
   { klic: 'anonymizace', nazev: 'AI kontrola osobních údajů před vyvěšením', popis: 'Před vyvěšením na desku AI najde v dokumentu jména, rodná čísla, adresy a podpisy a navrhne začernění. Vyvěšení vždy potvrdí člověk.', cenaOd: 290, platba: 'mesicne', jednotka: 'měsíčně' },
   { klic: 'pristupne-pdf', nazev: 'Přístupné dokumenty z PDF', popis: 'Naskenované a nepřístupné PDF převede na text s nadpisy, který přečte čtečka obrazovky. Pomáhá plnit zákon č. 99/2019 Sb.', cenaOd: 390, platba: 'mesicne', jednotka: 'měsíčně' },
-  { klic: 'ai-asistent', nazev: 'AI asistent i pro Základ a Pokročilý', popis: 'AI asistent z úrovně Advance bez přechodu na dražší úroveň. Odpovídá z dokumentů obce a řekne, že je umělá inteligence.', cenaOd: 490, platba: 'mesicne', jednotka: 'měsíčně' },
+  { klic: 'ai-asistent', nazev: 'AI asistent i pro Základ a Pokročilý', popis: 'AI asistent, který bude v úrovni Advance, bez přechodu na dražší úroveň. Odpovídá z dokumentů obce a řekne, že je umělá inteligence.', cenaOd: 490, platba: 'mesicne', jednotka: 'měsíčně' },
   { klic: 'prenos', nazev: 'Živý přenos zastupitelstva', popis: 'Přenos zasedání na web a do aplikace, záznam v archivu u zápisu z jednání. Kamera a mikrofon podle nabídky.', cenaOd: 490, platba: 'mesicne', jednotka: 'měsíčně' },
   { klic: 'rozhlas', nazev: 'Hlášení rozhlasu hlasem', popis: 'Text hlášení z aplikace přečte syntetický hlas do obecního rozhlasu. Které rozhlasy jde napojit, ověříme při prohlídce.', cenaOd: 290, platba: 'mesicne', jednotka: 'měsíčně' },
   { klic: 'preklady', nazev: 'Jazykové verze s AI překladem', popis: 'Překlad stálých stránek a hlášení, například do angličtiny, ukrajinštiny nebo němčiny. Povinné informace kontroluje člověk.', cenaOd: 290, platba: 'mesicne', jednotka: 'měsíčně za jazyk' },
@@ -239,6 +240,7 @@ export const DIGITALNI_DOPLNKY: DigitalniDoplnek[] = [
   { klic: 'energie', nazev: 'Energetický report budov', popis: 'Měsíční přehled spotřeby obecních budov s porovnáním a doporučením, co upravit. K modulu Chytré budovy.', cenaOd: 290, platba: 'mesicne', jednotka: 'měsíčně' },
   { klic: 'technika', nazev: 'Poloha zimní techniky', popis: 'GPS jednotka v sypači nebo traktoru a mapa protažených ulic v aplikaci. Jednotka podle nabídky.', cenaOd: 190, platba: 'mesicne', jednotka: 'měsíčně za vozidlo' },
   { klic: 'zapis', nazev: 'AI zápis ze zastupitelstva', popis: 'Ze zvukového záznamu jednání návrh zápisu a usnesení. Zapisovatel jen kontroluje a upravuje.', cenaOd: 390, platba: 'za-kus', jednotka: 'za jednání' },
+  { klic: 'sms', nazev: 'Balíček SMS zpráv pro občany', popis: 'Krizová hlášení a důležité zprávy i lidem, kteří nemají chytrý telefon.', cenaOd: 990, platba: 'za-kus', jednotka: 'za 1 000 SMS' },
   { klic: 'zpravodaj', nazev: 'Obecní zpravodaj z webu', popis: 'Z článků za měsíc PDF zpravodaj připravený do tisku.', cenaOd: 690, platba: 'za-kus', jednotka: 'za číslo' },
   { klic: 'kronika', nazev: 'Digitalizace kroniky', popis: 'Sken, přepis a vyhledávání v kronice obce na webu.', cenaOd: 25, platba: 'za-kus', jednotka: 'za stranu' },
   { klic: 'audit', nazev: 'Roční audit přístupnosti', popis: 'Kontrola webu a dokumentů člověkem, zpráva pro zastupitelstvo a aktualizace prohlášení o přístupnosti.', cenaOd: 3900, platba: 'rocne', jednotka: 'ročně' },

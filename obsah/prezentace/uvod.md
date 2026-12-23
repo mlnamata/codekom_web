@@ -37,7 +37,7 @@ Dokument, který už na desce visel, nejde smazat. Každá změna se uloží jak
 
 ### Přístupnost podle zákona a data v EU
 
-Web stavíme podle WCAG 2.2 AA, zákon o přístupnosti (č. 99/2019 Sb.) vyžaduje úroveň 2.1 AA. Editor nepustí do publikace změnu, která přístupnost rozbije. Data jsou uložena v Evropské unii a AI asistent běží na serveru v České republice.
+Web stavíme podle WCAG 2.2 AA, zákon o přístupnosti (č. 99/2019 Sb.) vyžaduje úroveň 2.1 AA. Editor nepustí do publikace změnu, která přístupnost rozbije. Data obce zůstávají v Evropské unii.
 
 ### Férové podmínky
 
@@ -48,8 +48,8 @@ Obec může smlouvu vypovědět kdykoli i bez udání důvodu. Prvních 30 dní 
 - **Web a úřední deska:** povinně zveřejňované informace ve struktuře podle vyhlášky č. 515/2020 Sb. a deska s evidencí vyvěšení a sejmutí.
 - **Aplikace pro občany:** oznámení a krizová hlášení v mobilu, vždy jen to nejzávažnější.
 - **Digitální úřad:** poplatky, rezervace sálu, hlášení závad a podání; peníze jdou přímo na účet obce.
-- **Chytré budovy:** topení a čidla, která fungují i bez internetu.
-- **AI asistent:** odpovídá z dokumentů obce, cituje je a řekne, že je umělá inteligence.
+- **Chytré budovy (připravujeme):** topení a čidla, která fungují i bez internetu.
+- **AI asistent (připravujeme):** odpovídá z dokumentů obce, cituje je a řekne, že je umělá inteligence.
 
 Podrobnosti jsou na stránce [Co umíme](/co-umime).
 

@@ -5,8 +5,6 @@ import {
   MESICNI_DOPLNKY,
   STITEK_CENY,
   VELIKOSTI_KALKULACKY,
-  cenaDoplnku,
-  cenaHlasovehoBota,
   jeNaMiru,
   kc,
   type KlicUrovne,
@@ -55,6 +53,7 @@ function doAdresy(n: Nastaveni): string {
 export function KalkulackaCeniku({ email, kontakt }: { email: string | null; kontakt: string }) {
   const [n, setN] = useState<Nastaveni>(VYCHOZI)
   const [nacteno, setNacteno] = useState(false)
+  const [otevrene, setOtevrene] = useState(false)
   const [zprava, setZprava] = useState('')
   /** Název obce je jen v paměti stránky: nejde do adresy ani na server. */
   const [obec, setObec] = useState('')
@@ -64,8 +63,11 @@ export function KalkulackaCeniku({ email, kontakt }: { email: string | null; kon
   // Po načtení převezme nastavení z odkazu, pak ho při každé změně zapisuje zpět do adresy.
   useEffect(() => {
     // Adresu zná až prohlížeč; při vykreslení na serveru i při hydrataci musí být výchozí stav stejný.
+    const zOdkazu = zAdresy(window.location.search)
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setN(zAdresy(window.location.search))
+    setN(zOdkazu)
+    // Odkaz s připravovanými službami je má ukázat rozbalené.
+    if (zOdkazu.budovy || zOdkazu.sekundy || zOdkazu.doplnky.length) setOtevrene(true)
     setNacteno(true)
   }, [])
   useEffect(() => {
@@ -79,10 +81,7 @@ export function KalkulackaCeniku({ email, kontakt }: { email: string | null; kon
 
   const naMiru = jeNaMiru(n.velikost)
   const podklad = sestavPodklad(n)
-  const bot = cenaHlasovehoBota(n.sekundy)
-  const doplnky = cenaDoplnku(n.doplnky)
-  const pridavky = bot.cena + doplnky
-  const cislo = (max: number, klic: 'budovy' | 'hodiny' | 'sekundy') => (e: ChangeEvent<HTMLInputElement>) =>
+  const cislo = (max: number, klic: 'budovy' | 'hodiny') => (e: ChangeEvent<HTMLInputElement>) =>
     zmen({ [klic]: omez(Number(e.target.value), max) })
 
   const kopiruj = async (text: string, hotovo: string) => {
@@ -105,14 +104,14 @@ export function KalkulackaCeniku({ email, kontakt }: { email: string | null; kon
     window.print()
   }
 
-  const shrnuti = naMiru ? (pridavky > 0 ? `${kc(pridavky)} + web podle nabídky` : 'Cenu pošleme v nabídce') : kc(podklad.mesicneCelkem ?? 0)
+  const shrnuti = naMiru ? 'Cenu pošleme v nabídce' : kc(podklad.mesicneCelkem ?? 0)
 
   return (
     <>
     <div className="mt-8">
       <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
         {/* Dokud se kalkulačka nenačte, jsou pole neaktivní: změna před načtením by se ztratila a cena by neodpovídala výběru. */}
-        <fieldset disabled={!nacteno} aria-busy={!nacteno} className="m-0 grid min-w-0 gap-5 border-0 p-0 lg:col-span-7">
+        <fieldset disabled={!nacteno} aria-busy={!nacteno} className="m-0 grid min-w-0 content-start gap-5 border-0 p-0 lg:col-span-7">
           <label className="block font-bold text-text">
             Velikost obce
             <select className={poleInput} value={n.velikost} onChange={(e) => zmen({ velikost: Number(e.target.value) })}>
@@ -153,26 +152,40 @@ export function KalkulackaCeniku({ email, kontakt }: { email: string | null; kon
           </fieldset>
 
           <label className="block font-bold text-text">
-            Počet budov s modulem Chytré budovy
-            <input type="number" min={0} max={50} inputMode="numeric" className={poleInput} value={n.budovy} onChange={cislo(50, 'budovy')} />
-          </label>
-
-          <label className="block font-bold text-text">
             Hodiny práce experta navíc
             <span className="block text-[16px] font-normal text-sediva">{kc(HODINOVKA_EXPERTA)} za hodinu bez DPH, jednorázově</span>
             <input type="number" min={0} max={500} inputMode="numeric" className={poleInput} value={n.hodiny} onChange={cislo(500, 'hodiny')} />
           </label>
 
+          <details className="border-t border-linka pt-3" open={otevrene} onToggle={(e) => setOtevrene(e.currentTarget.open)}>
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 font-bold text-akcent-tmavy [&::-webkit-details-marker]:hidden">
+              Zajímají nás i služby, které připravujete{podklad.zajem.length ? ` (${podklad.zajem.length})` : ''}
+              <span aria-hidden="true" className="text-[26px] leading-none">
+                {otevrene ? '−' : '+'}
+              </span>
+            </summary>
+            <p className="mt-1 text-[16px] text-sediva">Ještě neběží, proto je nepočítáme do ceny. V poptávce budou zvlášť s předběžnou cenou.</p>
+            <div className="mt-4 grid gap-5">
           <label className="block font-bold text-text">
-            Sekundy hovorů AI hlasového bota za měsíc
-            <span className="block text-[16px] font-normal text-sediva">
-              Účtuje se po sekundách (100&nbsp;minut = 6&nbsp;000&nbsp;sekund), počítáme nejlevnější variantu
-            </span>
-            <input type="number" min={0} max={6000000} inputMode="numeric" className={poleInput} value={n.sekundy} onChange={cislo(6000000, 'sekundy')} />
+            Počet budov pro modul Chytré budovy
+            <input type="number" min={0} max={50} inputMode="numeric" className={poleInput} value={n.budovy} onChange={cislo(50, 'budovy')} />
+          </label>
+
+          <label className="block font-bold text-text">
+            Minuty hovorů AI hlasového bota za měsíc
+            <input
+              type="number"
+              min={0}
+              max={100000}
+              inputMode="numeric"
+              className={poleInput}
+              value={Math.round(n.sekundy / 60)}
+              onChange={(e) => zmen({ sekundy: omez(Number(e.target.value), 100000) * 60 })}
+            />
           </label>
 
           <fieldset>
-            <legend className="font-bold text-text">Měsíční digitální doplňky</legend>
+            <legend className="font-bold text-text">Digitální doplňky</legend>
             <ul className="mt-2 grid gap-1 sm:grid-cols-2">
               {MESICNI_DOPLNKY.map((d) => (
                 <li key={d.klic}>
@@ -193,6 +206,8 @@ export function KalkulackaCeniku({ email, kontakt }: { email: string | null; kon
               ))}
             </ul>
           </fieldset>
+            </div>
+          </details>
         </fieldset>
 
         {/* Na telefonu je výsledek až pod formulářem, proto lišta s cenou drží u spodního okraje obrazovky. */}
@@ -217,16 +232,7 @@ export function KalkulackaCeniku({ email, kontakt }: { email: string | null; kon
                 <p className="mt-1">měsíčně bez DPH</p>
               </>
             )}
-            {n.sekundy > 0 ? (
-              <p className="mt-2 text-[16px]">
-                {naMiru ? 'Hlasový bot' : 'Z toho hlasový bot'} {kc(bot.cena)}, {bot.nazev}
-              </p>
-            ) : null}
-            {doplnky > 0 ? (
-              <p className="mt-1 text-[16px]">
-                {naMiru ? 'Digitální doplňky' : 'Z toho digitální doplňky'} {kc(doplnky)}
-              </p>
-            ) : null}
+            {podklad.zajem.length ? <p className="mt-2 text-[16px]">Připravované služby v ceně nejsou, do poptávky je připíšeme.</p> : null}
 
             <dl className="mt-5 border-t border-white/30 pt-4 text-[17px]">
               <div className="flex justify-between gap-4 py-1">

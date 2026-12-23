@@ -30,11 +30,13 @@ Co nedělá: nenahrazuje spisovou službu obce. Systém lhůty na desce hlídá 
 
 Pro občany a chalupáře, kteří chtějí vědět, co se v obci děje, a pro starostu, který potřebuje rychle předat zprávu.
 
-- Jedna aplikace CodeKom s rolemi občan a úřad. Občan si vybere svou obec a může sledovat i další.
+- Jedna aplikace CodeKom s rolemi občan a úřad. Občan si vybere svou obec, úředník se přihlásí účtem z administrace.
 - Hlášení obce do mobilu: oznámení a hlášení rozhlasu napsané textem, i pro jednotlivé části obce.
 - Krizová hlášení: vždy jen jedno, to nejzávažnější. Úroveň je napsaná slovem a krizovou situaci nejde v aplikaci zavřít.
 - Krizové hlášení vydává jen správce obce. Redaktor může připravit koncept.
-- Obsah obce a krizová hlášení si přečtete i bez účtu. Účet se zakládá e-mailem a jednorázovým kódem, bez hesla.
+- Obsah obce a krizová hlášení si přečtete i bez účtu. Závadu nahlásíte taky bez účtu.
+
+Upozornění na zamčenou obrazovku telefonu a účet občana připravujeme.
 
 Co nedělá: nenahrazuje varovný systém IZS, sirény ani obecní rozhlas. Oznámení nemusí dojít, například při vypnutém telefonu nebo výpadku sítě, proto má obec vždy i jiný kanál.
 
@@ -56,6 +58,8 @@ Co nedělá: nenahrazuje spisovou službu ani účetnictví obce, napojuje se na
 
 ## Chytré budovy
 
+Připravujeme. Modul ještě neběží, tady je, co bude umět. Zatím přijímáme zájem obcí, objednat ho nejde.
+
 Pro obec, která předává klíče od sálu osobně a nechce topit v prázdných budovách, a pro správce budov.
 
 - Topení po místnostech podle týdenního plánu a podle rezervací. Sál se před akcí předtopí.
@@ -71,20 +75,22 @@ Co nedělá: nenahrazuje certifikované požární a zabezpečovací systémy. Z
 
 ## AI asistent
 
+Připravujeme. Asistent zatím neodpovídá v žádné obci. Než ho pustíme, budou platit tahle pravidla.
+
 Pro občany, kteří se ptají i mimo úřední hodiny, a pro úřad, který odpovídá pořád na stejné otázky.
 
 - Asistent vždy řekne, že je umělá inteligence. Vyžaduje to čl. 50 nařízení o umělé inteligenci (AI Act), který platí od 2. 8. 2026.
 - Odpovídá jen z dokumentů obce a u odpovědi uvede, odkud ji má.
 - Dotazy neukládá k jménu ani k účtu a netrénuje se na nich.
-- Běží na serveru v České republice.
+- Poběží na serveru v České republice.
 
-Asistent je součástí úrovně Advance.
+Asistent bude součástí úrovně Advance.
 
 Co nedělá: není úředník. Jeho odpověď není právní rada, rozhodnutí obce ani závazný slib. Může se splést, proto u důležitých věcí odkáže na úřad.
 
 ## Co připravujeme
 
-Tyhle doplňky nejsou součástí pěti modulů nahoře. Napište, který by se vám hodil, v nabídce uvedeme, jestli a kdy ho dodáme.
+Kromě Chytrých budov a AI asistenta chystáme i tyhle doplňky. Napište, který by se vám hodil, v nabídce uvedeme, jestli a kdy ho dodáme.
 
 ### Čidla a doprava
 

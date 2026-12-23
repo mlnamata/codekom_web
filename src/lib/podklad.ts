@@ -7,7 +7,6 @@ import {
   MESICNI_DOPLNKY,
   POPLATEK_NASAZENI,
   VELIKOSTI_KALKULACKY,
-  cenaDoplnku,
   cenaHlasovehoBota,
   cislo,
   jeNaMiru,
@@ -39,6 +38,8 @@ export interface Podklad {
   velikost: string
   mesicne: Polozka[]
   jednorazove: Polozka[]
+  /** Zájem o služby, které ještě neběží: předběžná cena mimo součty i mimo usnesení. */
+  zajem: Polozka[]
   mesicneCelkem: number | null
   jednorazoveCelkem: number
   rocneCelkem: number | null
@@ -52,21 +53,24 @@ export function sestavPodklad(n: Nastaveni): Podklad {
   const mesicne: Polozka[] = [
     { nazev: `Web obce s úřední deskou a aplikací pro občany, úroveň ${NAZVY_UROVNI[n.uroven]}`, cena: naMiru ? null : CENY_WEBU[n.uroven][v]! },
     ...(n.urad ? [{ nazev: 'Digitální úřad', cena: naMiru ? null : CENA_URADU[v]! }] : []),
+  ]
+  const zajem: Polozka[] = [
     ...(n.budovy ? [{ nazev: `Chytré budovy, počet budov: ${n.budovy}`, cena: n.budovy * CENA_BUDOVY }] : []),
-    ...(n.sekundy ? [{ nazev: `AI hlasový bot, ${cislo(n.sekundy)} sekund hovorů měsíčně, ${bot.nazev}`, cena: bot.cena }] : []),
+    ...(n.sekundy ? [{ nazev: `AI hlasový bot, ${cislo(Math.round(n.sekundy / 60))} minut hovorů měsíčně`, cena: bot.cena }] : []),
     ...MESICNI_DOPLNKY.filter((d) => n.doplnky.includes(d.klic)).map((d) => ({ nazev: d.nazev, cena: d.cenaOd })),
   ]
   const jednorazove: Polozka[] = [
     { nazev: `Nasazení webu, úroveň ${NAZVY_UROVNI[n.uroven]}`, cena: POPLATEK_NASAZENI[n.uroven] },
     ...(n.hodiny ? [{ nazev: `Práce experta, ${n.hodiny} h po ${kc(HODINOVKA_EXPERTA)}`, cena: n.hodiny * HODINOVKA_EXPERTA }] : []),
   ]
-  const mesicneCelkem = naMiru ? null : spocitej(n.velikost, n.uroven, n.urad, n.budovy) + bot.cena + cenaDoplnku(n.doplnky)
+  const mesicneCelkem = naMiru ? null : spocitej(n.velikost, n.uroven, n.urad, 0)
   const jednorazoveCelkem = spocitejJednorazove(n.uroven, n.hodiny)
   const rocneCelkem = mesicneCelkem === null ? null : mesicneCelkem * 12
   return {
     velikost: VELIKOSTI_KALKULACKY[n.velikost]?.nazev ?? VELIKOSTI_KALKULACKY[0].nazev,
     mesicne,
     jednorazove,
+    zajem,
     mesicneCelkem,
     jednorazoveCelkem,
     rocneCelkem,
@@ -89,6 +93,7 @@ export function textPoptavky(n: Nastaveni, obec: string, odkaz: string): string 
     ...p.mesicne.map(radek),
     ...p.jednorazove.map((x) => `${radek(x)} jednorázově`),
     ...(p.mesicneCelkem === null ? [] : ['', `Měsíčně celkem ${cenaTextem(p.mesicneCelkem)}, první rok včetně nasazení ${cenaTextem(p.prvniRok)}.`]),
+    ...(p.zajem.length ? ['', 'Zajímají nás i připravované služby (předběžné ceny měsíčně):', ...p.zajem.map(radek)] : []),
     '',
     `Výpočet: ${odkaz}`,
     '',

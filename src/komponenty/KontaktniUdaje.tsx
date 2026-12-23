@@ -7,7 +7,7 @@ const DALSI: [UdajFirmy, string][] = [
   ['ID datové schránky', 'Datová schránka'],
 ]
 
-/** Kontakty z proměnných FIRMA_*. Telefon a e-mail jsou tu vždy, ostatní údaje jen vyplněné. */
+/** Kontakty z proměnných FIRMA_*. Ukazují se jen vyplněné údaje. */
 export function KontaktniUdaje() {
   const telefon = udajFirmy('telefon')
   const email = udajFirmy('e-mail')
@@ -15,25 +15,27 @@ export function KontaktniUdaje() {
   return (
     <section aria-label="Kontaktní údaje" className="mt-12 grid gap-10 md:grid-cols-[1.2fr_1fr] md:gap-16">
       <ul className="space-y-5">
-        <li>
+        {!telefon && !email ? (
+          <li className="max-w-[34em] border-l-4 border-akcent pl-4">
+            <span className="block font-bold">Telefon a e-mail sem teprve doplníme</span>
+            Poptávku si zatím sestavte v kalkulačce a uložte. Výpočet zůstane v odkazu, takže ho nemusíte zadávat znovu.
+          </li>
+        ) : null}
+        <li hidden={!telefon}>
           <span className="block font-bold">Telefon</span>
           {telefon ? (
             <a href={odkazTel(telefon)} className={velky}>
               {telefon}
             </a>
-          ) : (
-            <span className="text-sediva">doplníme</span>
-          )}
+          ) : null}
         </li>
-        <li>
+        <li hidden={!email}>
           <span className="block font-bold">E-mail</span>
           {email ? (
             <a href={odkazMailto(email)} className={velky}>
               {email}
             </a>
-          ) : (
-            <span className="text-sediva">doplníme</span>
-          )}
+          ) : null}
         </li>
         {DALSI.map(([klic, nazev]) => {
           const hodnota = udajFirmy(klic)

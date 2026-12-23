@@ -22,7 +22,7 @@ Malá obec potřebuje web, úřední desku, hlášení občanům, poplatky a spr
 
 - Navrhujeme tak, aby správu zvládl starosta i účetní samostatně, ale systém bez problémů obslouží i větší městský úřad s více redaktory.
 - Weby stavíme podle pravidel přístupnosti a kontrolujeme je automatickými testy.
-- Data obcí ukládáme v Evropské unii a AI asistent běží na serveru v České republice.
+- Data obcí ukládáme v Evropské unii a AI asistent, kterého připravujeme, poběží na serveru v České republice.
 - Cenu a podmínky píšeme na web. Obec může smlouvu vypovědět kdykoli a svá data si odnese zdarma.
 - Ke každému číslu a předpisu na tomto webu vedeme zdroj. Co jsme zatím neověřili, je označené.
 

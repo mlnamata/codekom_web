@@ -29,14 +29,14 @@ const MODULY: { nazev: string; text: string; cena: string; dodatek: string }[] =
   { nazev: 'Web a úřední deska', text: 'Povinně zveřejňované informace ve struktuře podle vyhlášky č. 515/2020 Sb. a deska s evidencí vyvěšení a sejmutí.', cena: `od ${kc(CENY_WEBU.zaklad[0])}`, dodatek: 'měsíčně' },
   { nazev: 'Aplikace pro občany', text: 'Oznámení a krizová hlášení v mobilu, vždy jen to nejzávažnější.', cena: 'v ceně webu', dodatek: 've všech úrovních' },
   { nazev: 'Digitální úřad', text: 'Poplatky, rezervace sálu, hlášení závad a podání. Peníze jdou přímo na účet obce.', cena: `od ${kc(CENA_URADU[0])}`, dodatek: 'měsíčně navíc' },
-  { nazev: 'Chytré budovy', text: 'Topení a čidla, která fungují i bez internetu.', cena: `od ${kc(CENA_BUDOVY)}`, dodatek: 'měsíčně za budovu' },
-  { nazev: 'AI asistent', text: 'Odpovídá z dokumentů obce, cituje je a řekne, že je umělá inteligence.', cena: 'v úrovni Advance', dodatek: `jinak od ${kc(cenaAsistenta)} měsíčně` },
+  { nazev: 'Chytré budovy', text: 'Topení a čidla, která fungují i bez internetu.', cena: 'připravujeme', dodatek: `předběžně od ${kc(CENA_BUDOVY)} měsíčně za budovu` },
+  { nazev: 'AI asistent', text: 'Odpovídá z dokumentů obce, cituje je a řekne, že je umělá inteligence.', cena: 'připravujeme', dodatek: `bude v úrovni Advance, jinak od ${kc(cenaAsistenta)}` },
 ]
 
 const DUVODY = [
   { nadpis: 'Méně práce pro starostu a účetní', text: 'Základní úroveň editoru je navržená pro člověka, který má na web jednu až dvě hodiny týdně. Články, akce a dokumenty se píší do pevných míst šablony, rozvržení nejde rozbít. Lhůty hlídá systém.' },
   { nadpis: 'Úřední deska, na kterou se dá spolehnout', text: 'Dokument, který už na desce visel, nejde smazat. Každá změna se uloží jako nová verze. Po posledním dni vyvěšení dokument přejde do archivu, nebo z webu zmizí, je-li označený „Po sejmutí nezveřejňovat“.' },
-  { nadpis: 'Přístupnost podle zákona a data v EU', text: 'Web stavíme podle WCAG 2.2 AA, zákon o přístupnosti (č. 99/2019 Sb.) vyžaduje úroveň 2.1 AA. Editor nepustí do publikace změnu, která přístupnost rozbije. Data jsou v EU a AI asistent běží na serveru v ČR.' },
+  { nadpis: 'Přístupnost podle zákona a data v EU', text: 'Web stavíme podle WCAG 2.2 AA, zákon o přístupnosti (č. 99/2019 Sb.) vyžaduje úroveň 2.1 AA. Editor nepustí do publikace změnu, která přístupnost rozbije. Data obce zůstávají v Evropské unii.' },
   { nadpis: 'Férové podmínky', text: 'Obec může smlouvu vypovědět kdykoli i bez udání důvodu. Prvních 30 dní je zkušební doba s vrácením celé ceny. Export dat je zdarma. Úřední deska běží i tehdy, když obec přestane platit.' },
 ]
 

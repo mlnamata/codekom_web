@@ -17,6 +17,16 @@ describe('podklad pro radu', () => {
     expect(p.jednorazove.reduce((s, x) => s + (x.cena ?? 0), 0)).toBe(p.jednorazoveCelkem)
   })
 
+  it('připravované služby nejsou v ceně, v poptávce jsou zvlášť', () => {
+    const s = { ...vychozi, budovy: 2, sekundy: 6000, doplnky: ['anonymizace'] }
+    const p = sestavPodklad(s)
+    expect(p.mesicneCelkem).toBe(590)
+    expect(p.mesicne.map((x) => x.nazev).join()).not.toMatch(/budovy|bot|osobních/i)
+    expect(p.zajem.map((x) => x.cena)).toEqual([780, 490, 290])
+    expect(textPoptavky(s, 'Lhota', '')).toContain('Zajímají nás i připravované služby')
+    expect(textPoptavky(vychozi, 'Lhota', '')).not.toContain('připravované')
+  })
+
   it('nad 10 000 obyvatel neuvádí součty', () => {
     const p = sestavPodklad({ ...vychozi, velikost: 3 })
     expect(p.mesicneCelkem).toBeNull()

@@ -56,12 +56,18 @@ test('kalkulačka sečte jednorázové náklady a hodiny experta', async ({ page
   await expect(vysledek).toContainText('4 900')
   await page.getByLabel('Hodiny práce experta navíc').fill('2')
   await expect(vysledek).toContainText('6 400')
-  await page.getByLabel('Sekundy hovorů AI hlasového bota za měsíc').fill('6000')
-  await expect(vysledek).toContainText('1 080')
-  await expect(vysledek).toContainText('paušál Malý')
+  // Co ještě neběží, se do ceny nesmí počítat. Podklad ho uvede zvlášť a návrh usnesení vůbec.
+  await page.getByText('Zajímají nás i služby, které připravujete').click()
+  await page.getByLabel('Minuty hovorů AI hlasového bota za měsíc').fill('100')
+  await page.getByLabel('Počet budov pro modul Chytré budovy').fill('2')
+  await expect(vysledek).toContainText('590')
+  await expect(vysledek).toContainText('Připravované služby v ceně nejsou')
+  const podklad = page.locator('section.podklad')
+  await expect(podklad).toContainText('AI hlasový bot, 100 minut hovorů měsíčně')
+  await expect(podklad.locator('ol')).not.toContainText(/hlasový bot|Chytré budovy/)
   await page.getByLabel('Velikost obce').selectOption('3')
   await expect(vysledek).toContainText('Cenu pošleme v nabídce')
-  await expect(page.getByText('Na začátku každého hovoru řekne, že je umělá inteligence').first()).toBeVisible()
+  await expect(page.getByText('Tyto služby ještě neběží a zatím je nejde objednat').first()).toBeVisible()
 })
 
 test('katalog zařízení z ceníku', async ({ page }) => {
@@ -102,20 +108,22 @@ test('úvodní pás podstránky nemá surový markdown ani HTML', async ({ page 
   await expect(page.locator('main li', { hasText: 'Telefon' }).first()).toBeVisible()
 })
 
-test('kalkulačka přičte digitální doplňky a nastavení je v odkazu', async ({ page }) => {
+test('připravované doplňky jdou do poptávky, ne do ceny, a nastavení je v odkazu', async ({ page }) => {
   await page.goto('/cenik')
   const vysledek = page.locator('[aria-live="polite"]').filter({ hasText: 'Orientačně od' })
   await page.getByLabel('Úroveň webu').selectOption('advance')
+  await page.getByText('Zajímají nás i služby, které připravujete').click()
   await page.getByLabel(/AI kontrola osobních údajů před vyvěšením/).check()
-  // Advance do 500 obyvatel 1 490 Kč + doplněk 290 Kč.
-  await expect(vysledek).toContainText('1 780')
-  await expect(vysledek).toContainText('Z toho digitální doplňky 290')
+  // Advance do 500 obyvatel 1 490 Kč, doplněk zatím neběží a cenu nemění.
+  await expect(vysledek).toContainText('1 490')
+  await expect(vysledek).toContainText('Připravované služby v ceně nejsou')
   await expect(page).toHaveURL(/u=advance/)
   await expect(page).toHaveURL(/x=anonymizace/)
   // Stejný odkaz otevře stejný výpočet.
   await page.goto(page.url())
-  await expect(page.locator('[aria-live="polite"]').filter({ hasText: 'Orientačně od' })).toContainText('1 780')
-  await expect(page.getByRole('heading', { name: 'Další digitální služby pro úřad a občany' })).toBeVisible()
+  await expect(page.getByLabel(/AI kontrola osobních údajů před vyvěšením/)).toBeChecked()
+  await expect(page.locator('[aria-live="polite"]').filter({ hasText: 'Orientačně od' })).toContainText('1 490')
+  await expect(page.getByRole('heading', { name: 'Co připravujeme' })).toBeVisible()
 })
 
 test('časté otázky se rozbalují a vzor usnesení jde zkopírovat', async ({ page }) => {

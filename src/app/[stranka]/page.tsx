@@ -3,6 +3,7 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { notFound } from 'next/navigation'
 import { JsonLd } from '@/komponenty/JsonLd'
+import { udajFirmy } from '@/lib/firma'
 import { KontaktniUdaje } from '@/komponenty/KontaktniUdaje'
 import { KopirovatText } from '@/komponenty/KopirovatText'
 import { Markdown } from '@/komponenty/Markdown'
@@ -208,7 +209,7 @@ function ObecnaStranka({ s }: { s: { soubor: string; telo: string; title: string
 
   return (
     <div>
-      <StrankaHero nadpis={nadpis} popis={perex(zbytek)} tlacitka={TLACITKA[s.soubor]} />
+      <StrankaHero nadpis={nadpis} popis={s.soubor === 'kontakt' && !udajFirmy('telefon') && !udajFirmy('e-mail') ? 'Připravte si poptávku pro svou obec a podívejte se, co do ní napsat.' : perex(zbytek)} tlacitka={TLACITKA[s.soubor]} />
 
       {s.soubor === 'kontakt' ? <KontaktniUdaje /> : <DoplnekUvodu md={doplnek} />}
 

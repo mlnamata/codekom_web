@@ -10,23 +10,29 @@ export interface TlacitkoVyzvy {
 /** Závěr stránky ve tvaru žluté směrovky: co má obec udělat teď. Vyplněný telefon a e-mail jsou vidět přímo tady. */
 export function VyzvaSekce({
   nadpis = 'Napište nám',
-  perex = 'Napište, jak se obec jmenuje a co se vám na dnešním webu nelíbí. Odpovíme a pošleme nabídku, kterou můžete předložit radě.',
+  perex,
   tlacitka = [
     { href: '/cenik#kalkulacka', text: 'Sestavit poptávku', primarni: true },
     { href: '/kontakt', text: 'Kontakt' },
   ],
 }: {
   nadpis?: string
+  /** Platí, jen když je vyplněný telefon nebo e-mail. */
   perex?: string
   tlacitka?: TlacitkoVyzvy[]
 }) {
   const telefon = udajFirmy('telefon')
   const email = udajFirmy('e-mail')
+  // Bez vyplněného kontaktu nesmí výzva slibovat, že nám někdo může napsat.
+  const text =
+    telefon || email
+      ? (perex ?? 'Napište, jak se obec jmenuje a co se vám na dnešním webu nelíbí. Odpovíme a pošleme nabídku, kterou můžete předložit radě.')
+      : 'Vyberte velikost obce a co potřebujete. Dostanete cenu, podklad pro radu na jednu stranu a text poptávky.'
   return (
     <section aria-labelledby="vyzva" className="smerovka mt-20 md:mt-24">
       <div>
         <h2 id="vyzva">{nadpis}</h2>
-        <p className="mt-3 max-w-[56ch] text-balance">{perex}</p>
+        <p className="mt-3 max-w-[56ch] text-balance">{text}</p>
         {telefon || email ? (
           <p className="mt-4 flex flex-wrap gap-x-8 text-[20px] font-bold">
             {telefon ? (
