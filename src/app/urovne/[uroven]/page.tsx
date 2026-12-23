@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { Srovnani } from '@/komponenty/Srovnani'
 import { VyzvaSekce } from '@/komponenty/VyzvaSekce'
 import { STITEK_CENY, VELIKOSTI, kc } from '@/lib/cenik'
 import { odkazAdministrace } from '@/lib/demo'
@@ -46,8 +47,8 @@ export default async function DetailUrovne({ params }: { params: Promise<{ urove
         </span>
       </nav>
 
-      <h1 className="mt-2 text-[38px] md:text-[56px]">Úroveň {u.nazev}</h1>
-      <div className="mt-4 grid gap-10 md:grid-cols-[1.4fr_1fr] md:gap-16">
+      <h1 className="cedule mt-3 text-[31px] md:text-[52px]">Úroveň {u.nazev}</h1>
+      <div className="mt-8 grid gap-10 md:grid-cols-[1.4fr_1fr] md:gap-16">
         <div>
           <p className="text-[21px]">{u.popis}</p>
           <h2 className="mt-8 !text-[24px]">Pro koho je</h2>
@@ -85,25 +86,20 @@ export default async function DetailUrovne({ params }: { params: Promise<{ urove
         </ul>
       </section>
 
-      <section aria-labelledby="obrazovky-admin" className="na-tmave mt-20 rounded-3xl bg-noc px-7 py-10 md:px-12 md:py-14">
+      <section aria-labelledby="obrazovky-admin" className="mt-20">
         <h2 id="obrazovky-admin">Jak vypadá administrace</h2>
-        <p className="mt-3 max-w-[40em]">Na těchto třech obrazovkách je úroveň {u.nazev} nejlépe vidět.{admin ? ' V ukázce si je proklikáte bez přihlášení.' : ''}</p>
-        <Image
-          src="/produkt/administrace.webp"
-          alt="Přehled administrace obce: platné krizové hlášení, seznam věcí k vyřízení a počty dokumentů, závad a rezervací."
-          width={1600}
-          height={1075}
-          sizes="(min-width: 1080px) 1000px, 100vw"
-          className="mt-7 h-auto w-full rounded-lg"
-        />
-        <dl className="mt-7 border-t border-white/40">
+        <p className="mt-3 max-w-[40em]">Na těchto obrazovkách je úroveň {u.nazev} nejlépe vidět.{admin ? ' V ukázce si je proklikáte bez přihlášení.' : ''}</p>
+        <ul className="obrazovky mt-8">
           {u.obrazovky.map((o) => (
-            <div key={o.nazev} className="grid gap-x-8 gap-y-1 border-b border-white/40 py-4 md:grid-cols-[240px_1fr]">
-              <dt className="text-[20px] font-extrabold">{o.nazev}</dt>
-              <dd>{o.popis}</dd>
-            </div>
+            <li key={o.nazev}>
+              {o.snimek ? <Image src={o.snimek} alt={`Obrazovka ${o.nazev} v ukázce administrace obce Javoří Lhota.`} width={1200} height={o.snimek.includes('prehled') ? 806 : 918} sizes="(min-width: 1080px) 620px, 100vw" className="h-auto w-full rounded-lg border border-linka" /> : null}
+              <div>
+                <h3 className="text-[24px]">{o.nazev}</h3>
+                <p className="mt-2">{o.popis}</p>
+              </div>
+            </li>
           ))}
-        </dl>
+        </ul>
         {admin ? (
           <p className="mt-8">
             <a href={admin} className="tlacitko" rel="noopener noreferrer">
@@ -136,50 +132,8 @@ export default async function DetailUrovne({ params }: { params: Promise<{ urove
         <section aria-labelledby="rozdily-urovni" className="mt-20">
           <h2 id="rozdily-urovni">Co přidá úroveň {vyssi.nazev}</h2>
 
-          <div
-            className="karta mt-6 overflow-x-auto p-3 md:p-5"
-            role="region"
-            aria-label={`Rozdíly úrovní ${u.nazev} a ${vyssi.nazev}, posuňte do strany`}
-            tabIndex={0}
-          >
-            <table className="w-full min-w-[560px] border-collapse text-left">
-              <caption className="sr-only">
-                Rozdíly mezi úrovní {u.nazev} a {vyssi.nazev}
-              </caption>
-              <thead>
-                <tr className="border-b-2 border-linka">
-                  <th scope="col" className="pb-3 pr-4 font-bold text-noc">
-                    Funkce
-                  </th>
-                  <th scope="col" className="pb-3 pr-4 font-bold text-noc">
-                    {u.nazev}
-                  </th>
-                  <th scope="col" className="pb-3 pr-4 font-bold text-noc">
-                    {vyssi.nazev}
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-linka text-[17px]">
-                {navic.map((r) => (
-                  <tr key={r.funkce} className="">
-                    <th scope="row" className="py-3.5 pr-4 font-normal text-text">
-                      {r.funkce}
-                    </th>
-                    {[r.hodnoty[i]!, r.hodnoty[i + 1]!].map((h, k) => (
-                      <td key={k} className="py-3.5 pr-4 font-semibold">
-                        {h === true ? (
-                          <span className="text-akcent-tmavy">Ano</span>
-                        ) : h === false ? (
-                          <span className="text-sediva">Ne</span>
-                        ) : (
-                          h
-                        )}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="mt-6">
+            <Srovnani popis={`Rozdíly mezi úrovní ${u.nazev} a ${vyssi.nazev}`} sloupce={[u.nazev, vyssi.nazev]} skupiny={[{ radky: navic.map((r) => ({ funkce: r.funkce, hodnoty: [r.hodnoty[i]!, r.hodnoty[i + 1]!] })) }]} />
           </div>
           <div className="mt-6">
             <Link href={`/urovne/${vyssi.klic}`} className="font-semibold text-akcent-tmavy underline hover:no-underline">

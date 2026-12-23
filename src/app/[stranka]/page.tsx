@@ -8,6 +8,7 @@ import { KopirovatText } from '@/komponenty/KopirovatText'
 import { Markdown } from '@/komponenty/Markdown'
 import { PortalObceDashboard } from '@/komponenty/PortalObceDashboard'
 import { Sekce } from '@/komponenty/Sekce'
+import { SnimkyModulu } from '@/komponenty/SnimkyModulu'
 import { StrankaHero, type TlacitkoHero } from '@/komponenty/StrankaHero'
 import { VyzvaSekce } from '@/komponenty/VyzvaSekce'
 import soubory from '@/data/ke-stazeni.json'
@@ -212,19 +213,12 @@ function ObecnaStranka({ s }: { s: { soubor: string; telo: string; title: string
 
       {s.soubor === 'kontakt' ? <KontaktniUdaje /> : <DoplnekUvodu md={doplnek} />}
 
-      {s.soubor === 'co-umime' ? (
-        <section aria-labelledby="navrh-portalu" className="mt-14">
-          <h2 id="navrh-portalu">Vyzkoušejte si portál obce</h2>
-          <p className="mt-3 max-w-[42em]">Návrh, jak může portál vypadat pro občana. Údaje jsou ukázkové, nic se neodesílá. Půjčovnu nářadí a čidla zatím připravujeme.</p>
-          <PortalObceDashboard />
-        </section>
-      ) : null}
-
       <div className="mt-14 space-y-12">
         {sekce.map((x) => {
           const { uvod: podUvod, podsekce } = rozdelPodsekce(x.telo)
           return (
             <Sekce key={x.nadpis} nadpis={x.nadpis}>
+              {s.soubor === 'co-umime' ? <SnimkyModulu modul={x.nadpis} /> : null}
               {podUvod ? (
                 <div className="prosa">
                   <Markdown html={naHtml(podUvod, { nazev: x.nadpis })} />
@@ -240,6 +234,13 @@ function ObecnaStranka({ s }: { s: { soubor: string; telo: string; title: string
                       </div>
                     </div>
                   ))}
+                </div>
+              ) : null}
+              {x.nadpis === 'Co připravujeme' ? (
+                <div className="mt-12">
+                  <h3 id="navrh-portalu" className="text-[24px]">Návrh portálu obce</h3>
+                  <p className="mt-2 max-w-[42em]">Takhle by mohl vypadat portál, který občanovi ukáže služby obce na jednom místě. Údaje jsou ukázkové, nic se neodesílá.</p>
+                  <PortalObceDashboard />
                 </div>
               ) : null}
             </Sekce>

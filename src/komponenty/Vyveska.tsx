@@ -59,15 +59,18 @@ export function Vyveska() {
               const s = stav(d, den)
               const zbyva = d.do - den
               return (
-                <li key={d.nazev} className={`list list-${i} ${s === 'visi' ? '' : `list-${s}`}`} aria-hidden={s !== 'visi'}>
-                  <span className="list-pripinacek" aria-hidden="true" />
-                  <p className="list-nazev">{d.nazev}</p>
-                  <p className="list-datum">
-                    Vyvěšeno {d.od}. 11.
-                    <br />
-                    Sejme se {d.do}. 11.
-                  </p>
-                  <p className={`list-zbyva ${zbyva <= 1 ? 'text-razitko' : ''}`}>{zbyva === 0 ? 'poslední den' : zbyva === 1 ? 'zbývá 1 den' : zbyva < 5 ? `zbývají ${zbyva} dny` : `zbývá ${zbyva} dní`}</p>
+                <li key={d.nazev} className="list-misto">
+                  {s === 'visi' ? null : <p className="list-stopa">{s === 'ceka' ? `Vyvěsí se ${d.od}.\u00a011.` : `Sejmuto po ${d.do}.\u00a011.`}</p>}
+                  <div className={`list list-${i} ${s === 'visi' ? '' : `list-${s}`}`} aria-hidden={s !== 'visi'}>
+                    <span className="list-pripinacek" aria-hidden="true" />
+                    <p className="list-nazev">{d.nazev}</p>
+                    <p className="list-datum">
+                      Vyvěšeno {d.od}. 11.
+                      <br />
+                      Sejme se {d.do}. 11.
+                    </p>
+                    <p className={`list-zbyva ${zbyva <= 1 ? 'text-razitko' : ''}`}>{zbyva === 0 ? 'poslední den' : zbyva === 1 ? 'zbývá 1 den' : zbyva < 5 ? `zbývají ${zbyva} dny` : `zbývá ${zbyva} dní`}</p>
+                  </div>
                 </li>
               )
             })}

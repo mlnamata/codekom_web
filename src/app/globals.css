@@ -144,6 +144,9 @@ mark.doplnit { background: #fff0a6; color: #000; padding: 0 2px; }
 .vyveska-plocha { position: relative; overflow: hidden; padding: 18px 16px; background: #46604f; background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px); background-size: 5px 5px; box-shadow: inset 0 3px 14px rgba(0, 0, 0, 0.55); border-radius: 2px; }
 /* Odlesk skla přes celou desku, text pod ním zůstává čitelný */
 .vyveska-odlesk { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(112deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.1) 22%, transparent 22.4%, transparent 58%, rgba(255, 255, 255, 0.12) 58.4%, rgba(255, 255, 255, 0.04) 74%, transparent 74.4%); }
+/* Místo na desce: když tu dokument nevisí, je vidět obrys a den, kdy se vyvěsí nebo kdy se sundal. */
+.list-misto { position: relative; display: grid; }
+.list-stopa { position: absolute; inset: 0; display: grid; place-items: center; padding: 12px; text-align: center; font-weight: 700; font-size: 16px; line-height: 1.25; color: #fff; border: 2px dashed rgba(255, 255, 255, 0.45); border-radius: 3px; }
 .list { position: relative; min-height: 172px; padding: 24px 12px 10px; display: flex; flex-direction: column; background: #fff; color: #15181d; box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4); transform-origin: 50% 8px; transition: transform 0.55s cubic-bezier(0.5, 0, 0.8, 0.4), opacity 0.45s ease 0.1s; }
 .list-0 { rotate: -1.1deg; } .list-1 { rotate: 0.7deg; } .list-2 { rotate: 0.9deg; } .list-3 { rotate: -0.6deg; }
 .list-sejmuto { transform: translateY(70px) rotate(7deg); opacity: 0; }
@@ -208,3 +211,79 @@ mark.doplnit { background: #fff0a6; color: #000; padding: 0 2px; }
 .oznameni-udaje dt { color: var(--color-sediva); }
 .oznameni-udaje dd { font-weight: 700; }
 @media (min-width: 768px) { .oznameni-plocha { padding: 40px; } .oznameni { rotate: -0.6deg; padding: 52px 48px 34px; } }
+
+/* Telefon kolem snímku aplikace nebo webu v mobilu */
+.telefon { flex-shrink: 0; width: 210px; border: 7px solid #15181d; border-radius: 26px; overflow: hidden; background: #15181d; box-shadow: 0 18px 34px -12px rgba(12, 30, 60, 0.55); }
+.telefon img { display: block; width: 100%; height: auto; border-radius: 19px; }
+
+/* Úvod: tři nejčastější úkoly. Na počítači názvy vlevo a snímky vpravo, na telefonu rozbalovací seznam. */
+.praxe { margin-top: 32px; }
+.praxe-ukol { border-bottom: 1px solid var(--color-linka); }
+.praxe-ukol:first-child { border-top: 1px solid var(--color-linka); }
+.praxe button { display: flex; align-items: center; width: 100%; min-height: 64px; padding: 14px 0 10px; text-align: left; font-weight: 800; font-size: 23px; line-height: 1.15; cursor: pointer; color: var(--color-cerna); }
+.praxe button[aria-expanded='true'] { color: var(--color-akcent-tmavy); }
+.praxe-obsah { padding: 4px 0 28px; }
+.praxe-snimky { position: relative; padding-bottom: 44px; }
+.praxe-sprava { display: block; width: 100%; height: auto; border: 1px solid var(--color-linka); border-radius: 8px; }
+.praxe-snimky .telefon { position: absolute; right: 0; bottom: 0; width: 112px; border-width: 4px; border-radius: 16px; }
+.praxe-snimky .telefon img { border-radius: 12px; }
+.praxe-popis { display: grid; gap: 10px 32px; margin-top: 18px; }
+@media (min-width: 1024px) {
+  .praxe { display: grid; grid-template-columns: 250px 1fr; grid-template-rows: auto auto auto 1fr; column-gap: 52px; align-items: start; }
+  .praxe-ukol { display: contents; }
+  .praxe h3 { grid-column: 1; border-bottom: 1px solid var(--color-linka); }
+  .praxe-ukol:first-child h3 { border-top: 1px solid var(--color-linka); }
+  .praxe button { min-height: 76px; padding-left: 18px; border-left: 6px solid transparent; font-size: 24px; }
+  .praxe button:hover { background: var(--color-plocha); }
+  .praxe button[aria-expanded='true'] { border-left-color: var(--color-akcent); }
+  .praxe-obsah { grid-column: 2; grid-row: 1 / span 4; padding: 0; }
+  .praxe-snimky { padding: 0 92px 52px 0; }
+  .praxe-snimky .telefon { width: 206px; border-width: 7px; border-radius: 26px; }
+  .praxe-snimky .telefon img { border-radius: 19px; }
+  .praxe-popis { grid-template-columns: 1fr 1fr; max-width: 640px; margin-top: 4px; }
+}
+
+/* Karta úrovně editoru se snímkem obrazovky */
+.karta-urovne { position: relative; display: flex; flex-direction: column; overflow: hidden; background: #fff; border: 1px solid var(--color-linka); border-top: 6px solid var(--color-smalt); border-radius: 8px; }
+.karta-urovne-snimek { height: 176px; overflow: hidden; border-bottom: 1px solid var(--color-linka); background: #faf9f6; }
+.karta-urovne-snimek img { width: 118%; max-width: none; height: auto; }
+.karta-urovne:focus-within { outline: 3px solid var(--color-akcent-tmavy); outline-offset: 2px; }
+.karta-urovne a:focus-visible { outline: none; }
+
+/* Obrazovky administrace u úrovně: první velká, další vedle sebe */
+.obrazovky { display: grid; gap: 36px; }
+@media (min-width: 900px) {
+  .obrazovky { grid-template-columns: 1fr 1fr; gap: 44px 40px; }
+  .obrazovky li:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1.7fr 1fr; gap: 40px; align-items: center; }
+  .obrazovky li:not(:first-child) > div { margin-top: 16px; }
+}
+@media (max-width: 899px) { .obrazovky li > div { margin-top: 14px; } }
+
+/* Snímky modulu na stránce Co umíme */
+.snimky-modulu { display: flex; align-items: flex-end; gap: 20px; margin-bottom: 28px; }
+.snimky-modulu .telefon { width: 176px; }
+.snimky-modulu-sprava { min-width: 0; max-width: 560px; flex: 1 1 0; width: 100%; height: auto; align-self: flex-start; border: 1px solid var(--color-linka); border-radius: 8px; }
+@media (max-width: 639px) {
+  .snimky-modulu .telefon { width: 118px; border-width: 5px; border-radius: 18px; }
+  .snimky-modulu .telefon img { border-radius: 13px; }
+  .snimky-modulu { gap: 12px; }
+}
+
+/* Porovnání úrovní */
+.srovnani { width: 100%; border-collapse: collapse; text-align: left; font-size: 17px; }
+.srovnani thead th { position: sticky; top: 72px; z-index: 5; padding: 14px 12px 10px; background: var(--color-noc); color: #fff; font-weight: 800; font-size: 18px; }
+.srovnani tbody th, .srovnani td { padding: 13px 12px 10px; border-bottom: 1px solid var(--color-linka); vertical-align: top; }
+.srovnani tbody th { font-weight: 400; color: var(--color-text); }
+.srovnani td { font-weight: 600; }
+.srovnani .srovnani-oblast th { padding-top: 26px; font-weight: 800; font-size: 20px; color: var(--color-cerna); border-bottom: 2px solid var(--color-noc); }
+@media (min-width: 768px) { .srovnani .srovnani-funkce { width: 36%; } }
+@media (max-width: 767px) {
+  .srovnani, .srovnani thead, .srovnani tbody { display: block; }
+  .srovnani tr { display: grid; grid-template-columns: repeat(var(--sloupcu), minmax(0, 1fr)); }
+  .srovnani thead { position: sticky; top: 72px; z-index: 5; }
+  .srovnani thead th { position: static; padding: 12px 8px 9px; font-size: 16px; }
+  .srovnani thead .srovnani-funkce { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+  .srovnani tbody tr { border-bottom: 1px solid var(--color-linka); }
+  .srovnani tbody th { grid-column: 1 / -1; padding: 12px 8px 0; border: 0; font-weight: 700; }
+  .srovnani td { padding: 4px 8px 10px; border: 0; font-size: 16px; font-weight: 400; overflow-wrap: anywhere; hyphens: auto; }
+}

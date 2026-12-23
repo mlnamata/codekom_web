@@ -170,6 +170,31 @@ test('vývěska na úvodu snímá dokumenty podle dne', async ({ page }) => {
   await expect(visi).toHaveCount(0)
 })
 
+test('úvod ukazuje tři nejčastější úkoly se skutečnými obrazovkami', async ({ page }) => {
+  await page.goto('/')
+  const varovat = page.getByRole('button', { name: 'Varovat občany' })
+  await expect(page.getByRole('button', { name: 'Vyvěsit dokument' })).toHaveAttribute('aria-expanded', 'true')
+  await expect(varovat).toHaveAttribute('aria-expanded', 'false')
+  await varovat.click()
+  await expect(varovat).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.getByAltText(/^Administrace, krizová hlášení/)).toBeVisible()
+  await expect(page.getByAltText(/^Administrace, úřední deska/)).toBeHidden()
+})
+
+test('každá úroveň ukazuje svoje obrazovky', async ({ page }) => {
+  const videne = new Set<string>()
+  for (const uroven of ['zaklad', 'pokrocily', 'advance']) {
+    await page.goto(`/urovne/${uroven}`)
+    const snimky = await page.locator('.obrazovky img').evaluateAll((l) => l.map((i) => decodeURIComponent((i as HTMLImageElement).src)))
+    expect(snimky.length, uroven).toBeGreaterThan(1)
+    for (const s of snimky) {
+      const soubor = /produkt\/([\w-]+)\.webp/.exec(s)?.[1] ?? ''
+      expect(videne.has(soubor), soubor).toBe(false)
+      videne.add(soubor)
+    }
+  }
+})
+
 test('z kalkulačky jde vytisknout podklad pro radu a zkopírovat poptávka', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await page.addInitScript(() => {
