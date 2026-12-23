@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-const STRANKY = ['/', '/ukazky', '/ukazky/lipa', '/urovne', '/urovne/zaklad', '/urovne/pokrocily', '/urovne/advance', '/cenik', '/katalog', '/co-umime', '/pro-koho', '/prechod', '/bezpecnost-a-pravo', '/dotace', '/o-nas', '/kontakt', '/ke-stazeni', '/pristupnost', '/zasady-osobnich-udaju', '/obchodni-podminky', '/cookies', '/tahle-stranka-neni']
+const STRANKY = ['/', '/ukazky', '/ukazky/lipa', '/urovne', '/urovne/zaklad', '/urovne/pokrocily', '/urovne/advance', '/cenik', '/katalog', '/co-umime', '/pro-koho', '/prechod', '/bezpecnost-a-pravo', '/dotace', '/o-nas', '/kontakt', '/ke-stazeni', '/prirucky', '/prirucky/starosta', '/prirucky/redaktor', '/prirucky/tahak', '/pristupnost', '/zasady-osobnich-udaju', '/obchodni-podminky', '/cookies', '/tahle-stranka-neni']
 
 for (const cesta of STRANKY) {
   test(`axe ${cesta}`, async ({ page }) => {

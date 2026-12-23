@@ -163,6 +163,8 @@ Zkratky zdrojů: A, B, D = části `docs/pravni-dokumenty.md` (návrhy ke kontro
 | Fotografie z AI mají vždy vodoznak AI, pro čtečky obrazovky text „Ilustrační fotografie vytvořená umělou inteligencí“ | co-umime, ukazky, bezpecnost-a-pravo | docs/rozhodnuti.md 4. 11. 2026 | 2026-11-04 | overeno |
 | Dotační výzvy 2026–2027 | dotace | žádná výzva zatím neověřená | – | neovereno |
 | Reference a pilotní obce | o-nas | chybí, [DOPLNIT] | – | neovereno |
+| Postupy a názvy polí v příručkách odpovídají ukázce administrace (přehled, aktuality, deska, krizová hlášení, závady, rozhlas, rezervace, menu, uživatelé, skladatel, schvalování, podweby, poplatky, vzhled, asistent) | prirucky | https://codekom.vercel.app/ukazka/administrace, prošlo se 23. 12. 2026 | 2026-12-23 | overeno |
+| Kroky pro starostu od výběru ke spuštění: 30 dní zkušební doba, podpora, role, podklady obce, odchod | prirucky | obsah/prezentace/prechod.md, ke-stazeni.md, faq.md; docs/pravni-dokumenty.md | 2026-12-23 | hypoteza |
 | Údaje CodeKomu: IČO, sídlo, holding, kontakty, tým | o-nas, kontakt, zasady-osobnich-udaju, pristupnost | chybí, [DOPLNIT] | – | neovereno |
 
 ## Doplněno v kódu webu

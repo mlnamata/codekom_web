@@ -1,0 +1,20 @@
+[
+  {
+    "klic": "starosta",
+    "soubor": "prirucka-starosta.pdf",
+    "stran": 4,
+    "velikostKb": 188
+  },
+  {
+    "klic": "redaktor",
+    "soubor": "prirucka-redaktor.pdf",
+    "stran": 13,
+    "velikostKb": 3175
+  },
+  {
+    "klic": "tahak",
+    "soubor": "prirucka-tahak.pdf",
+    "stran": 1,
+    "velikostKb": 113
+  }
+]

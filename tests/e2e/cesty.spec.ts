@@ -197,6 +197,22 @@ test('úvod ukazuje tři nejčastější úkoly se skutečnými obrazovkami', as
   await expect(page.getByAltText(/^Administrace, úřední deska/)).toBeHidden()
 })
 
+test('příručky jdou číst na webu i stáhnout v PDF', async ({ page, request }) => {
+  await page.goto('/prirucky')
+  for (const nazev of ['Příručka pro starostu', 'Příručka redaktora', 'Tahák k počítači']) await expect(page.getByRole('heading', { level: 2, name: nazev })).toBeVisible()
+  const pdf = await page.locator('main a[download]').evaluateAll((l) => l.map((a) => a.getAttribute('href') ?? ''))
+  expect(pdf).toHaveLength(3)
+  for (const p of pdf) expect((await request.get(p)).headers()['content-type'], p).toContain('application/pdf')
+
+  await page.locator('main').getByRole('link', { name: /Příručka redaktora/ }).first().click()
+  await expect(page).toHaveURL(/\/prirucky\/redaktor$/)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Příručka redaktora')
+  // Každý odkaz v obsahu vede na kapitolu.
+  const kotvy = await page.locator('nav[aria-label="Obsah příručky"] a').evaluateAll((l) => l.map((a) => (a.getAttribute('href') ?? '').slice(1)))
+  expect(kotvy.length).toBeGreaterThan(20)
+  for (const k of new Set(kotvy)) await expect(page.locator(`#${k}`)).toHaveCount(1)
+})
+
 test('každá úroveň ukazuje svoje obrazovky', async ({ page }) => {
   const videne = new Set<string>()
   for (const uroven of ['zaklad', 'pokrocily', 'advance']) {

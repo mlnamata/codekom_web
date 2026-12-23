@@ -19,6 +19,7 @@ const SLOUPCE = [
     odkazy: [
       ['/pro-koho', 'Pro koho'],
       ['/prechod', 'Přechod na CodeKom'],
+      ['/prirucky', 'Příručky'],
       ['/ke-stazeni', 'Ke stažení'],
       ['/ke-stazeni#caste-otazky', 'Časté otázky'],
       ['/bezpecnost-a-pravo', 'Bezpečnost a právo'],

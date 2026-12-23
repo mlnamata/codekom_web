@@ -101,10 +101,13 @@ export default async function DetailUrovne({ params }: { params: Promise<{ urove
           ))}
         </ul>
         {admin ? (
-          <p className="mt-8">
+          <p className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
             <a href={admin} className="tlacitko" rel="noopener noreferrer">
               Otevřít ukázku administrace
             </a>
+            <Link href="/prirucky/redaktor" className="odkaz font-bold text-akcent-tmavy">
+              Příručka redaktora krok za krokem
+            </Link>
           </p>
         ) : null}
       </section>

@@ -134,10 +134,13 @@ export default function Uvod() {
         <p className="mt-3 max-w-[38em]">Snímky jsou z běžící ukázky smyšlené obce Javoří Lhota. Administraci si můžete proklikat bez přihlášení.</p>
         <Praxe />
         {administrace ? (
-          <p className="mt-8">
+          <p className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
             <a href={administrace} className="tlacitko-obrys" rel="noopener noreferrer">
               Vyzkoušet administraci
             </a>
+            <Link href="/prirucky/redaktor" className="odkaz font-bold text-akcent-tmavy">
+              Přečíst příručku redaktora
+            </Link>
           </p>
         ) : null}
       </section>

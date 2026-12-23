@@ -12,6 +12,7 @@ export const CILE: Cil[] = [
   { href: '/urovne', text: 'Úrovně editoru', slova: ['urovne', 'uroven', 'editor', 'administrace', 'zaklad', 'pokrocily', 'advance'] },
   { href: '/co-umime', text: 'Co umíme', slova: ['co-umime', 'sluzby', 'funkce', 'moduly', 'aplikace', 'uredni-deska', 'produkt'] },
   { href: '/ke-stazeni', text: 'Ke stažení', slova: ['ke-stazeni', 'smlouva', 'smlouvy', 'dokumenty', 'usneseni', 'pdf', 'faq', 'caste-otazky'] },
+  { href: '/prirucky', text: 'Příručky', slova: ['prirucky', 'prirucka', 'navod', 'navody', 'manual', 'manualy', 'napoveda', 'pomoc'] },
   { href: '/prechod', text: 'Přechod na CodeKom', slova: ['prechod', 'migrace', 'prevod'] },
   { href: '/katalog', text: 'Katalog zařízení', slova: ['katalog', 'zarizeni', 'cidla', 'zamky', 'topeni', 'chytre-budovy'] },
   { href: '/dotace', text: 'Dotace', slova: ['dotace', 'granty'] },

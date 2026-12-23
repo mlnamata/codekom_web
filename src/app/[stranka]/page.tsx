@@ -14,10 +14,11 @@ import { VyzvaSekce } from '@/komponenty/VyzvaSekce'
 import soubory from '@/data/ke-stazeni.json'
 import { casti, naHtml, nactiStranku, vsechnyStranky } from '@/lib/obsah'
 import { faqJsonLd } from '@/lib/seo'
+import { velikostSouboru } from '@/lib/text'
 import { jenZnacka, proNavstevnika, zobrazitZnacky } from '@/lib/znacky'
 
 /** Stránky, které nemají vlastní rozvržení: text z obsah/prezentace beze změny. */
-const VLASTNI = new Set(['/', '/ukazky', '/cenik', '/katalog'])
+const VLASTNI = new Set(['/', '/ukazky', '/cenik', '/katalog', '/prirucky'])
 const stranky = () => vsechnyStranky().filter((s) => !VLASTNI.has(s.adresa) && /^\/[\w-]+$/.test(s.adresa))
 
 export const dynamicParams = false
@@ -101,7 +102,7 @@ const TLACITKA: Record<string, TlacitkoHero[]> = {
   ],
   prechod: [
     { href: '/kontakt', text: 'Domluvit přechod', primarni: true },
-    { href: '/ke-stazeni', text: 'Podklady pro radu' },
+    { href: '/prirucky/starosta', text: 'Příručka pro starostu' },
   ],
   dotace: [{ href: '/ke-stazeni', text: 'Podklady pro radu', primarni: true }],
   'bezpecnost-a-pravo': [{ href: '/ke-stazeni', text: 'Vzorové smlouvy ke stažení', primarni: true }],
@@ -160,7 +161,7 @@ function KeStazeni({ soubor }: { soubor: string }) {
                   {popis ? <div className="prosa mt-1 max-w-[62ch]" dangerouslySetInnerHTML={{ __html: naHtml(popis) }} /> : null}
                 </div>
                 <a href={`/ke-stazeni/${f.soubor}`} className="tlacitko-obrys" download>
-                  Stáhnout PDF, {f.velikostKb} kB<span className="sr-only">: {f.nazev}</span>
+                  Stáhnout PDF, {velikostSouboru(f.velikostKb)}<span className="sr-only">: {f.nazev}</span>
                 </a>
               </li>
             )
