@@ -95,7 +95,7 @@ Zkratky zdrojů: A, B, D = části `docs/pravni-dokumenty.md` (návrhy ke kontro
 | Data obce nepoužíváme pro sebe, neprodáváme, netrénujeme na nich modely AI | bezpecnost-a-pravo, co-umime | B čl. 2 odst. 7 | 2026-11-04 | overeno |
 | Po skončení export 30 dní, výmaz do 60 dní, ze záloh do 90 dní, písemné potvrzení | bezpecnost-a-pravo | B čl. 5 | 2026-11-04 | overeno |
 | TLS 1.2 a novější, šifrované úložiště a zálohy | bezpecnost-a-pravo | B příloha B3 | 2026-11-04 | hypoteza |
-| Dvoufázové přihlášení pro správce, zámek účtu po 5 neúspěšných pokusech | bezpecnost-a-pravo | B příloha B3 | 2026-11-04 | hypoteza |
+| Dvoufázové přihlášení pro správce, zámek účtu po 5 neúspěšných pokusech | bezpecnost-a-pravo, prirucka-starosta, pro-koho | B příloha B3; testy administrace v repozitáři codecom, 23. 12. 2026 | 2026-12-23 | overeno |
 | Oddělení dat obcí na úrovni databáze | bezpecnost-a-pravo | B příloha B3 | 2026-11-04 | hypoteza |
 | Zálohy denně, uchování 30 dní, zkouška obnovy jednou za čtvrtletí | bezpecnost-a-pravo | B příloha B3 | 2026-11-04 | hypoteza |
 | Text dotazu AI asistenta se uchovává 30 dní | bezpecnost-a-pravo | B příloha B1 („[30]“ v hranatých závorkách) | – | neovereno |

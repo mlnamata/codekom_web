@@ -148,14 +148,14 @@ Platí pro: úroveň Pokročilý a Advance. Zatím jen v ukázce.
 
 ## Schválit příspěvek
 
-Platí pro: úroveň Pokročilý a Advance. Zatím jen v ukázce.
+Platí pro: úroveň Pokročilý a Advance. V Základu redaktor zveřejňuje sám, jen krizové hlášení vydává vždy správce.
 
 ![Příspěvky čekající na schválení s polem pro komentář.](/produkt/navod-schvalovani.webp)
 
-1. V menu zvolte „Ke schválení“.
+1. Otevřete úvod administrace, čekající příspěvky jsou nahoře. V ukázce je najdete v menu pod „Ke schválení“.
 2. Přečtěte příspěvek a zkontrolujte jména, data a osobní údaje.
 3. Je-li v pořádku, zvolte „Schválit a zveřejnit“.
-4. Chcete-li něco změnit, napište komentář pro autora a zvolte „Vrátit s komentářem“.
+4. Chcete-li něco změnit, vraťte příspěvek s komentářem, co má autor upravit.
 
 ## Založit podweb školy nebo hasičů
 
