@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { KartyUrovni } from '@/komponenty/KartyUrovni'
 import { Srovnani } from '@/komponenty/Srovnani'
 import { StrankaHero } from '@/komponenty/StrankaHero'
@@ -32,6 +33,13 @@ export default function Urovne() {
         <div className="mt-6">
           <Srovnani popis="Porovnání funkcí tří úrovní editoru" sloupce={UROVNE.map((u) => u.nazev)} skupiny={OBLASTI.map((o) => ({ nazev: o, radky: MATICE.filter((r) => r.oblast === o) }))} />
         </div>
+        <p className="mt-6 max-w-[42em]">
+          Naplánované zveřejnění, obnovení starší verze, návrhy textu od umělé inteligence a vlastní kód zatím hotové nejsou. Najdete je v části{' '}
+          <Link href="/co-umime#co-pripravujeme" className="text-akcent-tmavy underline">
+            Co připravujeme
+          </Link>
+          .
+        </p>
       </section>
 
       {/* Role a bloky */}

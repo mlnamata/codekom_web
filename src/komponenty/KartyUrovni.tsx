@@ -11,7 +11,7 @@ export function KartyUrovni() {
         {UROVNE.map((u) => (
           <li key={u.klic} className="karta-urovne">
             <div className="karta-urovne-snimek">
-              <Image src={u.obrazovky[u.hlavni]!.snimek!} alt="" width={1200} height={918} sizes="(min-width: 1080px) 340px, (min-width: 768px) 33vw, 100vw" />
+              <Image src={u.obrazovky[u.hlavni]!.snimek} alt="" width={1200} height={918} sizes="(min-width: 1080px) 340px, (min-width: 768px) 33vw, 100vw" />
             </div>
             <div className="flex flex-1 flex-col p-6">
               <h3 className="text-[28px]">

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { naHtml, nactiStranku } from '../../src/lib/obsah'
+import { BLOKY, MATICE, UROVNE } from '../../src/lib/urovne'
 
 describe('fotky z AI v textech', () => {
   it('mají vodoznak a poznámku jen pro čtečky', () => {
@@ -15,6 +16,21 @@ describe('Co umíme', () => {
     for (const doplnek of ['LoRaWAN', 'hřbitova', 'Spolujízda', 'AED']) {
       expect(hotove).not.toContain(doplnek)
       expect(pripravovane).toContain(doplnek)
+    }
+  })
+
+  it('nehotové funkce editoru nejsou v popisu úrovní', () => {
+    const urovne = JSON.stringify([UROVNE, MATICE, BLOKY])
+    const [, pripravovane = ''] = nactiStranku('co-umime').telo.split('## Co připravujeme')
+    for (const [vUrovnich, vPriprave] of [
+      [/naplánuj|naplánovan/i, 'Naplánované zveřejnění'],
+      [/starší verz|historie verz/i, 'Obnovení starší verze'],
+      [/AI navrh|zkracování|pravopis/i, 'Návrhy textu'],
+      [/vlastní kód|vlastní CSS|vložený kód/i, 'Vlastní kód'],
+      [/webhook/i, 'přes API'],
+    ] as const) {
+      expect(urovne).not.toMatch(vUrovnich)
+      expect(pripravovane).toContain(vPriprave)
     }
   })
 })

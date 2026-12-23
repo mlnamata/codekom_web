@@ -13,7 +13,7 @@ export interface Uroven {
   uzivatele: string
   ceny: [number, number, number]
   coUdelate: string[]
-  obrazovky: { nazev: string; popis: string; snimek?: string }[]
+  obrazovky: { nazev: string; popis: string; snimek: string }[]
   /** Pořadí obrazovky, která úroveň nejlépe vystihuje (snímek na kartě). */
   hlavni: number
   podpora: string
@@ -32,11 +32,9 @@ export const UROVNE: Uroven[] = [
     coUdelate: [
       'Napíšete zprávu a hned je na webu i v aplikaci. Hlášení pošlete rozhlasem, SMS nebo e-mailem.',
       'Vyvěsíte dokument na úřední desku. Zadáte den sejmutí, záznam o vyvěšení se uloží sám.',
-      'Naplánujete zveřejnění dopředu a obsah se po termínu sám skryje.',
       'Přejmenujete a přeskládáte položky hlavního menu.',
       'Zvolíte znak obce a jednu ze 3 barevných variant šablony.',
       'Vytvoříte až 30 podstránek ze 3 pevných typů: text, rozcestník, kontakt.',
-      'Obnovíte starší verzi stránky až 30 dní zpátky.',
     ],
     obrazovky: [
       { nazev: 'Přehled', popis: 'Nové závady, žádosti o rezervaci a dokumenty, kterým do 7 dnů končí vyvěšení.', snimek: '/produkt/navod-prehled.webp' },
@@ -63,7 +61,6 @@ export const UROVNE: Uroven[] = [
       'Dáte škole, školce nebo hasičům vlastní podweb s jejich redaktorem (3 podweby).',
       'Nastavíte vlastní hlavní barvu. Editor hned spočítá kontrast a slabou barvu nepustí.',
       'Použijete opakované bloky, například kontakt na úřad na více stránkách najednou.',
-      'Necháte AI navrhnout zkrácení článku nebo verzi v prostém jazyce.',
     ],
     obrazovky: [
       { nazev: 'Skladatel úvodní stránky', popis: 'Každý blok posunete nahoru a dolů, skryjete nebo přesunete do jiného sloupce.', snimek: '/produkt/navod-skladatel.webp' },
@@ -78,22 +75,21 @@ export const UROVNE: Uroven[] = [
     nazev: 'Advance',
     princip: 'Upravuji skoro vše',
     popis:
-      'Volné rozvržení sekcí a sloupců, vlastní typy stránek, barvy, písma a tvary, vlastní kód v pískovišti a AI asistent na webu.',
+      'Volné rozvržení sekcí a sloupců, vlastní typy stránek, barvy, písma a tvary a AI asistent na webu.',
     proKoho: 'Město nebo obec s člověkem, který má na starosti komunikaci.',
     uzivatele: 'Neomezeně uživatelů',
     ceny: CENY_WEBU.advance,
     coUdelate: [
       'Vše z Pokročilého.',
-      'Rozvrhnete sekce stránky do 1 až 4 sloupců s náhledem pro mobil, tablet a počítač.',
-      'Upravíte všech 12 barev šablony, písmo, zaoblení a hustotu. Kontrast se počítá živě.',
-      'Vložíte vlastní kód do pískoviště, ze kterého nemůže rozbít zbytek webu.',
+      'Rozvrhnete části úvodní stránky do 1 až 3 sloupců a vidíte, jak se poskládají.',
+      'Upravíte všech 12 barev šablony, písmo a zaoblení. Kontrast se počítá živě.',
       'Zapnete AI asistenta, který občanům odpovídá z dokumentů obce a cituje je.',
       'Nastavíte vlastní role a oprávnění po sekcích webu a vícestupňové schválení.',
       'Dáte podweb každé organizaci obce, bez omezení počtu.',
     ],
     obrazovky: [
       { nazev: 'Vzhled', popis: 'Barvy, písmo a zaoblení rohů s náhledem. U každé dvojice barev vidíte kontrast, slabá barva nejde zveřejnit.', snimek: '/produkt/navod-vzhled.webp' },
-      { nazev: 'Rozvržení sekcí', popis: 'Počet sloupců v sekcích a náhled pro tři velikosti obrazovky.' },
+      { nazev: 'Rozvržení sekcí', popis: 'U každého bloku vyberete část stránky a počet sloupců. Vpravo vidíte, jak se úvodní stránka poskládá.', snimek: '/produkt/navod-skladatel-advance.webp' },
       { nazev: 'AI asistent', popis: 'Zapnutí na webu, povinné představení a zkušební otázka s odpovědí a zdrojem.', snimek: '/produkt/navod-asistent.webp' },
     ],
     hlavni: 0,
@@ -109,19 +105,20 @@ export interface RadekMatice {
   hodnoty: [Hodnota, Hodnota, Hodnota]
 }
 
-/** Matice funkcí z návrhu editoru. Každá vyšší úroveň obsahuje vše z nižší. */
+/**
+ * Matice funkcí z návrhu editoru. Každá vyšší úroveň obsahuje vše z nižší.
+ * Patří sem jen hotové funkce. Naplánované zveřejnění, obnovení verzí, návrhy textu od AI a vlastní kód hotové nejsou
+ * (zakladatel 23. 12. 2026) a API web už dřív uváděl jako připravované. Všechno je v obsah/prezentace/co-umime.md v části Co připravujeme.
+ */
 export const MATICE: RadekMatice[] = [
   { oblast: 'Obsah', funkce: 'Články, akce, dokumenty, fotogalerie, zpravodaj', hodnoty: [true, true, true] },
-  { oblast: 'Obsah', funkce: 'Naplánované zveřejnění a automatické skrytí', hodnoty: [true, true, true] },
-  { oblast: 'Obsah', funkce: 'Historie verzí a obnovení', hodnoty: ['30 dní', '1 rok', 'neomezeně'] },
   { oblast: 'Obsah', funkce: 'Opakovaně použitelné bloky', hodnoty: [false, true, true] },
   { oblast: 'Stránky', funkce: 'Nové podstránky', hodnoty: ['do 30', 'neomezeně', 'neomezeně'] },
-  { oblast: 'Stránky', funkce: 'Rozvržení stránky', hodnoty: ['3 pevné typy', 'bloky z knihovny pod sebou', 'volné sekce, 1–4 sloupce'] },
+  { oblast: 'Stránky', funkce: 'Rozvržení stránky', hodnoty: ['3 pevné typy', 'bloky z knihovny pod sebou', 'volné sekce, 1–3 sloupce'] },
   { oblast: 'Stránky', funkce: 'Úprava hlavního menu', hodnoty: ['přejmenovat a přeskládat', 'přidat a vnořit, 2 úrovně', 'mega menu, 3 úrovně'] },
   { oblast: 'Stránky', funkce: 'Úvodní stránka', hodnoty: ['obsah do pevných bloků', 'přeskládat, skrýt a přidat bloky', 'volně'] },
   { oblast: 'Vzhled', funkce: 'Znak, barvy a fotky', hodnoty: ['znak a 1 ze 3 palet', 'vlastní hlavní barva', 'všech 12 barev'] },
   { oblast: 'Vzhled', funkce: 'Změna šablony', hodnoty: ['jednou ročně zdarma', 'kdykoli', 'kdykoli a vlastní varianta'] },
-  { oblast: 'Vzhled', funkce: 'Vlastní CSS a HTML', hodnoty: [false, false, 'v pískovišti s kontrolou přístupnosti'] },
   { oblast: 'Povinné', funkce: 'Úřední deska s archivem a záznamem o vyvěšení', hodnoty: [true, true, true] },
   { oblast: 'Povinné', funkce: 'Povinné informace, prohlášení o přístupnosti, GDPR', hodnoty: [true, true, true] },
   { oblast: 'Povinné', funkce: 'Kontrola přístupnosti před publikací', hodnoty: ['blokuje', 'blokuje', 'blokuje'] },
@@ -136,9 +133,6 @@ export const MATICE: RadekMatice[] = [
   { oblast: 'Komunikace', funkce: 'Ankety a participativní rozpočet', hodnoty: [false, 'ankety', 'obojí'] },
   { oblast: 'Jazyky', funkce: 'Jazykové verze', hodnoty: [false, '1 jazyk', 'neomezeně'] },
   { oblast: 'Data', funkce: 'Rozpočet z účetnictví', hodnoty: [false, true, true] },
-  { oblast: 'Data', funkce: 'API a webhooky', hodnoty: [false, false, true] },
-  { oblast: 'AI', funkce: 'Alt texty, kontrola osobních údajů, oprava pravopisu', hodnoty: [true, true, true] },
-  { oblast: 'AI', funkce: 'Psaní a zkracování článků, verze v prostém jazyce', hodnoty: [false, true, true] },
   { oblast: 'AI', funkce: 'AI asistent na webu', hodnoty: [false, false, true] },
   { oblast: 'Podpora', funkce: 'Kanály a odezva', hodnoty: ['e-mail, 2 pracovní dny', 'a telefon, 1 den', 'vlastní kontakt, 4 hodiny'] },
   { oblast: 'Podpora', funkce: 'Školení', hodnoty: ['video kurz', '1 hodina online', '2 hodiny na místě'] },
@@ -167,8 +161,7 @@ export const BLOKY: { nazev: string; k: string; od: string }[] = [
   { nazev: 'Formulář', k: 'přihláška, podnět, s ochranou proti spamu', od: 'Pokročilý' },
   { nazev: 'Časová osa', k: 'historie obce, postup stavby', od: 'Pokročilý' },
   { nazev: 'Odpočet', k: 'do akce nebo uzávěrky', od: 'Pokročilý' },
-  { nazev: 'Sloupce a sekce s pozadím', k: 'obsah ve 2 až 4 sloupcích', od: 'Advance' },
-  { nazev: 'Vložený kód', k: 'HTML třetí strany po kontrole', od: 'Advance' },
+  { nazev: 'Sloupce a sekce s pozadím', k: 'obsah ve 2 nebo 3 sloupcích', od: 'Advance' },
 ]
 
 export const najdiUroven = (klic: string) => UROVNE.find((u) => u.klic === klic)

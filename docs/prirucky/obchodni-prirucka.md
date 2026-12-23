@@ -88,7 +88,8 @@ Tyhle věci web uvádí jako připravované nebo neověřené. Do nabídky patř
 
 - Společná správa více obcí pro mikroregion nebo MAS
 - Přihlášení Identitou občana
-- Všechno z části „Co připravujeme“ na stránce Co umíme
+- Naplánované zveřejnění, obnovení starší verze stránky, návrhy textu od umělé inteligence a vlastní kód
+- Všechno ostatní z části „Co připravujeme“ na stránce Co umíme
 - Přesný počet dní na převod webu, dokud ho nemáte změřený
 - Získání dotace: pomáháme s podklady, o dotaci rozhoduje poskytovatel
 - Že web splní zákon o přístupnosti za obec: za dokumenty, které vkládá, odpovídá obec
@@ -96,13 +97,16 @@ Tyhle věci web uvádí jako připravované nebo neověřené. Do nabídky patř
 
 ## Ověřte, než to slíbíte
 
-Web tyhle funkce uvádí v přehledu úrovní, v ukázce administrace je ale nenajdete. Než je dáte do nabídky, potvrďte si s vývojem, že fungují.
+Tyhle funkce jsou v přehledu úrovní, v ukázce administrace je ale nenajdete. Než je dáte do nabídky, potvrďte si s vývojem, že fungují.
 
-- Naplánované zveřejnění a automatické skrytí obsahu
-- Obnovení starší verze stránky
-- Kontrola osobních údajů v článku před zveřejněním
-- Návrhy textu od umělé inteligence v úrovni Pokročilý
-- Vlastní kód, vlastní role a vícestupňové schvalování v Advance
+- Jazykové verze webu
+- Rozpočet načtený z účetnictví
+- Přihlášení účtem Microsoft nebo Google
+- Participativní rozpočet a SMS jen pro část obce
+- Opakované bloky a mega menu
+- Placený doplněk AI kontrola osobních údajů před vyvěšením
+- Hlídání lhůt rozpočtu a závěrečného účtu
+- Kontrola přístupnosti, která nepustí chybu na web
 
 ## Po schůzce
 

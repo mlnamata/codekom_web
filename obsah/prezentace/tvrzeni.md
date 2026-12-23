@@ -45,6 +45,7 @@ Zkratky zdrojů: A, B, D = části `docs/pravni-dokumenty.md` (návrhy ke kontro
 | Hodinová sazba experta 750 Kč bez DPH pro individuální práce | cenik | požadavek zakladatele 4. 11. 2026 | 2026-11-04 | orientacni |
 | Katalog součástí pro chytrou obec od 1 490 Kč | cenik | požadavek zakladatele 4. 11. 2026 | 2026-11-04 | orientacni |
 | Doplňkové služby pro obce: archiv od 2 900 Kč, školení od 3 500 Kč | cenik | požadavek zakladatele 4. 11. 2026 | 2026-11-04 | orientacni |
+| Připravujeme (na webu označené jako připravované): editor webu: naplánované zveřejnění, obnovení starší verze, návrhy textu od AI, vlastní kód | co-umime, urovne | potvrdil zakladatel 23. 12. 2026: funkce nejsou hotové | 2026-12-23 | hypoteza |
 | Připravujeme (na webu označené jako připravované): senzorika, IoT a živá data: senzory, technika na mapě, parkování, odjezdy spojů | co-umime | požadavek zakladatele 4. 11. 2026 | 2026-11-04 | hypoteza |
 | Připravujeme (na webu označené jako připravované): komunitní sdílení: půjčovna nářadí, sousedský bazar, spolujízda, burza brigád | co-umime | požadavek zakladatele 4. 11. 2026 | 2026-11-04 | hypoteza |
 | Připravujeme (na webu označené jako připravované): správa majetku: obecní byty, komunitní energetika, digitální pasport hřbitova | co-umime | požadavek zakladatele 4. 11. 2026 | 2026-11-04 | hypoteza |

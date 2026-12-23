@@ -39,6 +39,7 @@ Zkratky zdrojů: A, B, D = části `docs/pravni-dokumenty.md` (návrhy ke kontro
 | Hodinová sazba experta 750 Kč bez DPH pro individuální práce | cenik | požadavek zakladatele 4. 11. 2026 | 2026-11-04 | orientacni |
 | Katalog součástí pro chytrou obec od 1 490 Kč | cenik | požadavek zakladatele 4. 11. 2026 | 2026-11-04 | orientacni |
 | Doplňkové služby pro obce: archiv od 2 900 Kč, školení od 3 500 Kč | cenik | požadavek zakladatele 4. 11. 2026 | 2026-11-04 | orientacni |
+| Připravujeme (na webu označené jako připravované): editor webu: naplánované zveřejnění, obnovení starší verze, návrhy textu od AI, vlastní kód | co-umime, urovne | potvrdil zakladatel 23. 12. 2026: funkce nejsou hotové | 2026-12-23 | hypoteza |
 | Připravujeme (na webu označené jako připravované): senzorika, IoT a živá data: senzory, technika na mapě, parkování, odjezdy spojů | co-umime | požadavek zakladatele 4. 11. 2026 | 2026-11-04 | hypoteza |
 | Připravujeme (na webu označené jako připravované): komunitní sdílení: půjčovna nářadí, sousedský bazar, spolujízda, burza brigád | co-umime | požadavek zakladatele 4. 11. 2026 | 2026-11-04 | hypoteza |
 | Připravujeme (na webu označené jako připravované): správa majetku: obecní byty, komunitní energetika, digitální pasport hřbitova | co-umime | požadavek zakladatele 4. 11. 2026 | 2026-11-04 | hypoteza |
@@ -171,10 +172,10 @@ Zkratky zdrojů: A, B, D = části `docs/pravni-dokumenty.md` (návrhy ke kontro
 
 | Tvrzení | Stránka | Zdroj | Datum | Stav |
 |---|---|---|---|---|
-| Matice funkcí tří úrovní (historie verzí 30 dní / 1 rok / neomezeně, podstránky do 30, menu 1 až 3 úrovně, podweby 3 / neomezeně, SMS, jazykové verze, API) | urovne | docs/navrh-platformy/04-admin-editor.md | 2026-11-04 | hypoteza |
+| Matice funkcí tří úrovní (podstránky do 30, menu 1 až 3 úrovně, podweby 3 / neomezeně, SMS, jazykové verze, rozpočet z účetnictví) | urovne | docs/navrh-platformy/04-admin-editor.md | 2026-12-23 | hypoteza |
 | Podpora: e-mail do 2 pracovních dnů, telefon do 1 dne, vlastní kontakt do 4 hodin | urovne | docs/navrh-platformy/04-admin-editor.md | 2026-11-04 | hypoteza |
 | Školení: video kurz, 1 hodina online, 2 hodiny na místě | urovne | docs/navrh-platformy/04-admin-editor.md | 2026-11-04 | hypoteza |
 | Role správce, redaktor, schvalovatel, úřední deska, redaktor organizace, vlastní role | urovne | docs/navrh-platformy/04-admin-editor.md | 2026-11-04 | hypoteza |
-| 15 bloků do stránek a úroveň, od které jsou | urovne | docs/navrh-platformy/04-admin-editor.md | 2026-11-04 | hypoteza |
+| 14 bloků do stránek a úroveň, od které jsou | urovne | docs/navrh-platformy/04-admin-editor.md | 2026-11-04 | hypoteza |
 | Kontrast barev 4,5 : 1 hlídá editor před zveřejněním | urovne | CLAUDE.md, apps/web/src/app/ukazka/administrace/Obrazovky.tsx | 2026-11-04 | overeno |
 | Ceny úrovní podle velikosti obce na stránkách úrovní a v kalkulačce | urovne, cenik | docs/navrh-platformy/04-admin-editor.md | 2026-11-04 | orientacni |

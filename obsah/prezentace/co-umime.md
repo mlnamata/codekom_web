@@ -84,7 +84,14 @@ Co nedělá: není úředník. Jeho odpověď není právní rada, rozhodnutí o
 
 ## Co připravujeme
 
-Tyhle doplňky nejsou součástí pěti modulů nahoře. Napište, který by se vám hodil, v nabídce uvedeme, jestli a kdy ho dodáme.
+Tyhle věci ještě nejsou hotové, proto nejsou v modulech nahoře ani v porovnání úrovní. Napište, který by se vám hodil, v nabídce uvedeme, jestli a kdy ho dodáme.
+
+### Editor webu
+
+- Naplánované zveřejnění: článek se v daný den ukáže a po termínu sám skryje.
+- Obnovení starší verze stránky.
+- Návrhy textu od umělé inteligence: zkrácení článku, verze v prostém jazyce, popis obrázku a oprava pravopisu.
+- Vlastní kód na stránce, oddělený tak, aby nerozbil zbytek webu.
 
 ### Čidla a doprava
 

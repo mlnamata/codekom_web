@@ -92,7 +92,7 @@ export default async function DetailUrovne({ params }: { params: Promise<{ urove
         <ul className="obrazovky mt-8">
           {u.obrazovky.map((o) => (
             <li key={o.nazev}>
-              {o.snimek ? <Image src={o.snimek} alt={`Obrazovka ${o.nazev} v ukázce administrace obce Javoří Lhota.`} width={1200} height={o.snimek.includes('prehled') ? 806 : 918} sizes="(min-width: 1080px) 620px, 100vw" className="h-auto w-full rounded-lg border border-linka" /> : null}
+              <Image src={o.snimek} alt={`Obrazovka ${o.nazev} v ukázce administrace obce Javoří Lhota.`} width={1200} height={o.snimek.includes('prehled') ? 806 : 918} sizes="(min-width: 1080px) 620px, 100vw" className="h-auto w-full rounded-lg border border-linka" />
               <div>
                 <h3 className="text-[24px]">{o.nazev}</h3>
                 <p className="mt-2">{o.popis}</p>
