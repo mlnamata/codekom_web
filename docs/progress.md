@@ -2,12 +2,13 @@
 
 | Úkol | Oblast souborů | Stav | Poznámka |
 | --- | --- | --- | --- |
-| Hloubkový test, design, chybové stránky, příručky a manuály (23. 12. 2026) | src/, obsah/prezentace, public/produkt, public/ke-stazeni, scripts/pdf.mjs, docs/ | rozpracováno | hotovo: stránka 404 se značkou konce obce a rozcestníkem, oznámení o chybě, adresa webu podle Vercelu, patička, hlavička na 320 px, skutečné obrazovky na úvodu, u úrovní a v Co umíme, porovnání úrovní čitelné na telefonu, nová kalkulačka a tabulky ceníku, výběr šablon podle zaměření, Kontakt se vzorem zprávy. Snímek šablony Altair má v horní liště [TELEFON] a [E-MAIL], oprava patří do codecom; příručky pro starostu, redaktora a tahák na webu (`/prirucky`) i v PDF, všechna PDF a obrázky pro sdílení ve stylu cedulí; zbývá: grafický manuál, obchodní příručka, příručka správce webu, souhrn nálezů |
 | Důkladný audit webu, opravy a vylepšení (9. 11. 2026) | src/, obsah/prezentace, docs/audit-2026-11.md, tests/ | rozpracováno | nálezy a návrhy v docs/audit-2026-11.md |
 | Připravenost k prodeji: kontroly, průchod všech stránek, ceník vs kalkulačka vs PDF, cesta ke kontaktu, právní stránky, SEO, `docs/pripravenost-k-prodeji.md` | src/, obsah/prezentace, public/ke-stazeni, docs/pripravenost-k-prodeji.md | hotovo | fork session prodej 9. 11.; navazuje na audit výše, nepřepisuje jeho práci |
 | Nasazení na codekomweb.vercel.app | nastavení Vercelu | čeká na zakladatele | projekt `codekom-web` je napojený a nasazuje se, doména je přidaná, ale není k ní připojené nasazení (adresa vrací 404), viz `docs/pripravenost-k-prodeji.md` |
 
 ## Hotovo
+
+- Hloubkový test, design, chybové stránky a příručky (23. 12. 2026): nálezy a opravy jsou v `docs/audit-2026-12.md`. Nové jsou stránka 404 „konec obce“, oznámení o chybě, skutečné obrazovky produktu na úvodu, u úrovní a v Co umíme, zjednodušená kalkulačka, výběr šablon podle zaměření, příručky na webu (`/prirucky`) i v PDF, obrázek pro sdílení jako cedule. Interní příručky, grafický manuál a leták jsou v `docs/prirucky` (`pnpm manualy`). Zbývá: snímek šablony Altair má v horní liště [TELEFON] a [E-MAIL], oprava patří do codecom.
 
 - Skutečné snímky a společné ceny (22. 12. 2026): zakladatel vybral modrý vzhled z main, zelený návrh zůstal ve větvi `claude/vigilant-bell-zvkhrx`. Na úvodu a u úrovní jsou snímky z běžící ukázky obce (`public/produkt`). Ceny webu, modulů, nasazení a hodinovka se berou z `@codekom/cenik`, který spravuje codecom. `pnpm lint` ohlásí, když se sdílené soubory ručně změní.
 

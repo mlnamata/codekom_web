@@ -38,19 +38,19 @@ export default async function StrankaPrirucky({ params }: { params: Promise<{ kl
 
   return (
     <div className="obal">
-      <nav aria-label="Drobečková navigace" className="neTisknout mt-8 text-[15px]">
+      <nav aria-label="Drobečková navigace" className="neTisknout mt-6 text-[15px]">
         <ol className="flex gap-2">
           <li>
-            <Link href="/prirucky" className="inline-flex min-h-6 items-center text-sediva underline">
+            <Link href="/prirucky" className="inline-flex min-h-11 items-center text-sediva underline">
               Příručky
             </Link>
           </li>
-          <li aria-current="page" className="inline-flex min-h-6 items-center font-semibold">
+          <li aria-current="page" className="inline-flex min-h-11 items-center font-semibold">
             {p.nadpis}
           </li>
         </ol>
       </nav>
-      <h1 className="cedule mt-3 text-[31px] md:text-[52px]">{p.nadpis}</h1>
+      <h1 className="cedule mt-1 text-[31px] md:text-[52px]">{p.nadpis}</h1>
       <div className="mt-6 max-w-[56ch] text-[19px] leading-normal md:mt-8 md:text-[22px]">
         <Markdown html={naHtml(p.uvod)} />
       </div>

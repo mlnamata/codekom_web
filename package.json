@@ -18,6 +18,7 @@
     "logo": "node scripts/logo-svg.mjs && node scripts/favicon.mjs",
     "obsah": "node scripts/tvrzeni-z-obsahu.mjs && node scripts/kontrola-obsahu.mjs && node scripts/kontrola-doplnit.mjs",
     "pdf": "node scripts/pdf.mjs",
+    "manualy": "node scripts/manualy.mjs",
     "odkazy": "node scripts/odkazy.mjs",
     "lighthouse": "lhci autorun"
   },

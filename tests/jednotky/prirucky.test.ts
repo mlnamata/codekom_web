@@ -1,7 +1,8 @@
-import { existsSync, readdirSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import sharp from 'sharp'
 import { describe, expect, it } from 'vitest'
+import { sestavPodklad, type Nastaveni } from '@/lib/podklad'
 import { PRIRUCKY, nactiPrirucku, pocetStran, rozeberKapitolu } from '@/lib/prirucky'
 import { velikostSouboru } from '@/lib/text'
 
@@ -40,4 +41,22 @@ describe('snímky administrace', () => {
     )
     expect(svetlost.filter((x) => x.jas < 200)).toEqual([])
   }, 30_000)
+})
+
+describe('obchodní příručka', () => {
+  it('má v příkladech stejné ceny jako kalkulačka', () => {
+    const text = readFileSync(join(process.cwd(), 'docs', 'prirucky', 'obchodni-prirucka.md'), 'utf8')
+    const zaklad = { velikost: 0, uroven: 'zaklad', urad: false, budovy: 0, hodiny: 0, sekundy: 0, doplnky: [] } satisfies Nastaveni
+    const priklady: [string, Nastaveni][] = [
+      ['450 obyvatel', zaklad],
+      ['1 200 obyvatel', { ...zaklad, velikost: 1, uroven: 'pokrocily', urad: true }],
+      ['4 000 obyvatel', { ...zaklad, velikost: 2, uroven: 'advance', urad: true, budovy: 2 }],
+    ]
+    for (const [obec, nastaveni] of priklady) {
+      const p = sestavPodklad(nastaveni)
+      const radek = text.split('\n').find((r) => r.startsWith(`| ${obec} |`)) ?? ''
+      const ceny = radek.split('|').slice(3, 6).map((b) => Number(b.replace(/\D/g, '')))
+      expect(ceny, obec).toEqual([p.mesicneCelkem, p.jednorazoveCelkem, p.prvniRok])
+    }
+  })
 })

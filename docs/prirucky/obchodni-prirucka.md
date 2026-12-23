@@ -1,0 +1,127 @@
+# Obchodní příručka
+
+Pro toho, kdo za CodeKom mluví s obcemi. Drží se jen toho, co je na webu a ve smlouvě. Když se web změní, změňte i tuhle příručku. Je interní, obcím ji neposílejte.
+
+## Než začnete prodávat
+
+Tohle musí být hotové před první schůzkou. Bez toho obec nemá co podepsat ani komu zavolat.
+
+- Web běží na veřejné adrese a jde otevřít z telefonu
+- Na Kontaktu je opravdový e-mail a telefon
+- Firma má IČO a sídlo, jsou doplněné v patičce a ve smlouvě
+- Smlouvu a zpracovatelskou smlouvu zkontroloval advokát
+- Ceny „od“ jsou ověřené proti vašim nákladům
+- Znáte dobu převodu webu a umíte ji napsat do nabídky
+- Ukázka obce Javoří Lhota běží a máte ji vyzkoušenou
+
+> Přesný seznam s umístěním každého údaje je v souboru docs/pripravenost-k-prodeji.md.
+
+## Kdy obce oslovit
+
+Obec musí mít výdaj v rozpočtu. Rozpočet na příští rok se obvykle připravuje na podzim a schvaluje v prosinci, proto má nabídka smysl nejpozději v září až říjnu. Mimo tuhle dobu nabízejte začátek od ledna.
+
+- **Osobně nebo telefonem:** domluvte si půl hodiny se starostou nebo tajemníkem.
+- **Poštou:** leták na jednu stránku z docs/prirucky/letak-pro-obec.pdf.
+- **E-mailem:** hromadné obchodní e-maily na úřední adresy neposílejte, dokud advokát nepotvrdí, jestli se na ně vztahuje § 7 zákona č. 480/2004 Sb. [OVĚŘIT].
+
+## Příprava na schůzku
+
+Zabere deset minut. Otevřete dnešní web obce na telefonu a zapište si odpovědi. Kritizujte věci, ne člověka, který web dělal.
+
+1. Najdu do minuty úřední hodiny a telefon?
+2. Je na úřední desce u každého dokumentu den vyvěšení a sejmutí?
+3. Má web prohlášení o přístupnosti podle zákona č. 99/2019 Sb.?
+4. Dá se web číst na telefonu bez zvětšování?
+5. Kolik má obec obyvatel a budov? Podle toho spočítejte cenu.
+6. Vyberte tři šablony, které se k obci hodí. Na stránce Šablony pomůže výběr podle zaměření.
+
+## Půlhodina se starostou
+
+1. **Ptejte se, 5 minut.** Kdo web plní, kolik mu to bere času a co ho nejvíc zlobí? Kdo vyvěšuje, když je na dovolené?
+2. **Ukažte dnešní web, 3 minuty.** Dvě nebo tři věci z přípravy, na telefonu.
+3. **Ukažte vyvěšení dokumentu, 7 minut.** V ukázce administrace vyplňte název, den sejmutí a zvolte „Vyvěsit na úřední desku“. Potom totéž nechte udělat starostu.
+4. **Ukažte aplikaci očima občana, 5 minut.** Nahlášení závady a stav, který občan vidí.
+5. **Spočítejte cenu, 5 minut.** Kalkulačka na stránce Ceník. Vytiskněte podklad pro radu nebo pošlete odkaz s výpočtem.
+6. **Domluvte další krok, 5 minut.** Kdo rozhoduje, kdy zasedá rada nebo zastupitelstvo a do kdy mají mít nabídku.
+
+> Neprezentujte všech pět modulů. Ukažte dvě věci, které starosta sám zmínil.
+
+## Co říct jednou větou
+
+- **Co to je:** Web, úřední deska a aplikace pro obec od jednoho dodavatele.
+- **Pro koho:** Pro všechny obce a města bez ohledu na počet obyvatel.
+- **Čím začít:** Základ od 590 Kč měsíčně bez DPH pro obec do 500 obyvatel.
+- **Kolik je to práce:** Základ je navržený pro člověka, který má na web jednu až dvě hodiny týdně.
+- **Jaké je riziko:** Prvních 30 dní je zkušební doba. Když obec v té době smlouvu vypoví, vrátíme celou zaplacenou cenu.
+
+## Tři příklady ceny
+
+Orientační ceny bez DPH podle ceníku platného ke 4. 11. 2026. Vždy řekněte, že přesnou cenu pošlete v nabídce.
+
+| Obec | Co si vybere | Měsíčně | Nasazení | První rok |
+| --- | --- | --- | --- | --- |
+| 450 obyvatel | Základ | od 590 Kč | od 4 900 Kč | od 11 980 Kč |
+| 1 200 obyvatel | Pokročilý a Digitální úřad | od 2 490 Kč | od 8 900 Kč | od 38 780 Kč |
+| 4 000 obyvatel | Advance, Digitální úřad a dvě budovy | od 6 570 Kč | od 14 900 Kč | od 93 740 Kč |
+
+Zařízení do budov a jejich montáž se platí zvlášť podle prohlídky budovy.
+
+## Co obce namítají
+
+**„Web už máme.“** Zeptejte se, kdo ho plní a jestli dokážou doložit, co viselo na desce loni v listopadu. Když ano a jsou spokojení, nechte leták a ozvěte se před dalším rozpočtem.
+
+**„Je to drahé.“** Porovnejte první rok včetně nasazení se součtem dnešních faktur za web, hlášení občanům a rezervace. Když je dnešní řešení levnější, řekněte to nahlas a nabídněte Základ.
+
+**„Nechceme se zavázat.“** Smlouva je na dobu neurčitou. Obec ji může vypovědět kdykoli bez důvodu, výpovědní doba je 3 měsíce u roční licence a 1 měsíc u měsíčního předplatného.
+
+**„Přijdeme o dokumenty.“** Stránky a dokumenty převedeme a staré adresy přesměrujeme. Dokumenty na desce převedeme s původními dny vyvěšení a sejmutí.
+
+**„Co když skončíte?“** Data si obec stáhne kdykoli zdarma. Po skončení smlouvy zůstane služba 30 dní jen pro čtení a při přechodu jinam dostane až 8 hodin práce zdarma. Doména je vždy obce.
+
+**„Umělou inteligenci nechceme.“** Není v ceně úrovně Základ ani Pokročilý a v Advance ji jde vypnout. Asistent vždy řekne, že je umělá inteligence, a jeho odpověď není rozhodnutí obce.
+
+**„Kdo to už používá?“** Zatím nemáme schválené reference. Řekněte to rovnou a nabídněte zkušební dobu a ukázku. Žádnou obec nejmenujte bez jejího písemného souhlasu.
+
+## Co neslibujte
+
+Tyhle věci web uvádí jako připravované nebo neověřené. Do nabídky patří jen s termínem, který opravdu dodržíte.
+
+- Společná správa více obcí pro mikroregion nebo MAS
+- Přihlášení Identitou občana
+- Všechno z části „Co připravujeme“ na stránce Co umíme
+- Přesný počet dní na převod webu, dokud ho nemáte změřený
+- Získání dotace: pomáháme s podklady, o dotaci rozhoduje poskytovatel
+- Že web splní zákon o přístupnosti za obec: za dokumenty, které vkládá, odpovídá obec
+- Že krizové hlášení nahradí sirény nebo varovný systém IZS
+
+## Ověřte, než to slíbíte
+
+Web tyhle funkce uvádí v přehledu úrovní, v ukázce administrace je ale nenajdete. Než je dáte do nabídky, potvrďte si s vývojem, že fungují.
+
+- Naplánované zveřejnění a automatické skrytí obsahu
+- Obnovení starší verze stránky
+- Kontrola osobních údajů v článku před zveřejněním
+- Návrhy textu od umělé inteligence v úrovni Pokročilý
+- Vlastní kód, vlastní role a vícestupňové schvalování v Advance
+
+## Po schůzce
+
+1. Do druhého dne pošlete děkovný e-mail s odkazem na výpočet a na tři vybrané šablony.
+2. Do týdne pošlete písemnou nabídku. Vzor je na stránce Ke stažení.
+3. Přiložte návrh smlouvy, zpracovatelskou smlouvu a návrh usnesení. Všechno je na jednom místě, starosta nic neshání.
+4. Den před zasedáním zavolejte a zeptejte se, jestli něco chybí.
+5. Po schválení domluvte seznam podkladů podle Příručky pro starostu.
+
+## Vzor e-mailu po schůzce
+
+Hranaté závorky vyplňte.
+
+> Dobrý den, [oslovení],
+>
+> děkuji za dnešní setkání. Podle toho, co jste říkal(a), se pro [název obce] hodí úroveň [úroveň]. Orientační cena vychází na [částka] Kč měsíčně a [částka] Kč jednorázově bez DPH. Výpočet najdete tady: [odkaz z kalkulačky].
+>
+> Šablony, o kterých jsme mluvili: [odkaz], [odkaz], [odkaz].
+>
+> Písemnou nabídku s návrhem smlouvy a usnesení pošlu do [datum], abyste ji měli před zasedáním [datum zasedání].
+>
+> [jméno], CodeKom, [telefon]

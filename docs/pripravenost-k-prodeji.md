@@ -1,25 +1,26 @@
 # Připravenost firemního webu k prodeji
 
-Stav k 22. 12. 2026, repozitář `mlnamata/codekom_web`, adresa https://codekomweb.vercel.app. Web je technicky hotový. Než začnete prodávat, doplňte údaje o firmě, nechte zkontrolovat smlouvy a ověřte položky z druhé části.
+Stav k 23. 12. 2026, repozitář `mlnamata/codekom_web`, adresa https://codekomweb.vercel.app. Web je technicky hotový. Než začnete prodávat, doplňte údaje o firmě, nechte zkontrolovat smlouvy a ověřte položky z druhé části.
 
 ## Co je zkontrolované a opravené
 
 | Oblast | Výsledek |
 | --- | --- |
-| Kontroly kódu | typecheck, lint a 46 testů jednotek projdou |
+| Kontroly kódu | typecheck, lint a 61 testů jednotek projdou |
 | Texty | `pnpm obsah` hlásí bez nálezů v 61 souborech (zakázaná slova, procenta bez záznamu v registru tvrzení, tvar hesla) |
 | Sestavení | `pnpm build` projde |
-| Prohlížeč | 59 testů projde: klíčové cesty, vývěska, tisk podkladu pro radu, žádná viditelná značka `[DOPLNIT]` na 375 a 1280 px a přístupnost (axe, WCAG 2.2 AA) všech stránek včetně nových |
+| Prohlížeč | 74 testů projde: klíčové cesty, vývěska, tisk podkladu pro radu, žádná viditelná značka `[DOPLNIT]` na 375 a 1280 px a přístupnost (axe, WCAG 2.2 AA) všech stránek včetně nových |
 | Průchod webem | 43 stránek v sitemap na 375 a 1280 px, 48 interních odkazů: žádný rozbitý odkaz ani obrázek, žádná chyba v konzoli, žádné přetékání do strany, každá stránka má title, description a kanonickou adresu |
 | Ceny | ceník, kalkulačka, katalog a PDF mají shodné částky (590 Kč měsíčně, nasazení 4 900 Kč, hodina experta 750 Kč, AI hlasový bot 0,15 Kč za sekundu). Cena pomoci s dotacemi na stránce Dotace byla `[DOPLNIT]`, teď je „od 4 500 Kč za žádost“ jako v ceníku |
-| PDF ke stažení | všech 5 přegenerováno podle aktuálního ceníku a smluv (`PW_CHROMIUM=/opt/pw-browsers/chromium pnpm pdf`) |
+| PDF ke stažení | 5 dokumentů a 3 příručky (starosta, redaktor, tahák) přegenerováno podle aktuálního ceníku, smluv a administrace (`PW_CHROMIUM=/opt/pw-browsers/chromium pnpm pdf`) |
+| Prodej | obchodní příručka, leták na jednu stránku, správa webu a grafický manuál v `docs/prirucky` (`pnpm manualy`). Leták má řádky na telefon a e-mail, po doplnění `FIRMA_*` se vytisknou samy |
 | Zastaralé texty | omezení „do 2 000 obyvatel“ je pryč, zbylé „2 000“ jsou hranice velikostních pásem ceníku. Počty odpovídají 23 šablonám a 69 variantám, názvy šablon jsou hvězdy |
 | Cesta ke kontaktu | odkaz na Kontakt je na každé stránce |
 | Spolupráce | nově na úvodu čtyři kroky od výběru šablony ke spuštění, odkaz na celý postup přechodu |
 | Podklad pro radu | kalkulačka v ceníku vytiskne jednu A4 s cenami, prvním rokem, podmínkami a návrhem usnesení a připraví text poptávky; nic se neodesílá |
 | Značky v textech | návštěvník místo `[DOPLNIT: …]` čte „(doplníme)“ a místo `[OVĚŘIT]` „(ověřujeme)“, autorovi je zvýrazní `pnpm dev` nebo `ZNACKY=1` |
 | Právní stránky | nově Obchodní podmínky (`/obchodni-podminky`, návrh k revizi advokátem, text z článků 1 až 11 smlouvy), v patičce, na stránce Ke stažení a v sitemap. Zásady osobních údajů, Cookies a Prohlášení o přístupnosti už byly |
-| SEO a provoz | sitemap, robots, kanonické adresy s `https://codekomweb.vercel.app`, favicon, manifest, OpenGraph obrázek a česká stránka 404 jsou v pořádku |
+| SEO a provoz | sitemap, robots, kanonické adresy s `https://codekomweb.vercel.app`, favicon, manifest, OpenGraph obrázek a vlastní stránka 404 s rozcestníkem jsou v pořádku |
 
 ## Co musíte udělat vy
 
