@@ -25,7 +25,13 @@ Stav k 22. 12. 2026, repozitář `mlnamata/codekom_web`, adresa https://codekomw
 
 ### 0. Zpřístupnit web na jeho adrese
 
-Ověřeno 22. 12. 2026: `https://codekomweb.vercel.app` vrací 404 (`DEPLOYMENT_NOT_FOUND`), i když nasazení ve Vercelu končí úspěšně. Projekt se tam jmenuje `codekom-web` a tuhle adresu nemá přiřazenou. Ve Vercelu otevřete projekt `codekom-web`, Settings, Domains, a přidejte `codekomweb.vercel.app` (nebo rovnou vlastní doménu a podle ní změňte `NEXT_PUBLIC_SITE_URL`). Na stejnou adresu vede i odkaz „Web CodeKom“ z živé ukázky a kanonické adresy v sitemap. Živá ukázka `codekom.vercel.app` funguje, všech 50 odkazů z webu do ní vrací 200.
+Stav k 23. 12. 2026: `https://codekomweb.vercel.app` vrací 404 (`DEPLOYMENT_NOT_FOUND`). Doména je podle zakladatele v projektu `codekom-web` přidaná a nasazení z `main` končí úspěšně, k doméně ale není připojené žádné nasazení. Ve Vercelu zkontrolujte:
+
+1. Settings, Domains: u `codekomweb.vercel.app` je prostředí Production, žádné přesměrování ani jiná větev.
+2. Settings, Environments, Production: Branch Tracking má větev `main`.
+3. Deployments: poslední nasazení z `main` má štítek Production. Když ne, zvolte u něj Promote to Production.
+
+Na stejnou adresu vede i odkaz „Web CodeKom“ z živé ukázky a kanonické adresy v sitemap. Živá ukázka `codekom.vercel.app` funguje, všech 50 odkazů z webu do ní vrací 200.
 
 ### 1. Vyplnit údaje o firmě (jedním místem)
 

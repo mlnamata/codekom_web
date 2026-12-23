@@ -4,7 +4,7 @@
 | --- | --- | --- | --- |
 | Důkladný audit webu, opravy a vylepšení (9. 11. 2026) | src/, obsah/prezentace, docs/audit-2026-11.md, tests/ | rozpracováno | nálezy a návrhy v docs/audit-2026-11.md |
 | Připravenost k prodeji: kontroly, průchod všech stránek, ceník vs kalkulačka vs PDF, cesta ke kontaktu, právní stránky, SEO, `docs/pripravenost-k-prodeji.md` | src/, obsah/prezentace, public/ke-stazeni, docs/pripravenost-k-prodeji.md | hotovo | fork session prodej 9. 11.; navazuje na audit výše, nepřepisuje jeho práci |
-| Nasazení na codekomweb.vercel.app | nastavení Vercelu | čeká na zakladatele | projekt `codekom-web` je napojený a nasazuje se, chybí mu přiřazená doména (adresa vrací 404), viz `docs/pripravenost-k-prodeji.md` |
+| Nasazení na codekomweb.vercel.app | nastavení Vercelu | čeká na zakladatele | projekt `codekom-web` je napojený a nasazuje se, doména je přidaná, ale není k ní připojené nasazení (adresa vrací 404), viz `docs/pripravenost-k-prodeji.md` |
 
 ## Hotovo
 
