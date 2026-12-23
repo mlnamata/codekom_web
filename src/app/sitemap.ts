@@ -2,8 +2,9 @@ import type { MetadataRoute } from 'next'
 import { vsechnyStranky } from '@/lib/obsah'
 import { sablonyGalerie } from '@/lib/sablony'
 import { UROVNE } from '@/lib/urovne'
+import { adresaWebu } from '@/lib/web'
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
+const SITE = adresaWebu()
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const adresy = [

@@ -4,16 +4,15 @@
  * `[DOPLNIT: …]` v celém obsahu webu. Nevyplněný údaj zůstane jako zvýrazněné `[DOPLNIT: …]`.
  */
 
+import { adresaWebu } from './web'
+
 const hodnota = (klic: string): string | null => {
   const v = process.env[klic]?.trim()
   return v ? v : null
 }
 
-/** Adresa webu bez koncového lomítka, jen když je to veřejná https adresa. */
-const adresaWebu = (): string | null => {
-  const v = hodnota('NEXT_PUBLIC_SITE_URL')
-  return v && v.startsWith('https://') ? v.replace(/\/$/, '') : null
-}
+/** Adresa webu do textů, jen když je veřejná (na localhostu zůstane značka). */
+const verejnaAdresa = (): string | null => (adresaWebu().startsWith('https://') ? adresaWebu() : null)
 
 /** Klíč je text za „DOPLNIT: “ v obsahu, hodnota je název proměnné prostředí. */
 export const PROMENNE_FIRMY = {
@@ -31,7 +30,7 @@ export type UdajFirmy = keyof typeof PROMENNE_FIRMY | 'adresa webu CodeKom'
 
 /** Vrátí vyplněný údaj o firmě, nebo null. */
 export function udajFirmy(udaj: UdajFirmy): string | null {
-  if (udaj === 'adresa webu CodeKom') return adresaWebu()
+  if (udaj === 'adresa webu CodeKom') return verejnaAdresa()
   return hodnota(PROMENNE_FIRMY[udaj])
 }
 

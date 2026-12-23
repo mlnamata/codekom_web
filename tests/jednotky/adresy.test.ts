@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { adresaWebu } from '@/lib/web'
 
 const ROOT = join(__dirname, '..', '..')
 
@@ -19,19 +20,26 @@ function produkcniPromenne(): Record<string, string> {
 describe('produkční adresy (.env.production)', () => {
   const env = produkcniPromenne()
 
-  it('firemní web a ukázka obce jsou platné https adresy bez koncového lomítka', () => {
-    for (const klic of ['NEXT_PUBLIC_SITE_URL', 'NEXT_PUBLIC_DEMO_URL']) {
-      expect(env[klic], klic).toMatch(/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}$/)
-    }
-  })
-
-  it('firemní web a ukázka obce nesmí ukazovat na stejnou doménu', () => {
-    expect(env.NEXT_PUBLIC_SITE_URL).not.toBe(env.NEXT_PUBLIC_DEMO_URL)
-  })
-
-  it('firemní adresa je codekomweb.vercel.app, ukázka obce codekom.vercel.app', () => {
-    expect(env.NEXT_PUBLIC_SITE_URL).toBe('https://codekomweb.vercel.app')
+  it('ukázka obce je platná https adresa bez koncového lomítka', () => {
     expect(env.NEXT_PUBLIC_DEMO_URL).toBe('https://codekom.vercel.app')
+  })
+
+  it('adresa firemního webu není napevno, bere se z Vercelu', () => {
+    expect(env.NEXT_PUBLIC_SITE_URL).toBeUndefined()
+  })
+})
+
+describe('adresa firemního webu (src/lib/web.ts)', () => {
+  afterEach(() => vi.unstubAllEnvs())
+
+  it('přednost má nastavená adresa, pak adresa projektu ve Vercelu, pak plánovaná', () => {
+    vi.stubEnv('NEXT_PUBLIC_SITE_URL', '')
+    vi.stubEnv('VERCEL_PROJECT_PRODUCTION_URL', '')
+    expect(adresaWebu()).toBe('https://codekomweb.vercel.app')
+    vi.stubEnv('VERCEL_PROJECT_PRODUCTION_URL', 'codekom-web.vercel.app')
+    expect(adresaWebu()).toBe('https://codekom-web.vercel.app')
+    vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://www.codekom.example/')
+    expect(adresaWebu()).toBe('https://www.codekom.example')
   })
 })
 

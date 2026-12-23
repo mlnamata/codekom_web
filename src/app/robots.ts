@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
+import { adresaWebu } from '@/lib/web'
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
+const SITE = adresaWebu()
 
 export default function robots(): MetadataRoute.Robots {
   return { rules: { userAgent: '*', allow: '/' }, sitemap: `${SITE}/sitemap.xml` }

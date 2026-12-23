@@ -1,40 +1,53 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
+import { HledanaStranka } from '@/komponenty/HledanaStranka'
 
 export const metadata: Metadata = {
   title: 'Stránka nenalezena – CodeKom',
   robots: { index: false },
 }
 
-const ODKAZY: [string, string][] = [
+const SMERY: [string, string][] = [
   ['/ukazky', 'Šablony webů'],
-  ['/cenik', 'Ceník a kalkulačka'],
+  ['/cenik', 'Ceník'],
   ['/co-umime', 'Co umíme'],
   ['/kontakt', 'Kontakt'],
 ]
 
-/** Česká stránka 404 místo výchozí anglické stránky Next.js. */
+/**
+ * Stránka 404: silnice z úvodu, značka „konec obce“ s přeškrtnutým názvem a rozcestník.
+ * Značka je jen obrázek, co se stalo, říká nadpis.
+ */
 export default function NenalezenaStranka() {
   return (
-    <div className="obal py-24 md:py-32">
-      <h1 className="mt-2 text-[38px] md:text-[56px]">Tuhle stránku jsme nenašli</h1>
-      <p className="mt-4 max-w-[36em] ">
-        Adresa je možná překlepnutá, nebo stránka už neexistuje. Pokračujte na úvodní stránku nebo do jedné z hlavních částí webu.
-      </p>
-      <p className="mt-8">
-        <Link href="/" className="tlacitko">
-          Na úvodní stránku
-        </Link>
-      </p>
-      <ul className="mt-10 flex flex-wrap gap-3">
-        {ODKAZY.map(([href, text]) => (
-          <li key={href}>
-            <Link href={href} className="tlacitko-obrys">
-              {text}
-            </Link>
-          </li>
-        ))}
-      </ul>
+    <div className="konec">
+      <div className="konec-krajina" aria-hidden="true">
+        <Image src="/fotky/uvod-cesta.webp" alt="" fill priority sizes="100vw" className="object-cover object-[50%_72%]" />
+      </div>
+      <div className="obal konec-mrizka">
+        <div className="konec-znacka" aria-hidden="true">
+          <div className="znacka-obce">
+            <span>Neznámá Lhota</span>
+            <svg viewBox="0 0 400 130" preserveAspectRatio="none">
+              <line x1="14" y1="118" x2="386" y2="12" pathLength="1" />
+            </svg>
+          </div>
+        </div>
+        <div className="konec-text">
+          <h1 className="text-[36px] md:text-[52px]">Tuhle stránku jsme nenašli</h1>
+          <HledanaStranka />
+        </div>
+        <nav aria-label="Rozcestník" className="rozcestnik">
+          <ul>
+            {SMERY.map(([href, text]) => (
+              <li key={href}>
+                <Link href={href}>{text}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
     </div>
   )
 }

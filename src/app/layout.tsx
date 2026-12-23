@@ -3,8 +3,9 @@ import '@fontsource-variable/overpass'
 import './globals.css'
 import { Hlavicka } from '@/komponenty/Hlavicka'
 import { Paticka } from '@/komponenty/Paticka'
+import { adresaWebu } from '@/lib/web'
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
+const SITE = adresaWebu()
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),

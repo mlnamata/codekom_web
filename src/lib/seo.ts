@@ -1,8 +1,9 @@
 import { CENY_WEBU } from './cenik'
 import { udajFirmy } from './firma'
+import { adresaWebu } from './web'
 import { proNavstevnika } from './znacky'
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
+const SITE = adresaWebu()
 
 /** IČO, e-mail a telefon se přidají, jen když jsou vyplněné v proměnných FIRMA_*. */
 export const organizaceJsonLd = () => ({

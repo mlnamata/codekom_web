@@ -61,7 +61,7 @@ export function Hlavicka() {
       >
         Přeskočit na obsah
       </a>
-      <div className="obal flex min-h-[72px] items-center justify-between gap-6">
+      <div className="obal flex min-h-[72px] items-center justify-between gap-3 sm:gap-6">
         <Link href="/" className="inline-flex min-h-11 shrink-0 items-center transition-opacity hover:opacity-90" aria-label="CodeKom, úvodní stránka">
           <Logo />
         </Link>
@@ -87,7 +87,7 @@ export function Hlavicka() {
           Napište nám
         </Link>
         <details ref={menu} className="relative xl:hidden">
-          <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-xl border-2 border-akcent-tmavy px-4 font-bold text-akcent-tmavy select-none [&::-webkit-details-marker]:hidden">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-xl border-2 border-akcent-tmavy px-3 font-bold sm:px-4 text-akcent-tmavy select-none [&::-webkit-details-marker]:hidden">
             <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true" className="stroke-current">
               <path d="M1 1h16M1 7h16M1 13h16" strokeWidth="2" strokeLinecap="round" />
             </svg>

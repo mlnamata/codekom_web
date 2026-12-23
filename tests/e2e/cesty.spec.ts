@@ -131,6 +131,13 @@ test('neexistující adresa ukáže českou stránku 404', async ({ page }) => {
   const odpoved = await page.goto('/tahle-stranka-neni')
   expect(odpoved?.status()).toBe(404)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tuhle stránku jsme nenašli')
+  await expect(page.getByRole('navigation', { name: 'Rozcestník' }).getByRole('link')).toHaveCount(4)
+})
+
+test('stránka 404 pozná překlep a nabídne správnou stránku', async ({ page }) => {
+  await page.goto('/cenikk')
+  await page.locator('main').getByRole('link', { name: 'Ceník a kalkulačka' }).click()
+  await expect(page).toHaveURL(/\/cenik$/)
 })
 
 test('obchodní podmínky jsou v patičce, nesou upozornění a jsou v sitemap', async ({ page, request }) => {

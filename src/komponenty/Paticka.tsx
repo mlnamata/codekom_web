@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { odkazMailto, odkazTel, udajFirmy } from '@/lib/firma'
+import { Logo } from './Logo'
 
 const SLOUPCE = [
   {
@@ -44,7 +45,8 @@ export function Paticka() {
     <footer className="na-tmave mt-20 bg-noc text-white">
       <div className="obal grid gap-12 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
-          <img src="/brand-svg/logo-bile.svg" alt="CodeKom, Tvoříme kódy pro lidi." width={941} height={630} className="h-auto w-[180px]" />
+          <Logo bile />
+          <p className="mt-3 text-[17px] text-sediva-tma">Tvoříme kódy pro lidi.</p>
           {/* „s.r.o.“ se píše až s vyplněným IČO, tedy po zápisu firmy. */}
           {ico ? <p className="mt-4 text-[16px] text-sediva-tma">CodeKom s.r.o., IČO {ico}</p> : null}
           {telefon ? (
@@ -75,8 +77,8 @@ export function Paticka() {
           </nav>
         ))}
       </div>
-      <div className="obal border-t border-white/25 py-6 text-[15px] text-sediva-tma">
-        Web nepoužívá cookies ani měření návštěvnosti. Fotografie s odznakem AI vytvořila umělá inteligence.
+      <div className="obal pb-8 text-[15px] text-sediva-tma">
+        <p className="border-t border-white/25 pt-6">Web nepoužívá cookies ani měření návštěvnosti. Fotografie s odznakem AI vytvořila umělá inteligence.</p>
       </div>
     </footer>
   )
