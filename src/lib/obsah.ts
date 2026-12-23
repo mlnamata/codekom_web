@@ -114,6 +114,8 @@ export function naHtml(md: string, { bezH1 = false, nazev = 'Tabulka' }: { bezH1
   html = html.replace(/<h([2-4])>([^<]+)<\/h\1>/g, (_, u: string, t: string) => `<h${u} id="${kotva(t)}">${t}</h${u}>`)
   // Číslo a znak procenta patří na stejný řádek.
   html = html.replace(/(\d) %/g, '$1\u00a0%')
+  // Tisíce se nesmí rozdělit na konci řádku (10 000).
+  html = html.replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0')
   return znackyVHtml(html)
 }
 

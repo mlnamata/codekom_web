@@ -29,6 +29,10 @@ export interface Nastaveni {
 
 export const NAZVY_UROVNI: Record<KlicUrovne, string> = { zaklad: 'Základ', pokrocily: 'Pokročilý', advance: 'Advance' }
 
+/** AI asistent je v úrovni Advance v ceně, jako doplněk se u ní nepočítá. */
+export const jeDoplnekNavic = (klic: string, uroven: KlicUrovne) => !(klic === 'ai-asistent' && uroven === 'advance')
+export const platneDoplnky = (n: Pick<Nastaveni, 'doplnky' | 'uroven'>) => n.doplnky.filter((k) => jeDoplnekNavic(k, n.uroven))
+
 export interface Polozka {
   nazev: string
   /** null = cenu pošleme v nabídce (obec nad 10 000 obyvatel). */
@@ -53,14 +57,14 @@ export function sestavPodklad(n: Nastaveni): Podklad {
     { nazev: `Web obce s úřední deskou a aplikací pro občany, úroveň ${NAZVY_UROVNI[n.uroven]}`, cena: naMiru ? null : CENY_WEBU[n.uroven][v]! },
     ...(n.urad ? [{ nazev: 'Digitální úřad', cena: naMiru ? null : CENA_URADU[v]! }] : []),
     ...(n.budovy ? [{ nazev: `Chytré budovy, počet budov: ${n.budovy}`, cena: n.budovy * CENA_BUDOVY }] : []),
-    ...(n.sekundy ? [{ nazev: `AI hlasový bot, ${cislo(n.sekundy)} sekund hovorů měsíčně, ${bot.nazev}`, cena: bot.cena }] : []),
-    ...MESICNI_DOPLNKY.filter((d) => n.doplnky.includes(d.klic)).map((d) => ({ nazev: d.nazev, cena: d.cenaOd })),
+    ...(n.sekundy ? [{ nazev: `AI hlasový bot, ${cislo(Math.round(n.sekundy / 60))} minut hovorů měsíčně, ${bot.nazev}`, cena: bot.cena }] : []),
+    ...MESICNI_DOPLNKY.filter((d) => platneDoplnky(n).includes(d.klic)).map((d) => ({ nazev: d.nazev, cena: d.cenaOd })),
   ]
   const jednorazove: Polozka[] = [
     { nazev: `Nasazení webu, úroveň ${NAZVY_UROVNI[n.uroven]}`, cena: POPLATEK_NASAZENI[n.uroven] },
     ...(n.hodiny ? [{ nazev: `Práce experta, ${n.hodiny} h po ${kc(HODINOVKA_EXPERTA)}`, cena: n.hodiny * HODINOVKA_EXPERTA }] : []),
   ]
-  const mesicneCelkem = naMiru ? null : spocitej(n.velikost, n.uroven, n.urad, n.budovy) + bot.cena + cenaDoplnku(n.doplnky)
+  const mesicneCelkem = naMiru ? null : spocitej(n.velikost, n.uroven, n.urad, n.budovy) + bot.cena + cenaDoplnku(platneDoplnky(n))
   const jednorazoveCelkem = spocitejJednorazove(n.uroven, n.hodiny)
   const rocneCelkem = mesicneCelkem === null ? null : mesicneCelkem * 12
   return {

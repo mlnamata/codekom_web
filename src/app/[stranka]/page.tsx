@@ -201,17 +201,20 @@ function KeStazeni({ soubor }: { soubor: string }) {
   )
 }
 
+/** Část stránky Kontakt, kterou vykresluje KontaktniUdaje. */
+const VZOR_ZPRAVY = 'Vzor zprávy'
+
 /** Podstránka z textu: nadpis v ceduli a pod ním části s nadpisem vlevo a textem vpravo. */
 function ObecnaStranka({ s }: { s: { soubor: string; telo: string; title: string } }) {
   const { uvod, casti: c } = casti(s.telo)
   const { nadpis, zbytek, doplnek } = rozeberUvod(uvod)
-  const sekce = c.filter((x) => zobrazitZnacky() || !jenZnacka(x.telo))
+  const sekce = c.filter((x) => x.nadpis !== VZOR_ZPRAVY).filter((x) => zobrazitZnacky() || !jenZnacka(x.telo))
 
   return (
     <div>
       <StrankaHero nadpis={nadpis} popis={perex(zbytek)} tlacitka={TLACITKA[s.soubor]} />
 
-      {s.soubor === 'kontakt' ? <KontaktniUdaje /> : <DoplnekUvodu md={doplnek} />}
+      {s.soubor === 'kontakt' ? <KontaktniUdaje vzorZpravy={c.find((x) => x.nadpis === VZOR_ZPRAVY)?.telo.trim() ?? ''} /> : <DoplnekUvodu md={doplnek} />}
 
       <div className="mt-14 space-y-12">
         {sekce.map((x) => {

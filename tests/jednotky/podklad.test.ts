@@ -17,6 +17,11 @@ describe('podklad pro radu', () => {
     expect(p.jednorazove.reduce((s, x) => s + (x.cena ?? 0), 0)).toBe(p.jednorazoveCelkem)
   })
 
+  it('AI asistenta u Advance nepočítá dvakrát', () => {
+    expect(sestavPodklad({ ...vychozi, doplnky: ['ai-asistent'] }).mesicneCelkem).toBe(590 + 490)
+    expect(sestavPodklad({ ...vychozi, uroven: 'advance', doplnky: ['ai-asistent'] }).mesicneCelkem).toBe(1490)
+  })
+
   it('nad 10 000 obyvatel neuvádí součty', () => {
     const p = sestavPodklad({ ...vychozi, velikost: 3 })
     expect(p.mesicneCelkem).toBeNull()

@@ -17,14 +17,14 @@ function Bunka({ h }: { h: Hodnota }) {
  * Na telefonu je název funkce nad hodnotami, nic se neposouvá do strany. Role jsou uvedené,
  * protože změna `display` v CSS by tabulku čtečkám zrušila.
  */
-export function Srovnani({ popis, sloupce, skupiny }: { popis: string; sloupce: string[]; skupiny: SkupinaSrovnani[] }) {
+export function Srovnani({ popis, sloupce, skupiny, prvni = 'Funkce' }: { popis: string; sloupce: string[]; skupiny: SkupinaSrovnani[]; prvni?: string }) {
   return (
     <table role="table" className="srovnani" style={{ '--sloupcu': sloupce.length } as CSSProperties}>
       <caption className="sr-only">{popis}</caption>
       <thead role="rowgroup">
         <tr role="row">
           <th role="columnheader" scope="col" className="srovnani-funkce">
-            Funkce
+            {prvni}
           </th>
           {sloupce.map((s) => (
             <th key={s} role="columnheader" scope="col">

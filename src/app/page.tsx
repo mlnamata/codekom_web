@@ -5,6 +5,7 @@ import { JsonLd } from '@/komponenty/JsonLd'
 import { KartyUrovni } from '@/komponenty/KartyUrovni'
 import { Karusel } from '@/komponenty/Karusel'
 import { Markdown } from '@/komponenty/Markdown'
+import { velkymPismenem } from '@/lib/text'
 import { Praxe } from '@/komponenty/Praxe'
 import { Snimek } from '@/komponenty/Snimek'
 import { Vyveska } from '@/komponenty/Vyveska'
@@ -120,7 +121,7 @@ export default function Uvod() {
                 <Link href={`/ukazky/${s.klic}`} className="group block no-underline">
                   <Snimek src={s.palety[0]!.snimek} alt={`Úvodní stránka šablony ${s.nazev} pro obec Javoří Lhota, paleta ${s.palety[0]!.nazev}.`} sizes="(min-width: 1080px) 500px, (min-width: 640px) 50vw, 85vw" />
                   <span className="mt-3 block text-[22px] font-extrabold group-hover:underline">{s.nazev}</span>
-                  <span className="block text-sediva">{s.proKoho}</span>
+                  <span className="block text-sediva">{velkymPismenem(s.proKoho)}</span>
                 </Link>
               </li>
             ))}
