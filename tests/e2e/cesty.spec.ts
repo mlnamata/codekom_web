@@ -30,6 +30,18 @@ test('hlavička na telefonu ukáže jen logo a menu', async ({ page }) => {
   else await expect(napiste).toBeVisible()
 })
 
+test('šablony jdou vybrat podle toho, komu web slouží', async ({ page }) => {
+  await page.goto('/ukazky')
+  const sablony = page.locator('main li a[href^="/ukazky/"]')
+  await page.getByRole('button', { name: 'Turisté a chataři' }).click()
+  await expect(sablony).toHaveCount(5)
+  await expect(page).toHaveURL(/\?pro=turiste$/)
+  await page.reload()
+  await expect(sablony).toHaveCount(5)
+  await page.getByRole('button', { name: 'Všechny' }).click()
+  await expect(sablony).toHaveCount(23)
+})
+
 test('přepínač palet změní snímek a odkaz do ukázky', async ({ page }) => {
   await page.goto('/ukazky/lipa')
   await page.getByRole('button', { name: 'Obloha' }).click()
@@ -43,9 +55,9 @@ test('kalkulačka přepočítá cenu se štítkem', async ({ page }) => {
   await page.goto('/cenik')
   const vysledek = page.locator('[aria-live="polite"]').filter({ hasText: 'Orientačně od' })
   await expect(vysledek).toContainText('590')
-  await page.getByLabel('Velikost obce').selectOption({ index: 1 })
-  await page.getByLabel('Úroveň webu').selectOption('advance')
-  await page.getByLabel('Ano').check()
+  await page.getByRole('radio', { name: '500–2 000 obyvatel', exact: true }).check()
+  await page.getByRole('radio', { name: /^Advance/ }).check()
+  await page.getByRole('checkbox', { name: /^Digitální úřad/ }).check()
   await expect(vysledek).toContainText('3 290')
   await expect(page.getByText('Orientační cena, přesnou pošleme v nabídce').first()).toBeVisible()
 })
@@ -59,13 +71,14 @@ test('kalkulačka sečte jednorázové náklady a hodiny experta', async ({ page
   // Co ještě neběží, se do ceny nesmí počítat. Podklad ho uvede zvlášť a návrh usnesení vůbec.
   await page.getByText('Zajímají nás i služby, které připravujete').click()
   await page.getByLabel('Minuty hovorů AI hlasového bota za měsíc').fill('100')
-  await page.getByLabel('Počet budov pro modul Chytré budovy').fill('2')
+  await page.getByRole('checkbox', { name: /^Chytré budovy/ }).check()
+  await page.getByLabel('Počet budov').fill('2')
   await expect(vysledek).toContainText('590')
   await expect(vysledek).toContainText('Připravované služby v ceně nejsou')
   const podklad = page.locator('section.podklad')
-  await expect(podklad).toContainText('AI hlasový bot, 100 minut hovorů měsíčně')
+  await expect(podklad).toContainText('AI hlasový bot, 100 minut hovorů měsíčně, paušál Malý')
   await expect(podklad.locator('ol')).not.toContainText(/hlasový bot|Chytré budovy/)
-  await page.getByLabel('Velikost obce').selectOption('3')
+  await page.getByRole('radio', { name: 'nad 10 000 obyvatel' }).check()
   await expect(vysledek).toContainText('Cenu pošleme v nabídce')
   await expect(page.getByText('Tyto služby ještě neběží a zatím je nejde objednat').first()).toBeVisible()
 })
@@ -111,8 +124,10 @@ test('úvodní pás podstránky nemá surový markdown ani HTML', async ({ page 
 test('připravované doplňky jdou do poptávky, ne do ceny, a nastavení je v odkazu', async ({ page }) => {
   await page.goto('/cenik')
   const vysledek = page.locator('[aria-live="polite"]').filter({ hasText: 'Orientačně od' })
-  await page.getByLabel('Úroveň webu').selectOption('advance')
+  await page.getByRole('radio', { name: /^Advance/ }).check()
   await page.getByText('Zajímají nás i služby, které připravujete').click()
+  // AI asistent bude v Advance v ceně, jako doplněk ho nejde vybrat podruhé.
+  await expect(page.getByRole('checkbox', { name: /AI asistent i pro Základ/ })).toBeDisabled()
   await page.getByLabel(/AI kontrola osobních údajů před vyvěšením/).check()
   // Advance do 500 obyvatel 1 490 Kč, doplněk zatím neběží a cenu nemění.
   await expect(vysledek).toContainText('1 490')
@@ -176,6 +191,47 @@ test('vývěska na úvodu snímá dokumenty podle dne', async ({ page }) => {
   await expect(visi.filter({ hasText: 'Návrh rozpočtu' })).toBeVisible()
   await den.fill('30')
   await expect(visi).toHaveCount(0)
+})
+
+test('úvod ukazuje tři nejčastější úkoly se skutečnými obrazovkami', async ({ page }) => {
+  await page.goto('/')
+  const varovat = page.getByRole('button', { name: 'Varovat občany' })
+  await expect(page.getByRole('button', { name: 'Vyvěsit dokument' })).toHaveAttribute('aria-expanded', 'true')
+  await expect(varovat).toHaveAttribute('aria-expanded', 'false')
+  await varovat.click()
+  await expect(varovat).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.getByAltText(/^Administrace, krizová hlášení/)).toBeVisible()
+  await expect(page.getByAltText(/^Administrace, úřední deska/)).toBeHidden()
+})
+
+test('příručky jdou číst na webu i stáhnout v PDF', async ({ page, request }) => {
+  await page.goto('/prirucky')
+  for (const nazev of ['Příručka pro starostu', 'Příručka redaktora', 'Tahák k počítači']) await expect(page.getByRole('heading', { level: 2, name: nazev })).toBeVisible()
+  const pdf = await page.locator('main a[download]').evaluateAll((l) => l.map((a) => a.getAttribute('href') ?? ''))
+  expect(pdf).toHaveLength(3)
+  for (const p of pdf) expect((await request.get(p)).headers()['content-type'], p).toContain('application/pdf')
+
+  await page.locator('main').getByRole('link', { name: /Příručka redaktora/ }).first().click()
+  await expect(page).toHaveURL(/\/prirucky\/redaktor$/)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Příručka redaktora')
+  // Každý odkaz v obsahu vede na kapitolu.
+  const kotvy = await page.locator('nav[aria-label="Obsah příručky"] a').evaluateAll((l) => l.map((a) => (a.getAttribute('href') ?? '').slice(1)))
+  expect(kotvy.length).toBeGreaterThan(20)
+  for (const k of new Set(kotvy)) await expect(page.locator(`#${k}`)).toHaveCount(1)
+})
+
+test('každá úroveň ukazuje svoje obrazovky', async ({ page }) => {
+  const videne = new Set<string>()
+  for (const uroven of ['zaklad', 'pokrocily', 'advance']) {
+    await page.goto(`/urovne/${uroven}`)
+    const snimky = await page.locator('.obrazovky img').evaluateAll((l) => l.map((i) => decodeURIComponent((i as HTMLImageElement).src)))
+    expect(snimky.length, uroven).toBeGreaterThan(1)
+    for (const s of snimky) {
+      const soubor = /produkt\/([\w-]+)\.webp/.exec(s)?.[1] ?? ''
+      expect(videne.has(soubor), soubor).toBe(false)
+      videne.add(soubor)
+    }
+  }
 })
 
 test('z kalkulačky jde vytisknout podklad pro radu a zkopírovat poptávka', async ({ page, context }) => {

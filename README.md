@@ -28,7 +28,8 @@ Web vznikl v monorepu `mlnamata/codecom` (`apps/prezentace`) a 4. 11. 2026 se p�
 2. Šablony `/ukazky` a detail `/ukazky/<klic>`: přepínač 3 palet, odkaz do živé ukázky.
 3. Úrovně `/urovne` a `/urovne/<zaklad|pokrocily|advance>`: matice funkcí, role, bloky a odkaz do ukázky administrace dané úrovně.
 4. Ceník `/cenik`: kalkulačka, ze které jde vytisknout podklad pro radu (A4 s návrhem usnesení) nebo zkopírovat text poptávky.
-5. Ke stažení, Kontakt.
+5. Příručky `/prirucky`: pro starostu, pro redaktora s obrazovkami administrace a tahák na jednu stránku, každá i v PDF.
+6. Ke stažení, Kontakt.
 
 ## Kontroly
 
@@ -75,9 +76,10 @@ pnpm odkazy
 | Příkaz | Co vyrobí |
 | --- | --- |
 | `pnpm logo` | `brand/svg/*.svg`, porovnání s PNG, favicony |
-| `pnpm pdf` | 5 PDF v `public/ke-stazeni` a `src/data/ke-stazeni.json` |
+| `pnpm pdf` | 5 dokumentů a 3 příručky v `public/ke-stazeni`, `src/data/ke-stazeni.json` a `src/data/prirucky.json` |
+| `pnpm manualy` | grafický manuál, leták, obchodní příručka a správa webu v `docs/prirucky` |
 | `pnpm obsah` | `docs/tvrzeni-prezentace.md`, kontrola textů, výpis `[DOPLNIT]` |
 
 ## Nasazení
 
-Vercel: projekt s Root Directory = kořen repozitáře, framework Next.js, region `fra1` (`vercel.json`). Produkční adresa je https://codekomweb.vercel.app, ukázka obce https://codekom.vercel.app (obojí v `.env.production`, proměnné nastavené ve Vercelu mají přednost). Před ostrým spuštěním doplňte `NEXT_PUBLIC_SITE_URL` (doména [DOPLNIT]), `NEXT_PUBLIC_DEMO_URL` a `NEXT_PUBLIC_APP_DEMO_URL` a spusťte `node scripts/kontrola-doplnit.mjs --prisne`, který skončí chybou, dokud zbývá nějaké `[DOPLNIT]`.
+Vercel: projekt s Root Directory = kořen repozitáře, framework Next.js, region `fra1` (`vercel.json`). Adresu webu bere `src/lib/web.ts` z `NEXT_PUBLIC_SITE_URL`, když chybí, z `VERCEL_PROJECT_PRODUCTION_URL` (doplňuje Vercel) a nakonec https://codekomweb.vercel.app. Ukázka obce https://codekom.vercel.app je v `.env.production`, proměnné nastavené ve Vercelu mají přednost. Kontakty jsou v proměnných `FIRMA_*`, postup je v `docs/prirucky/sprava-webu.md`. Před ostrým spuštěním nastavte vlastní doménu v `NEXT_PUBLIC_SITE_URL`, případně `NEXT_PUBLIC_APP_DEMO_URL`, a spusťte `node scripts/kontrola-doplnit.mjs --prisne`, který skončí chybou, dokud zbývá nějaké `[DOPLNIT]`.

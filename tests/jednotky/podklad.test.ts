@@ -27,6 +27,13 @@ describe('podklad pro radu', () => {
     expect(textPoptavky(vychozi, 'Lhota', '')).not.toContain('připravované')
   })
 
+  it('AI asistenta u Advance nenabízí podruhé', () => {
+    const zaklad = sestavPodklad({ ...vychozi, doplnky: ['ai-asistent'] })
+    expect([zaklad.mesicneCelkem, zaklad.zajem.length]).toEqual([590, 1])
+    const advance = sestavPodklad({ ...vychozi, uroven: 'advance', doplnky: ['ai-asistent'] })
+    expect([advance.mesicneCelkem, advance.zajem.length]).toEqual([1490, 0])
+  })
+
   it('nad 10 000 obyvatel neuvádí součty', () => {
     const p = sestavPodklad({ ...vychozi, velikost: 3 })
     expect(p.mesicneCelkem).toBeNull()

@@ -5,8 +5,8 @@ import { PrepinacPalet } from '@/komponenty/PrepinacPalet'
 import { VyzvaSekce } from '@/komponenty/VyzvaSekce'
 import { odkazAplikace, odkazDema } from '@/lib/demo'
 import { najdiSablonu, sablonyGalerie } from '@/lib/sablony'
+import { velkymPismenem } from '@/lib/text'
 
-const velkymPismenem = (t: string) => t.charAt(0).toLocaleUpperCase('cs-CZ') + t.slice(1)
 
 /** Popis pro vyhledávače do 160 znaků, zkrácený na celé slovo. */
 function zkratPopis(t: string): string {

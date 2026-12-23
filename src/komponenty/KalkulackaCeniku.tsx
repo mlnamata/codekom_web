@@ -1,6 +1,9 @@
 'use client'
 import { useEffect, useState, type ChangeEvent } from 'react'
 import {
+  CENA_BUDOVY,
+  CENA_URADU,
+  CENY_WEBU,
   HODINOVKA_EXPERTA,
   MESICNI_DOPLNKY,
   STITEK_CENY,
@@ -11,9 +14,15 @@ import {
 } from '@/lib/cenik'
 import { PodkladProRadu } from '@/komponenty/PodkladProRadu'
 import { odkazMailto } from '@/lib/firma'
-import { NAZVY_UROVNI, sestavPodklad, textPoptavky, type Nastaveni } from '@/lib/podklad'
+import { NAZVY_UROVNI, jeDoplnekNavic, sestavPodklad, textPoptavky, type Nastaveni } from '@/lib/podklad'
 
 const UROVNE = (Object.keys(NAZVY_UROVNI) as KlicUrovne[]).map((klic) => ({ klic, nazev: NAZVY_UROVNI[klic] }))
+
+const POPIS_UROVNE: Record<KlicUrovne, string> = {
+  zaklad: 'Píšete obsah do hotové šablony',
+  pokrocily: 'Skládáte stránky z bloků, víc lidí a schvalování',
+  advance: 'Upravujete skoro vše včetně vzhledu a rozvržení',
+}
 
 const poleInput = 'mt-1.5 block min-h-12 w-full rounded-xl border-2 border-[#8792a1] bg-white px-3 text-[18px] text-text focus:border-akcent-tmavy'
 
@@ -53,11 +62,11 @@ function doAdresy(n: Nastaveni): string {
 export function KalkulackaCeniku({ email, kontakt }: { email: string | null; kontakt: string }) {
   const [n, setN] = useState<Nastaveni>(VYCHOZI)
   const [nacteno, setNacteno] = useState(false)
-  const [otevrene, setOtevrene] = useState(false)
   const [zprava, setZprava] = useState('')
   /** Název obce je jen v paměti stránky: nejde do adresy ani na server. */
   const [obec, setObec] = useState('')
   const [odkaz, setOdkaz] = useState('')
+  const [otevreno, setOtevreno] = useState(false)
   const zmen = (cast: Partial<Nastaveni>) => setN((stare) => ({ ...stare, ...cast }))
 
   // Po načtení převezme nastavení z odkazu, pak ho při každé změně zapisuje zpět do adresy.
@@ -67,7 +76,7 @@ export function KalkulackaCeniku({ email, kontakt }: { email: string | null; kon
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setN(zOdkazu)
     // Odkaz s připravovanými službami je má ukázat rozbalené.
-    if (zOdkazu.budovy || zOdkazu.sekundy || zOdkazu.doplnky.length) setOtevrene(true)
+    if (zOdkazu.budovy || zOdkazu.sekundy || zOdkazu.doplnky.length) setOtevreno(true)
     setNacteno(true)
   }, [])
   useEffect(() => {
@@ -111,44 +120,43 @@ export function KalkulackaCeniku({ email, kontakt }: { email: string | null; kon
     <div className="mt-8">
       <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
         {/* Dokud se kalkulačka nenačte, jsou pole neaktivní: změna před načtením by se ztratila a cena by neodpovídala výběru. */}
-        <fieldset disabled={!nacteno} aria-busy={!nacteno} className="m-0 grid min-w-0 content-start gap-5 border-0 p-0 lg:col-span-7">
-          <label className="block font-bold text-text">
-            Velikost obce
-            <select className={poleInput} value={n.velikost} onChange={(e) => zmen({ velikost: Number(e.target.value) })}>
+        <fieldset disabled={!nacteno} aria-busy={!nacteno} className="m-0 grid min-w-0 content-start gap-9 border-0 p-0 lg:col-span-7">
+          <fieldset className="volby">
+            <legend>Kolik má obec obyvatel</legend>
+            <div className="volby-velikost">
               {VELIKOSTI_KALKULACKY.map((v, i) => (
-                <option key={v.klic} value={i}>
-                  {v.nazev}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <label className="block font-bold text-text">
-            Úroveň webu
-            <select className={poleInput} value={n.uroven} onChange={(e) => zmen({ uroven: e.target.value as KlicUrovne })}>
-              {UROVNE.map((u) => (
-                <option key={u.klic} value={u.klic}>
-                  {u.nazev}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <fieldset>
-            <legend className="font-bold text-text">Digitální úřad</legend>
-            <div className="mt-2 flex gap-6">
-              {(
-                [
-                  [false, 'Ne'],
-                  [true, 'Ano'],
-                ] as const
-              ).map(([h, t]) => (
-                <label key={t} className="inline-flex min-h-11 cursor-pointer items-center gap-2.5">
-                  <input type="radio" name="urad" className="size-5 accent-smalt" checked={n.urad === h} onChange={() => zmen({ urad: h })} />
-                  <span className="text-[16px]">{t}</span>
+                <label key={v.klic} className="volba">
+                  <input type="radio" name="velikost" checked={n.velikost === i} onChange={() => zmen({ velikost: i })} />
+                  <span>{v.nazev}</span>
                 </label>
               ))}
             </div>
+          </fieldset>
+
+          <fieldset className="volby">
+            <legend>Úroveň editoru</legend>
+            {UROVNE.map((u) => (
+              <label key={u.klic} className="volba">
+                <input type="radio" name="uroven" checked={n.uroven === u.klic} onChange={() => zmen({ uroven: u.klic })} />
+                <span>
+                  <strong>{u.nazev}</strong>
+                  <span className="volba-popis">{POPIS_UROVNE[u.klic]}</span>
+                </span>
+                <span className="volba-cena">{naMiru ? 'v nabídce' : `od ${kc(CENY_WEBU[u.klic][n.velikost]!)}`}</span>
+              </label>
+            ))}
+          </fieldset>
+
+          <fieldset className="volby">
+            <legend>Modul navíc</legend>
+            <label className="volba">
+              <input type="checkbox" checked={n.urad} onChange={(e) => zmen({ urad: e.target.checked })} />
+              <span>
+                <strong>Digitální úřad</strong>
+                <span className="volba-popis">Poplatky, rezervace, hlášení závad a podání</span>
+              </span>
+              <span className="volba-cena">{naMiru ? 'v nabídce' : `od ${kc(CENA_URADU[n.velikost]!)}`}</span>
+            </label>
           </fieldset>
 
           <label className="block font-bold text-text">
@@ -157,55 +165,64 @@ export function KalkulackaCeniku({ email, kontakt }: { email: string | null; kon
             <input type="number" min={0} max={500} inputMode="numeric" className={poleInput} value={n.hodiny} onChange={cislo(500, 'hodiny')} />
           </label>
 
-          <details className="border-t border-linka pt-3" open={otevrene} onToggle={(e) => setOtevrene(e.currentTarget.open)}>
-            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 font-bold text-akcent-tmavy [&::-webkit-details-marker]:hidden">
-              Zajímají nás i služby, které připravujete{podklad.zajem.length ? ` (${podklad.zajem.length})` : ''}
-              <span aria-hidden="true" className="text-[26px] leading-none">
-                {otevrene ? '−' : '+'}
+          <details className="volby volby-dalsi" open={otevreno} onToggle={(e) => setOtevreno(e.currentTarget.open)}>
+            <summary>
+              <span>
+                Zajímají nás i služby, které připravujete
+                <span className="volba-popis">{podklad.zajem.length ? `Vybráno: ${podklad.zajem.length}, v ceně nejsou` : 'Ještě neběží, do ceny je nepočítáme'}</span>
               </span>
             </summary>
-            <p className="mt-1 text-[16px] text-sediva">Ještě neběží, proto je nepočítáme do ceny. V poptávce budou zvlášť s předběžnou cenou.</p>
-            <div className="mt-4 grid gap-5">
-          <label className="block font-bold text-text">
-            Počet budov pro modul Chytré budovy
-            <input type="number" min={0} max={50} inputMode="numeric" className={poleInput} value={n.budovy} onChange={cislo(50, 'budovy')} />
-          </label>
-
-          <label className="block font-bold text-text">
-            Minuty hovorů AI hlasového bota za měsíc
-            <input
-              type="number"
-              min={0}
-              max={100000}
-              inputMode="numeric"
-              className={poleInput}
-              value={Math.round(n.sekundy / 60)}
-              onChange={(e) => zmen({ sekundy: omez(Number(e.target.value), 100000) * 60 })}
-            />
-          </label>
-
-          <fieldset>
-            <legend className="font-bold text-text">Digitální doplňky</legend>
-            <ul className="mt-2 grid gap-1 sm:grid-cols-2">
-              {MESICNI_DOPLNKY.map((d) => (
-                <li key={d.klic}>
-                  <label className="flex min-h-11 cursor-pointer items-start gap-2.5 py-1.5">
-                    <input
-                      type="checkbox"
-                      className="mt-0.5 size-5 shrink-0 accent-smalt"
-                      checked={n.doplnky.includes(d.klic)}
-                      onChange={(e) =>
-                        zmen({ doplnky: e.target.checked ? [...n.doplnky, d.klic] : n.doplnky.filter((k) => k !== d.klic) })
-                      }
-                    />
-                    <span className="text-[15px] leading-snug">
-                      {d.nazev} <span className="whitespace-nowrap text-sediva">od {kc(d.cenaOd)}</span>
-                    </span>
+            <div className="grid gap-5 pt-2">
+              <p className="text-[16px] text-sediva">V poptávce budou zvlášť s předběžnou cenou.</p>
+              <div className="volba">
+                <input type="checkbox" id="budovy-ano" checked={n.budovy > 0} onChange={(e) => zmen({ budovy: e.target.checked ? 1 : 0 })} />
+                <label htmlFor="budovy-ano">
+                  <strong>Chytré budovy</strong>
+                  <span className="volba-popis">Topení, zámky a čidla v obecních budovách</span>
+                </label>
+                <span className="volba-cena">od {kc(CENA_BUDOVY)} za budovu</span>
+                {n.budovy > 0 ? (
+                  <label className="volba-pocet">
+                    Počet budov
+                    <input type="number" min={1} max={50} inputMode="numeric" className={poleInput} value={n.budovy} onChange={cislo(50, 'budovy')} />
                   </label>
-                </li>
-              ))}
-            </ul>
-          </fieldset>
+                ) : null}
+              </div>
+              <label className="block font-bold text-text">
+                Minuty hovorů AI hlasového bota za měsíc
+                <span className="block text-[16px] font-normal text-sediva">Účtuje se po sekundách, počítáme nejlevnější variantu.</span>
+                <input
+                  type="number"
+                  min={0}
+                  max={100000}
+                  inputMode="numeric"
+                  className={poleInput}
+                  value={Math.round(n.sekundy / 60)}
+                  onChange={(e) => zmen({ sekundy: omez(Number(e.target.value), 100000) * 60 })}
+                />
+              </label>
+              <fieldset>
+                <legend className="font-bold text-text">Digitální doplňky</legend>
+                <ul className="mt-1">
+                  {MESICNI_DOPLNKY.map((d) => {
+                    const vCene = !jeDoplnekNavic(d.klic, n.uroven)
+                    return (
+                      <li key={d.klic}>
+                        <label className="volba volba-mala">
+                          <input
+                            type="checkbox"
+                            checked={vCene || n.doplnky.includes(d.klic)}
+                            disabled={vCene}
+                            onChange={(e) => zmen({ doplnky: e.target.checked ? [...n.doplnky, d.klic] : n.doplnky.filter((x) => x !== d.klic) })}
+                          />
+                          <span>{d.nazev}</span>
+                          <span className="volba-cena">{vCene ? 'bude v ceně úrovně' : `od ${kc(d.cenaOd)}`}</span>
+                        </label>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </fieldset>
             </div>
           </details>
         </fieldset>
@@ -223,7 +240,7 @@ export function KalkulackaCeniku({ email, kontakt }: { email: string | null; kon
             {naMiru ? (
               <>
                 <p className="text-[28px] font-extrabold leading-tight">Cenu pošleme v nabídce</p>
-                <p className="mt-1">pro obce nad 10 000 obyvatel</p>
+                <p className="mt-1">pro obce nad 10&nbsp;000 obyvatel</p>
               </>
             ) : (
               <>

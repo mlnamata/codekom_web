@@ -2,12 +2,13 @@
 
 | Úkol | Oblast souborů | Stav | Poznámka |
 | --- | --- | --- | --- |
-| Hloubkový test, design, chybové stránky, příručky a manuály (23. 12. 2026) | src/, obsah/prezentace, public/produkt, public/ke-stazeni, scripts/pdf.mjs, docs/ | rozpracováno | hotovo: stránka 404 se značkou konce obce a rozcestníkem, oznámení o chybě, adresa webu podle Vercelu, patička, hlavička na 320 px. Následuje: snímky produktu, ceník, výběr šablon, příručky |
 | Důkladný audit webu, opravy a vylepšení (9. 11. 2026) | src/, obsah/prezentace, docs/audit-2026-11.md, tests/ | rozpracováno | nálezy a návrhy v docs/audit-2026-11.md |
 | Připravenost k prodeji: kontroly, průchod všech stránek, ceník vs kalkulačka vs PDF, cesta ke kontaktu, právní stránky, SEO, `docs/pripravenost-k-prodeji.md` | src/, obsah/prezentace, public/ke-stazeni, docs/pripravenost-k-prodeji.md | hotovo | fork session prodej 9. 11.; navazuje na audit výše, nepřepisuje jeho práci |
 | Nasazení na codekomweb.vercel.app | nastavení Vercelu | čeká na zakladatele | projekt `codekom-web` je napojený a nasazuje se, doména je přidaná, ale není k ní připojené nasazení (adresa vrací 404), viz `docs/pripravenost-k-prodeji.md` |
 
 ## Hotovo
+
+- Hloubkový test, design, chybové stránky a příručky (23. 12. 2026): nálezy a opravy jsou v `docs/audit-2026-12.md`. Nové jsou stránka 404 „konec obce“, oznámení o chybě, skutečné obrazovky produktu na úvodu, u úrovní a v Co umíme, zjednodušená kalkulačka, výběr šablon podle zaměření, příručky na webu (`/prirucky`) i v PDF, obrázek pro sdílení jako cedule. Interní příručky, grafický manuál a leták jsou v `docs/prirucky` (`pnpm manualy`). Zbývá: snímek šablony Altair má v horní liště [TELEFON] a [E-MAIL], oprava patří do codecom.
 
 - Skutečné snímky a společné ceny (22. 12. 2026): zakladatel vybral modrý vzhled z main, zelený návrh zůstal ve větvi `claude/vigilant-bell-zvkhrx`. Na úvodu a u úrovní jsou snímky z běžící ukázky obce (`public/produkt`). Ceny webu, modulů, nasazení a hodinovka se berou z `@codekom/cenik`, který spravuje codecom. `pnpm lint` ohlásí, když se sdílené soubory ručně změní.
 
@@ -50,3 +51,4 @@
 - Údaje o firmě na jednom místě (9. 11. 2026): `src/lib/firma.ts` dosadí proměnné FIRMA_ICO, FIRMA_SIDLO, FIRMA_ADRESA, FIRMA_EMAIL, FIRMA_TELEFON, FIRMA_DOBA, FIRMA_DATOVA_SCHRANKA a FIRMA_HOLDING místo odpovídajících [DOPLNIT: …] v celém obsahu, v patičce i v odkazu mailto. Adresa webu se bere z NEXT_PUBLIC_SITE_URL, když je https. Vzor v `.env.example`, test `tests/jednotky/firma.test.ts`. Ověřeno sestavením s ukázkovými údaji. Typecheck, lint, 37 testů, build a testy v prohlížeči prošly.
 - Kalkulačka před načtením (10. 11. 2026): změna výběru před dokončením načtení JavaScriptu se ztratila a cena neodpovídala zvolené úrovni (e2e testy kalkulačky na main padaly). Pole jsou teď neaktivní, dokud se kalkulačka nenačte (`fieldset disabled`). Typecheck, lint, 37 testů, build a 46 testů v prohlížeči (dvakrát po sobě) prošly.
 - Hotové a připravované služby (23. 12. 2026): služby, které neběží, mají na úvodu, v ceníku, v úrovních a v Co umíme stav „připravujeme“, kalkulačka je nepočítá do ceny ani do návrhu usnesení (`PRIPRAVUJEME` v src/lib/cenik.ts). Kontakt bez vyplněného telefonu a e-mailu už nevyzývá k volání. Nové snímky aplikace, přegenerovaná PDF. Typecheck, lint, 52 testů, build, 40 e2e a 22 axe testů prošly.
+- Sloučení nového vzhledu s pravidlem o připravovaných službách (23. 12. 2026): nová kalkulačka, srovnávací tabulky, příručky a Kontakt zůstaly, připravované služby jsou ale mimo cenu, podklad i usnesení. Příručky u postupů uvádějí, co je zatím jen v ukázce nebo se připravuje, třetí příklad v obchodní příručce je bez Chytrých budov (od 5 790 Kč měsíčně). PDF jsou vygenerovaná znovu. Ověřeno: 62 jednotkových testů, e2e 24 + 24, axe 26 stránek.

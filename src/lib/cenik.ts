@@ -160,6 +160,8 @@ export const kcSekunda = (n: number) => `${n.toLocaleString('cs-CZ', { minimumFr
 export const cislo = (n: number) => n.toLocaleString('cs-CZ').replace(/\s/g, String.fromCharCode(160))
 
 const NBSP = String.fromCharCode(160)
+/** Tisíce v textu s pevnou mezerou, aby se „10 000“ nerozdělilo na konci řádku. */
+export const pevneTisice = (text: string) => text.replace(/(\d) (?=\d{3}(?!\d))/g, `$1${NBSP}`)
 export const kc = (n: number) => `${n.toLocaleString('cs-CZ').replace(/\s/g, NBSP)}${NBSP}Kč`
 
 export const DOPLNKOVE_SLUZBY = [

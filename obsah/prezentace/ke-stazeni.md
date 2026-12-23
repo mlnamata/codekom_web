@@ -18,6 +18,10 @@ Podklady, které můžete přeposlat radě nebo zastupitelstvu. Text obchodních
 - **Vzor usnesení.** Text níže. Vzor, před podpisem ke kontrole.
 - **Kontrolní seznam přechodu.** Co obec připraví, viz [Přechod na CodeKom](/prechod).
 
+## Příručky
+
+Postup pro starostu od výběru ke spuštění, příručka redaktora s obrazovkami a tahák k počítači na jednu stránku. Přečtete je na webu nebo stáhnete v PDF na stránce [Příručky](/prirucky).
+
 ## Vzor usnesení
 
 Vzor, před podpisem ke kontrole.

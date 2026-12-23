@@ -2,17 +2,19 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { JsonLd } from '@/komponenty/JsonLd'
+import { KartyUrovni } from '@/komponenty/KartyUrovni'
 import { Karusel } from '@/komponenty/Karusel'
 import { Markdown } from '@/komponenty/Markdown'
+import { velkymPismenem } from '@/lib/text'
+import { Praxe } from '@/komponenty/Praxe'
 import { Snimek } from '@/komponenty/Snimek'
 import { Vyveska } from '@/komponenty/Vyveska'
 import { VyzvaSekce } from '@/komponenty/VyzvaSekce'
 import { CENA_BUDOVY, CENA_URADU, CENY_WEBU, DIGITALNI_DOPLNKY, STITEK_CENY, kc } from '@/lib/cenik'
-import { odkazAplikace, odkazDema } from '@/lib/demo'
+import { odkazAdministrace, odkazAplikace, odkazDema } from '@/lib/demo'
 import { naHtml, nactiStranku } from '@/lib/obsah'
 import { sablonyGalerie } from '@/lib/sablony'
 import { organizaceJsonLd } from '@/lib/seo'
-import { UROVNE } from '@/lib/urovne'
 
 const uvod = nactiStranku('uvod')
 
@@ -62,6 +64,7 @@ export default function Uvod() {
   const sablony = sablonyGalerie()
   const demo = odkazDema('naves', 0)
   const aplikace = odkazAplikace()
+  const administrace = odkazAdministrace('zaklad')
 
   return (
     <>
@@ -118,7 +121,7 @@ export default function Uvod() {
                 <Link href={`/ukazky/${s.klic}`} className="group block no-underline">
                   <Snimek src={s.palety[0]!.snimek} alt={`Úvodní stránka šablony ${s.nazev} pro obec Javoří Lhota, paleta ${s.palety[0]!.nazev}.`} sizes="(min-width: 1080px) 500px, (min-width: 640px) 50vw, 85vw" />
                   <span className="mt-3 block text-[22px] font-extrabold group-hover:underline">{s.nazev}</span>
-                  <span className="block text-sediva">{s.proKoho}</span>
+                  <span className="block text-sediva">{velkymPismenem(s.proKoho)}</span>
                 </Link>
               </li>
             ))}
@@ -126,39 +129,20 @@ export default function Uvod() {
         </div>
       </section>
 
-      <section aria-labelledby="produkt" className="obal pt-16 md:pt-24">
-        <h2 id="produkt">Co uvidí občan a co úřad</h2>
-        <p className="mt-3 max-w-[38em]">Snímky z běžící ukázky smyšlené obce Javoří Lhota.</p>
-        <div className="mt-8 grid gap-x-10 gap-y-10 md:grid-cols-[1fr_260px]">
-          <div className="grid content-start gap-10">
-            <figure className="m-0">
-              <Image src="/produkt/administrace.webp" alt="Přehled administrace obce: platné krizové hlášení, seznam věcí k vyřízení a počty dokumentů, závad a rezervací." width={1600} height={1075} sizes="(min-width: 1080px) 720px, 100vw" className="h-auto w-full rounded-lg border border-linka" />
-              <figcaption className="mt-3 max-w-[38em]">
-                <strong>Úřad</strong> po přihlášení vidí, co čeká: nahlášené závady, žádosti o sál a dokumenty, kterým končí vyvěšení.
-              </figcaption>
-            </figure>
-            <figure className="m-0">
-              <Image src="/produkt/uredni-deska.webp" alt="Úřední deska obce: filtr podle kategorie a tabulka vyvěšených dokumentů s číslem jednacím, dnem vyvěšení a sejmutí." width={1600} height={1075} sizes="(min-width: 1080px) 720px, 100vw" className="h-auto w-full rounded-lg border border-linka" />
-              <figcaption className="mt-3 max-w-[38em]">
-                <strong>Občan na webu</strong> najde na desce dokument podle kategorie nebo čísla jednacího.
-              </figcaption>
-            </figure>
-          </div>
-          <div className="grid max-w-[260px] content-start gap-10">
-            <figure className="m-0">
-              <Image src="/produkt/aplikace-prehled.webp" alt="Aplikace na telefonu: nahoře krizové hlášení o vodě, pod ním poplatky k úhradě a články obce." width={640} height={1312} sizes="260px" className="h-auto w-full rounded-lg border border-linka" />
-              <figcaption className="mt-3">
-                <strong>V aplikaci</strong> je nejzávažnější hlášení vždy nahoře.
-              </figcaption>
-            </figure>
-            <figure className="m-0">
-              <Image src="/produkt/aplikace-nahlasit.webp" alt="Aplikace na telefonu: formulář pro nahlášení závady." width={640} height={1312} sizes="260px" className="h-auto w-full rounded-lg border border-linka" />
-              <figcaption className="mt-3">
-                <strong>Závadu</strong> nahlásí přímo z místa.
-              </figcaption>
-            </figure>
-          </div>
-        </div>
+      <section aria-labelledby="praxe" className="obal pt-16 md:pt-24">
+        <h2 id="praxe">Tři věci, které budete dělat nejčastěji</h2>
+        <p className="mt-3 max-w-[38em]">Snímky jsou z běžící ukázky smyšlené obce Javoří Lhota. Administraci si můžete proklikat bez přihlášení.</p>
+        <Praxe />
+        {administrace ? (
+          <p className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+            <a href={administrace} className="tlacitko-obrys" rel="noopener noreferrer">
+              Vyzkoušet administraci
+            </a>
+            <Link href="/prirucky/redaktor" className="odkaz font-bold text-akcent-tmavy">
+              Přečíst příručku redaktora
+            </Link>
+          </p>
+        ) : null}
       </section>
 
       <section aria-labelledby="moduly" className="mt-16 bg-plocha py-16 md:mt-24 md:py-24">
@@ -204,23 +188,9 @@ export default function Uvod() {
       <section aria-labelledby="urovne" className="obal pt-16 md:pt-24">
         <h2 id="urovne">Kolik času na web máte?</h2>
         <p className="mt-3 max-w-[38em]">Podle toho zvolíte úroveň editoru. Přístupnost ani povinné části webu nejde rozbít v žádné z nich a na vyšší úroveň přejdete kdykoli.</p>
-        <ul className="mt-8 grid gap-5 md:grid-cols-3">
-          {UROVNE.map((u) => (
-            <li key={u.klic} className="karta flex flex-col p-6">
-              <h3 className="text-[26px]">{u.nazev}</h3>
-              <p className="mt-1 font-bold">{u.proKoho}</p>
-              <p className="mt-3 flex-1">{u.popis}</p>
-              <p className="mt-5">
-                <span className="text-[26px] font-extrabold text-noc">od {kc(u.ceny[0])}</span>
-                <span className="block text-[16px] text-sediva">měsíčně, {u.uzivatele.toLocaleLowerCase('cs-CZ')}</span>
-              </p>
-              <Link href={`/urovne/${u.klic}`} className="odkaz mt-2 font-bold text-akcent-tmavy">
-                Co umí úroveň {u.nazev}
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <p className="stitek mt-4">Ceny bez DPH, obec do 500 obyvatel. {STITEK_CENY}</p>
+        <div className="mt-8">
+          <KartyUrovni />
+        </div>
       </section>
 
       <section aria-labelledby="spoluprace" className="obal pt-16 md:pt-24">

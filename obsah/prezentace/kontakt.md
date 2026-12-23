@@ -16,12 +16,17 @@ Zavolejte nebo napište, jak se vaše obec jmenuje a co se vám na dnešním web
 
 <a href="mailto:[DOPLNIT: e-mail]?subject=Dotaz%20na%20web%20CodeKom%20pro%20obec">Napište nám</a>
 
-## Co do zprávy napsat
+## Vzor zprávy
 
-- Jak se obec jmenuje a kolik má obyvatel.
-- Co dnes používáte na web, úřední desku a hlášení občanům.
-- Co byste chtěli změnit.
-- Jestli máte zájem o digitální úřad nebo o chytré budovy.
+Dobrý den,
+
+jsme obec [název obce] a máme [počet] obyvatel.
+
+Na web, úřední desku a hlášení občanům dnes používáme [co používáte]. Chtěli bychom změnit [co vám nevyhovuje]. Zajímá nás i [digitální úřad, chytré budovy].
+
+Pošlete nám prosím nabídku, kterou předložíme radě.
+
+[jméno, funkce a telefon]
 
 ## Fakturační údaje
 

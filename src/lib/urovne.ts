@@ -13,7 +13,9 @@ export interface Uroven {
   uzivatele: string
   ceny: [number, number, number]
   coUdelate: string[]
-  obrazovky: { nazev: string; popis: string }[]
+  obrazovky: { nazev: string; popis: string; snimek?: string }[]
+  /** Pořadí obrazovky, která úroveň nejlépe vystihuje (snímek na kartě). */
+  hlavni: number
   podpora: string
 }
 
@@ -28,8 +30,8 @@ export const UROVNE: Uroven[] = [
     uzivatele: '3 uživatelé',
     ceny: CENY_WEBU.zaklad,
     coUdelate: [
-      'Napíšete článek, akci nebo hlášení a zobrazí se na webu i v aplikaci.',
-      'Vyvěsíte dokument na úřední desku. Datum sejmutí se dopočítá a záznam o vyvěšení se uloží.',
+      'Napíšete zprávu a hned je na webu i v aplikaci.',
+      'Vyvěsíte dokument na úřední desku. Zadáte den sejmutí, záznam o vyvěšení se uloží sám.',
       'Naplánujete zveřejnění dopředu a obsah se po termínu sám skryje.',
       'Přejmenujete a přeskládáte položky hlavního menu.',
       'Zvolíte znak obce a jednu ze 3 barevných variant šablony.',
@@ -37,10 +39,11 @@ export const UROVNE: Uroven[] = [
       'Obnovíte starší verzi stránky až 30 dní zpátky.',
     ],
     obrazovky: [
-      { nazev: 'Přehled', popis: 'Co se brzy sejme z desky, blížící se zákonné lhůty a skóre přístupnosti webu.' },
-      { nazev: 'Editor článku', popis: 'Kontrola před zveřejněním zablokuje článek, dokud v něm je soukromé telefonní číslo.' },
-      { nazev: 'Úřední deska', popis: 'Vyvěšení s automatickým datem sejmutí, archiv a záznam o vyvěšení.' },
+      { nazev: 'Přehled', popis: 'Nové závady, žádosti o rezervaci a dokumenty, kterým do 7 dnů končí vyvěšení.', snimek: '/produkt/navod-prehled.webp' },
+      { nazev: 'Editor článku', popis: 'Nadpis, rubrika, úvod a text. Nic víc k aktualitě nepotřebujete.', snimek: '/produkt/navod-aktuality.webp' },
+      { nazev: 'Úřední deska', popis: 'Název, číslo jednací, den vyvěšení a sejmutí. Před vyvěšením potvrdíte, že v dokumentu nejsou osobní údaje.', snimek: '/produkt/navod-deska.webp' },
     ],
+    hlavni: 1,
     podpora: 'E-mail s odpovědí do 2 pracovních dnů, video kurz.',
   },
   {
@@ -63,10 +66,11 @@ export const UROVNE: Uroven[] = [
       'Připravujeme: AI navrhne zkrácení článku nebo verzi v prostém jazyce.',
     ],
     obrazovky: [
-      { nazev: 'Skladatel úvodní stránky', popis: 'Bloky jde přesouvat, skrývat a přidávat. Bloky z Advance jsou zamčené.' },
-      { nazev: 'Ke schválení', popis: 'Fronta příspěvků, které čekají na schválení, s možností vrátit s komentářem.' },
-      { nazev: 'Stránky a menu', popis: 'Strom stránek, pořadí a skrytí stránky z menu.' },
+      { nazev: 'Skladatel úvodní stránky', popis: 'Každý blok posunete nahoru a dolů, skryjete nebo přesunete do jiného sloupce.', snimek: '/produkt/navod-skladatel.webp' },
+      { nazev: 'Ke schválení', popis: 'Fronta příspěvků, které čekají na schválení, s možností vrátit s komentářem.', snimek: '/produkt/navod-schvalovani.webp' },
+      { nazev: 'Stránky a menu', popis: 'Název, pořadí a vnoření položek hlavního menu.', snimek: '/produkt/navod-menu-pokrocily.webp' },
     ],
+    hlavni: 0,
     podpora: 'E-mail a telefon s odpovědí do 1 pracovního dne, 1 hodina školení online.',
   },
   {
@@ -88,10 +92,11 @@ export const UROVNE: Uroven[] = [
       'Dáte podweb každé organizaci obce, bez omezení počtu.',
     ],
     obrazovky: [
-      { nazev: 'Vzhled', popis: 'Živý náhled podle barvy, písma, zaoblení a hustoty. Žlutá ze znaku neprojde kontrolou kontrastu a editor nabídne tmavší.' },
+      { nazev: 'Vzhled', popis: 'Barvy, písmo a zaoblení rohů s náhledem. U každé dvojice barev vidíte kontrast, slabá barva nejde zveřejnit.', snimek: '/produkt/navod-vzhled.webp' },
       { nazev: 'Rozvržení sekcí', popis: 'Počet sloupců v sekcích a náhled pro tři velikosti obrazovky.' },
-      { nazev: 'AI asistent (připravujeme)', popis: 'Které dokumenty asistent čte, jak se představí a co odpověděl.' },
+      { nazev: 'AI asistent (připravujeme)', popis: 'Zapnutí na webu, povinné představení a zkušební otázka s odpovědí a zdrojem.', snimek: '/produkt/navod-asistent.webp' },
     ],
+    hlavni: 0,
     podpora: 'Vlastní kontakt s odpovědí do 4 hodin, 2 hodiny školení na místě.',
   },
 ]

@@ -2,10 +2,12 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { JsonLd } from '@/komponenty/JsonLd'
 import { KalkulackaCeniku } from '@/komponenty/KalkulackaCeniku'
+import { Srovnani } from '@/komponenty/Srovnani'
 import { StrankaHero } from '@/komponenty/StrankaHero'
 import { VyzvaSekce } from '@/komponenty/VyzvaSekce'
 import {
   CENA_BUDOVY,
+  CENA_URADU,
   DIGITALNI_DOPLNKY,
   DOPLNKOVE_SLUZBY,
   HLASOVY_BOT,
@@ -14,20 +16,33 @@ import {
   TEXT_PRIPRAVUJEME,
   cislo,
   STITEK_CENY,
+  VELIKOSTI,
   kc,
+  pevneTisice,
 } from '@/lib/cenik'
 import { Markdown } from '@/komponenty/Markdown'
 import { casti, naHtml, nactiStranku } from '@/lib/obsah'
 import { udajFirmy } from '@/lib/firma'
 import { sluzbaJsonLd } from '@/lib/seo'
+import { UROVNE } from '@/lib/urovne'
 
 const stranka = nactiStranku('cenik')
 
 /** Části ceníku přímo z obsah/prezentace/cenik.md, aby tabulky a podmínky byly jen na jednom místě. */
 const CASTI = casti(stranka.telo).casti
 const cast = (nadpis: string) => CASTI.find((c) => c.nadpis === nadpis)?.telo ?? ''
-/** Text části do prvního nadpisu třetí úrovně. */
-const bezPodnadpisu = (md: string) => md.split(/^### /m)[0] ?? ''
+
+const od = (ceny: readonly number[]) => ceny.map((c) => `od ${kc(c)}`)
+/** Tabulka se skládá ze společného ceníku, stejné ceny počítá i kalkulačka. */
+const TABULKA_CEN = [
+  { nazev: 'Web obce podle úrovně editoru', radky: UROVNE.map((u) => ({ funkce: u.nazev, hodnoty: od(u.ceny) })) },
+  {
+    nazev: 'Modul navíc, připočítává se k ceně webu',
+    radky: [
+      { funkce: 'Digitální úřad', hodnoty: od(CENA_URADU) },
+    ],
+  },
+]
 
 export const metadata: Metadata = {
   title: stranka.title,
@@ -105,22 +120,25 @@ export default function Cenik() {
           <h2 id="nadpis-kalkulacka">Spočítejte cenu pro svou obec</h2>
           <p className="mt-3">Výsledek vytisknete jako podklad pro radu i s návrhem usnesení, nebo z něj uděláte text poptávky.</p>
         </div>
+        <noscript>
+          <p className="mt-6 rounded-lg bg-plocha p-5">Kalkulačka potřebuje zapnutý JavaScript. Všechny ceny jsou i v tabulce o kousek níž.</p>
+        </noscript>
         <KalkulackaCeniku email={email} kontakt={kontakt} />
       </section>
 
       <section id="ceny-podle-velikosti" aria-labelledby="nadpis-ceny-podle-velikosti" className="mt-20 scroll-mt-24">
         <h2 id="nadpis-ceny-podle-velikosti">Ceny podle velikosti obce</h2>
-        <p className="mt-3 max-w-[42em]">Modul Digitální úřad jde přikoupit ke kterékoli úrovni. Obcím nad 10 000 obyvatel cenu pošleme v nabídce.</p>
-        <div className="prosa mt-8 max-w-none">
-          <h3 id="web-podle-urovne">Web obce podle úrovně editoru</h3>
-          <Markdown html={naHtml(bezPodnadpisu(cast('Web obce podle úrovně editoru')).replace(/^Měsíčně bez DPH\..*$/m, ''), { nazev: 'Web obce podle úrovně editoru' })} />
-          <p>
-            Ve všech úrovních je úřední deska s archivem, povinně zveřejňované informace a aplikace pro občany. <Link href="/urovne">Porovnat funkce úrovní</Link>
-          </p>
-          <h3 id="moduly-navic">Moduly navíc</h3>
-          <Markdown html={naHtml(cast('Moduly navíc').replace(/^Měsíčně bez DPH, připočítává se k ceně webu\..*$/m, 'Připočítává se k ceně webu.'), { nazev: 'Moduly navíc' })} />
+        <p className="mt-3 max-w-[42em]">Modul Digitální úřad jde přikoupit ke kterékoli úrovni. Obcím nad 10&nbsp;000 obyvatel cenu pošleme v nabídce.</p>
+        <div className="mt-8">
+          <Srovnani popis="Měsíční ceny webu a modulu Digitální úřad podle velikosti obce" prvni="Měsíčně bez DPH" sloupce={VELIKOSTI.map((v) => pevneTisice(v.nazev))} skupiny={TABULKA_CEN} />
         </div>
-        <p className="stitek mt-2">Měsíčně bez DPH. {STITEK_CENY}</p>
+        <p className="mt-5 max-w-[42em]">
+          Ve všech úrovních je úřední deska s archivem, povinně zveřejňované informace a aplikace pro občany. <Link href="/urovne" className="font-semibold text-akcent-tmavy underline">Porovnat funkce úrovní</Link>
+        </p>
+        <div className="prosa mt-4">
+          <Markdown html={naHtml(cast('Moduly navíc').replace(/^(\||Měsíčně bez DPH).*$/gm, '').trim())} />
+        </div>
+        <p className="stitek mt-3">Měsíčně bez DPH. {STITEK_CENY}</p>
       </section>
 
       <section id="nasazeni" aria-labelledby="nadpis-nasazeni" className="mt-20 scroll-mt-24">

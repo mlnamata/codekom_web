@@ -9,15 +9,17 @@ import { KopirovatText } from '@/komponenty/KopirovatText'
 import { Markdown } from '@/komponenty/Markdown'
 import { PortalObceDashboard } from '@/komponenty/PortalObceDashboard'
 import { Sekce } from '@/komponenty/Sekce'
+import { SnimkyModulu } from '@/komponenty/SnimkyModulu'
 import { StrankaHero, type TlacitkoHero } from '@/komponenty/StrankaHero'
 import { VyzvaSekce } from '@/komponenty/VyzvaSekce'
 import soubory from '@/data/ke-stazeni.json'
 import { casti, naHtml, nactiStranku, vsechnyStranky } from '@/lib/obsah'
 import { faqJsonLd } from '@/lib/seo'
+import { velikostSouboru } from '@/lib/text'
 import { jenZnacka, proNavstevnika, zobrazitZnacky } from '@/lib/znacky'
 
 /** Stránky, které nemají vlastní rozvržení: text z obsah/prezentace beze změny. */
-const VLASTNI = new Set(['/', '/ukazky', '/cenik', '/katalog'])
+const VLASTNI = new Set(['/', '/ukazky', '/cenik', '/katalog', '/prirucky'])
 const stranky = () => vsechnyStranky().filter((s) => !VLASTNI.has(s.adresa) && /^\/[\w-]+$/.test(s.adresa))
 
 export const dynamicParams = false
@@ -101,7 +103,7 @@ const TLACITKA: Record<string, TlacitkoHero[]> = {
   ],
   prechod: [
     { href: '/kontakt', text: 'Domluvit přechod', primarni: true },
-    { href: '/ke-stazeni', text: 'Podklady pro radu' },
+    { href: '/prirucky/starosta', text: 'Příručka pro starostu' },
   ],
   dotace: [{ href: '/ke-stazeni', text: 'Podklady pro radu', primarni: true }],
   'bezpecnost-a-pravo': [{ href: '/ke-stazeni', text: 'Vzorové smlouvy ke stažení', primarni: true }],
@@ -160,7 +162,7 @@ function KeStazeni({ soubor }: { soubor: string }) {
                   {popis ? <div className="prosa mt-1 max-w-[62ch]" dangerouslySetInnerHTML={{ __html: naHtml(popis) }} /> : null}
                 </div>
                 <a href={`/ke-stazeni/${f.soubor}`} className="tlacitko-obrys" download>
-                  Stáhnout PDF, {f.velikostKb} kB<span className="sr-only">: {f.nazev}</span>
+                  Stáhnout PDF, {velikostSouboru(f.velikostKb)}<span className="sr-only">: {f.nazev}</span>
                 </a>
               </li>
             )
@@ -201,31 +203,27 @@ function KeStazeni({ soubor }: { soubor: string }) {
   )
 }
 
+/** Část stránky Kontakt, kterou vykresluje KontaktniUdaje. */
+const VZOR_ZPRAVY = 'Vzor zprávy'
+
 /** Podstránka z textu: nadpis v ceduli a pod ním části s nadpisem vlevo a textem vpravo. */
 function ObecnaStranka({ s }: { s: { soubor: string; telo: string; title: string } }) {
   const { uvod, casti: c } = casti(s.telo)
   const { nadpis, zbytek, doplnek } = rozeberUvod(uvod)
-  const sekce = c.filter((x) => zobrazitZnacky() || !jenZnacka(x.telo))
+  const sekce = c.filter((x) => x.nadpis !== VZOR_ZPRAVY).filter((x) => zobrazitZnacky() || !jenZnacka(x.telo))
 
   return (
     <div>
       <StrankaHero nadpis={nadpis} popis={s.soubor === 'kontakt' && !udajFirmy('telefon') && !udajFirmy('e-mail') ? 'Připravte si poptávku pro svou obec a podívejte se, co do ní napsat.' : perex(zbytek)} tlacitka={TLACITKA[s.soubor]} />
 
-      {s.soubor === 'kontakt' ? <KontaktniUdaje /> : <DoplnekUvodu md={doplnek} />}
-
-      {s.soubor === 'co-umime' ? (
-        <section aria-labelledby="navrh-portalu" className="mt-14">
-          <h2 id="navrh-portalu">Vyzkoušejte si portál obce</h2>
-          <p className="mt-3 max-w-[42em]">Návrh, jak může portál vypadat pro občana. Údaje jsou ukázkové, nic se neodesílá. Půjčovnu nářadí a čidla zatím připravujeme.</p>
-          <PortalObceDashboard />
-        </section>
-      ) : null}
+      {s.soubor === 'kontakt' ? <KontaktniUdaje vzorZpravy={c.find((x) => x.nadpis === VZOR_ZPRAVY)?.telo.trim() ?? ''} /> : <DoplnekUvodu md={doplnek} />}
 
       <div className="mt-14 space-y-12">
         {sekce.map((x) => {
           const { uvod: podUvod, podsekce } = rozdelPodsekce(x.telo)
           return (
             <Sekce key={x.nadpis} nadpis={x.nadpis}>
+              {s.soubor === 'co-umime' ? <SnimkyModulu modul={x.nadpis} /> : null}
               {podUvod ? (
                 <div className="prosa">
                   <Markdown html={naHtml(podUvod, { nazev: x.nadpis })} />
@@ -241,6 +239,13 @@ function ObecnaStranka({ s }: { s: { soubor: string; telo: string; title: string
                       </div>
                     </div>
                   ))}
+                </div>
+              ) : null}
+              {x.nadpis === 'Co připravujeme' ? (
+                <div className="mt-12">
+                  <h3 id="navrh-portalu" className="text-[24px]">Návrh portálu obce</h3>
+                  <p className="mt-2 max-w-[42em]">Takhle by mohl vypadat portál, který občanovi ukáže služby obce na jednom místě. Údaje jsou ukázkové, nic se neodesílá.</p>
+                  <PortalObceDashboard />
                 </div>
               ) : null}
             </Sekce>

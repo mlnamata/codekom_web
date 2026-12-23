@@ -28,6 +28,10 @@ export interface Nastaveni {
 
 export const NAZVY_UROVNI: Record<KlicUrovne, string> = { zaklad: 'Základ', pokrocily: 'Pokročilý', advance: 'Advance' }
 
+/** AI asistent bude v úrovni Advance v ceně, jako doplněk se u ní nenabízí. */
+export const jeDoplnekNavic = (klic: string, uroven: KlicUrovne) => !(klic === 'ai-asistent' && uroven === 'advance')
+export const platneDoplnky = (n: Pick<Nastaveni, 'doplnky' | 'uroven'>) => n.doplnky.filter((k) => jeDoplnekNavic(k, n.uroven))
+
 export interface Polozka {
   nazev: string
   /** null = cenu pošleme v nabídce (obec nad 10 000 obyvatel). */
@@ -56,8 +60,8 @@ export function sestavPodklad(n: Nastaveni): Podklad {
   ]
   const zajem: Polozka[] = [
     ...(n.budovy ? [{ nazev: `Chytré budovy, počet budov: ${n.budovy}`, cena: n.budovy * CENA_BUDOVY }] : []),
-    ...(n.sekundy ? [{ nazev: `AI hlasový bot, ${cislo(Math.round(n.sekundy / 60))} minut hovorů měsíčně`, cena: bot.cena }] : []),
-    ...MESICNI_DOPLNKY.filter((d) => n.doplnky.includes(d.klic)).map((d) => ({ nazev: d.nazev, cena: d.cenaOd })),
+    ...(n.sekundy ? [{ nazev: `AI hlasový bot, ${cislo(Math.round(n.sekundy / 60))} minut hovorů měsíčně, ${bot.nazev}`, cena: bot.cena }] : []),
+    ...MESICNI_DOPLNKY.filter((d) => platneDoplnky(n).includes(d.klic)).map((d) => ({ nazev: d.nazev, cena: d.cenaOd })),
   ]
   const jednorazove: Polozka[] = [
     { nazev: `Nasazení webu, úroveň ${NAZVY_UROVNI[n.uroven]}`, cena: POPLATEK_NASAZENI[n.uroven] },

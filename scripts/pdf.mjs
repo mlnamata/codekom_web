@@ -1,24 +1,19 @@
 #!/usr/bin/env node
 /**
- * PDF ke stažení: vzorová nabídka, smlouva A, smlouva B, vzor usnesení a kontrolní seznam přechodu.
+ * PDF ke stažení: vzorová nabídka, smlouva A, smlouva B, vzor usnesení, kontrolní seznam přechodu a příručky.
  * Zdroje: obsah/prezentace (ceník, ke stažení, přechod) a docs/pravni-dokumenty.md (A, B).
  * Chromium z Playwrightu tiskne označené PDF (tagged) s jazykem cs, názvem dokumentu a osnovou.
  *
- * Spuštění: node scripts/pdf.mjs   Výstup: public/ke-stazeni/*.pdf a src/data/ke-stazeni.json
+ * Spuštění: node scripts/pdf.mjs   Výstup: public/ke-stazeni/*.pdf, src/data/ke-stazeni.json a src/data/prirucky.json
  */
-import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { chromium } from '@playwright/test'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { marked } from 'marked'
+import { APP, cti, htmlPrirucky, nactiKapitoly, odkazy, sProhlizecem } from './tisk.mjs'
 
-const APP = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const ROOT = APP
 const VYSTUP = join(APP, 'public', 'ke-stazeni')
 mkdirSync(VYSTUP, { recursive: true })
 mkdirSync(join(APP, 'src', 'data'), { recursive: true })
-
-const cti = (p) => readFileSync(join(ROOT, p), 'utf8').replace(/^---[\s\S]*?---\s*/, '').replace(/\{\/\*[\s\S]*?\*\/\}\s*/g, '')
 
 /** Text od nadpisu `nadpis` (včetně) po další nadpis stejné nebo vyšší úrovně. */
 function cast(md, nadpis) {
@@ -36,7 +31,7 @@ const povys = (md, o) => md.replace(/^(#+) /gm, (_, h) => `${'#'.repeat(Math.max
 const cenik = cti('obsah/prezentace/cenik.md')
 const stazeni = cti('obsah/prezentace/ke-stazeni.md')
 const prechod = cti('obsah/prezentace/prechod.md')
-const pravo = readFileSync(join(ROOT, 'docs', 'pravni-dokumenty.md'), 'utf8')
+const pravo = readFileSync(join(APP, 'docs', 'pravni-dokumenty.md'), 'utf8')
 
 const DOKUMENTY = [
   {
@@ -61,38 +56,21 @@ const DOKUMENTY = [
   { soubor: 'kontrolni-seznam-prechodu.pdf', nazev: 'Kontrolní seznam přechodu na CodeKom', md: [povys(cast(prechod, '## Kontrolní seznam přechodu'), 1), povys(cast(prechod, '## Co obec dodá'), 0)].join('\n\n') },
 ]
 
-const fonty = join(APP, 'node_modules', '@fontsource')
-const font = (rodina, rez, sada) => `data:font/woff2;base64,${readFileSync(join(fonty, rodina, 'files', `${rodina}-${sada}-${rez}-normal.woff2`)).toString('base64')}`
-const ff = (rodina, nazev, rez) =>
-  ['latin', 'latin-ext'].map((s) => `@font-face{font-family:'${nazev}';font-weight:${rez};src:url('${font(rodina, rez, s)}') format('woff2')}`).join('')
+/** Příručky: stejný text jako na webu, obrazovky z public/produkt. */
+const PRIRUCKY = ['starosta', 'redaktor', 'tahak'].map((klic) => ({ soubor: `prirucka-${klic}.pdf`, ...nactiKapitoly(`obsah/prezentace/prirucka-${klic}.md`, klic) }))
 
-const CSS = `${ff('inter', 'Inter', 400)}${ff('inter', 'Inter', 500)}${ff('montserrat', 'Montserrat', 600)}
-@page{size:A4;margin:22mm 20mm}
-body{font-family:Inter,sans-serif;font-size:11pt;line-height:1.5;color:#1a1a1a}
-h1,h2,h3{font-family:Montserrat,sans-serif;font-weight:600;line-height:1.2;color:#000}
-h1{font-size:20pt;margin:0 0 12pt}h2{font-size:14pt;margin:18pt 0 6pt}h3{font-size:12pt;margin:12pt 0 4pt}
-table{border-collapse:collapse;width:100%;margin:8pt 0}th,td{border-bottom:0.5pt solid #999;padding:4pt 6pt 4pt 0;text-align:left;vertical-align:top}th{font-weight:500}
-.vzor{border:1pt solid #000;padding:6pt 8pt;margin:0 0 14pt;font-weight:500}
-a{color:#000}`
-
-const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
-const prohlizec = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {})
-const seznam = []
-try {
-  const stranka = await prohlizec.newPage()
-  for (const d of DOKUMENTY) {
-    const telo = marked.parse(d.md.replace(/\]\(\/([^)]*)\)/g, '](https://[DOPLNIT: adresa webu]/$1)'))
-    await stranka.setContent(
-      `<!doctype html><html lang="cs"><head><meta charset="utf-8"><title>${esc(d.nazev)}</title><style>${CSS}</style></head><body><p class="vzor">Vzor, před podpisem ke kontrole. CodeKom s.r.o.</p>${telo}</body></html>`,
-      { waitUntil: 'load' },
-    )
-    await stranka.evaluate(() => document.fonts.ready)
-    const cil = join(VYSTUP, d.soubor)
-    await stranka.pdf({ path: cil, format: 'A4', tagged: true, outline: true, printBackground: true, displayHeaderFooter: true, headerTemplate: '<span></span>', footerTemplate: `<div style="font-size:8pt;width:100%;text-align:center;font-family:sans-serif">${esc(d.nazev)}, strana <span class="pageNumber"></span> z <span class="totalPages"></span></div>`, margin: { top: '22mm', bottom: '22mm', left: '20mm', right: '20mm' } })
-    seznam.push({ soubor: d.soubor, nazev: d.nazev, velikostKb: Math.max(1, Math.round(statSync(cil).size / 1024)) })
-  }
-} finally {
-  await prohlizec.close()
+function htmlDokumentu(d) {
+  return `<p class="vzor">Vzor, před podpisem ke kontrole. CodeKom s.r.o.</p>${marked.parse(odkazy(d.md))}`
 }
-writeFileSync(join(APP, 'src', 'data', 'ke-stazeni.json'), `${JSON.stringify(seznam, null, 2)}\n`)
-console.log(seznam.map((s) => `${s.soubor} ${s.velikostKb} kB`).join('\n'))
+
+const [dokumenty, prirucky] = await sProhlizecem((vytiskni) => {
+  const tisk = (d, html) => vytiskni(join(VYSTUP, d.soubor), d.nazev, html)
+  return Promise.all([
+    Promise.all(DOKUMENTY.map(async (d) => ({ soubor: d.soubor, nazev: d.nazev, velikostKb: (await tisk(d, htmlDokumentu(d))).velikostKb }))),
+    Promise.all(PRIRUCKY.map(async (d) => ({ klic: d.klic, soubor: d.soubor, ...(await tisk(d, htmlPrirucky(d))) }))),
+  ])
+})
+const uloz = (soubor, data) => writeFileSync(join(APP, 'src', 'data', soubor), `${JSON.stringify(data, null, 2)}\n`)
+uloz('ke-stazeni.json', dokumenty)
+uloz('prirucky.json', prirucky)
+console.log([...dokumenty, ...prirucky].map((s) => `${s.soubor} ${s.velikostKb} kB${s.stran ? `, ${s.stran} stran` : ''}`).join('\n'))
