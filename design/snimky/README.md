@@ -9,8 +9,8 @@ Snímky úvodních stránek 23 šablon pro galerii prezentačního webu. Vznikly
 
 Klíče a pořadí šablon i názvy palet jsou v `apps/web/src/sablony` a v `packages/tokeny`. Starší snímky z prototypů (`design/prototypy`) už se nepoužívají.
 
-Po změně vzhledu šablony web sestav a spusť (`pnpm --filter web build`, `pnpm --filter web start`), přegeneruj snímky a zkopíruj je do `codekom_web`:
+Po změně vzhledu šablony web sestav a spusť (`pnpm --filter codekom-web build`, `pnpm --filter codekom-web start`), přegeneruj snímky a zkopíruj je do `codekom_web`:
 
 ```bash
-SNIMKY_URL=http://localhost:3000 pnpm --filter web snimky
+SNIMKY_URL=http://localhost:3000 pnpm --filter codekom-web snimky
 ```

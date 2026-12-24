@@ -8,6 +8,7 @@
 
 ## Hotovo
 
+- Region dat (24. 12. 2026): databáze a soubory jsou v Supabase v Irsku (`eu-west-1`), zakladatel rozhodl projekt tam nechat. Upravené Bezpečnost a právo, Časté otázky, tvrzení a smlouva o zpracování (příloha B2) i její PDF. Funkce webu zůstávají ve Frankfurtu.
 - Nový vzhled celého webu (24. 12. 2026): zakladatel si přál předělat všechny weby graficky. Stránka je teď cesta obcí: pásy přes celou šířku, vjezd s cedulí na sloupcích v krajině, silnice s patníky, zeď s cedulemi, úrovně jako schody, nástěnka se zeleným filcem, textové stránky s modrým okrajem a dokumenty jako listy papíru. Galerie má nové snímky všech 23 předělaných šablon a popisy podle toho, co na nich opravdu je. Skladatel úvodní stránky je v platformě hotový, takže už není označený jako „jen v ukázce“. Grafický manuál má nový list „Stránka je cesta obcí“. Typecheck, lint, 66 testů, build, 48 testů v prohlížeči a 26 testů přístupnosti prošly.
 - Vlastní podstránky a hlavní menu jsou v platformě hotové (24. 12. 2026): přesunuté z „Co připravujeme“ mezi funkce úrovní, v příručce redaktora je nový návod „Založit podstránku“ a nové snímky obrazovky Stránky a menu. Hlídá to `tests/jednotky/fotky.test.ts`.
 - Úrovně porovnané se systémem (24. 12. 2026): co v kódu platformy `codecom` není, je jen v části „Co připravujeme“, co je jen v ukázce, je tak označené na stránkách úrovní. Hlídá to `tests/jednotky/fotky.test.ts`, přehled pro obchod je v `docs/prirucky/obchodni-prirucka.md`.

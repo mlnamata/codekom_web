@@ -229,7 +229,7 @@ Povaha zpracování: uložení, zobrazení, zveřejnění na pokyn obce, zasíl�
 
 | Podzpracovatel | Co dělá | Kde jsou data | Předání mimo EU |
 |---|---|---|---|
-| [Supabase Pte. Ltd.](https://supabase.com/legal/privacy-resources/data-residency-and-transfers-faq), Singapur | databáze, přihlašování, soubory | region AWS Frankfurt | technická podpora mimo EU na základě standardních smluvních doložek |
+| [Supabase Pte. Ltd.](https://supabase.com/legal/privacy-resources/data-residency-and-transfers-faq), Singapur | databáze, přihlašování, soubory | Irsko, region AWS eu-west-1 | technická podpora mimo EU na základě standardních smluvních doložek |
 | Vercel Inc., USA | provoz webu a aplikace | [region Frankfurt, ověřit] | [ověřit: Data Privacy Framework nebo standardní smluvní doložky] |
 | [POSKYTOVATEL SERVERU], ČR | server s AI asistentem | ČR | ne |
 | Google (Firebase Cloud Messaging), Apple (Push Notification service) | doručení notifikací do telefonu | [ověřit] | [ověřit] |

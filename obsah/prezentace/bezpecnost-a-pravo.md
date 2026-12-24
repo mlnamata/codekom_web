@@ -14,7 +14,7 @@ Na této stránce píšeme, co děláme a kde je to napsané. Podrobnosti jsou v
 
 Data obcí ukládáme v Evropské unii.
 
-- Databáze, přihlašování a soubory: Supabase v regionu AWS Frankfurt.
+- Databáze, přihlašování a soubory: Supabase v Irsku (region AWS eu-west-1).
 - Web a aplikace: Vercel v regionu Frankfurt [OVĚŘIT].
 - AI asistent (připravujeme): vlastní server v České republice.
 
@@ -26,7 +26,7 @@ Seznam je stejný jako v příloze B2 smlouvy o zpracování osobních údajů.
 
 | Podzpracovatel | Co dělá | Kde jsou data | Předání mimo EU |
 |---|---|---|---|
-| Supabase Pte. Ltd., Singapur | databáze, přihlašování, soubory | region AWS Frankfurt | technická podpora mimo EU na základě standardních smluvních doložek |
+| Supabase Pte. Ltd., Singapur | databáze, přihlašování, soubory | Irsko, region AWS eu-west-1 | technická podpora mimo EU na základě standardních smluvních doložek |
 | Vercel Inc., USA | provoz webu a aplikace | region Frankfurt [OVĚŘIT] | [OVĚŘIT: Data Privacy Framework nebo standardní smluvní doložky] |
 | [DOPLNIT: poskytovatel serveru], ČR | server s AI asistentem | ČR | ne |
 | Google (Firebase Cloud Messaging), Apple (Push Notification service) | doručení oznámení do telefonu | [OVĚŘIT] | [OVĚŘIT] |

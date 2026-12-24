@@ -91,7 +91,7 @@ Zkratky zdrojů: A, B, D = části `docs/pravni-dokumenty.md` (návrhy ke kontro
 | Tvrzení | Stránka | Zdroj | Datum | Stav |
 |---|---|---|---|---|
 | U dat občanů je správcem obec, CodeKom zpracovatel podle čl. 28 GDPR; správcem jen u účtů v aplikaci a vlastního obchodu | bezpecnost-a-pravo, faq, ke-stazeni | B; docs/rozhodnuti.md 2. 11. 2026; CLAUDE.md | 2026-11-04 | overeno |
-| Data v EU; Supabase v regionu AWS Frankfurt | bezpecnost-a-pravo, faq, uvod, o-nas | B příloha B2; https://supabase.com/legal/privacy-resources/data-residency-and-transfers-faq | 2026-11-02 | overeno |
+| Data v EU; Supabase v Irsku, region AWS eu-west-1 | bezpecnost-a-pravo, faq, uvod, o-nas | B příloha B2; region projektu ověřený v Supabase 24. 12. 2026; https://supabase.com/legal/privacy-resources/data-residency-and-transfers-faq | 2026-12-24 | overeno |
 | Vercel v regionu Frankfurt a mechanismus předání mimo EU | bezpecnost-a-pravo | B příloha B2 („ověřit“) | – | neovereno |
 | Push služby Google a Apple: kde jsou data, předání | bezpecnost-a-pravo | B příloha B2 („ověřit“) | – | neovereno |
 | E-mailová služba v EU | bezpecnost-a-pravo | B příloha B2 („[EU]“, „ověřit“) | – | neovereno |

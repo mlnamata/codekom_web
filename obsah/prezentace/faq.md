@@ -38,7 +38,7 @@ Obec. CodeKom je zpracovatel podle čl. 28 GDPR a s obcí podepisuje smlouvu o z
 
 ### Kde jsou data obce?
 
-V Evropské unii: databáze ve Frankfurtu. AI asistent, kterého připravujeme, poběží na serveru v České republice. Seznam podzpracovatelů je na stránce [Bezpečnost a právo](/bezpecnost-a-pravo).
+V Evropské unii: databáze a soubory v Irsku. AI asistent, kterého připravujeme, poběží na serveru v České republice. Seznam podzpracovatelů je na stránce [Bezpečnost a právo](/bezpecnost-a-pravo).
 
 ### Splní web zákon o přístupnosti?
 
