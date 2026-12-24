@@ -55,9 +55,12 @@ export function Praxe() {
             </h3>
             <div id={`praxe-${u.klic}`} className="praxe-obsah" hidden={!otevreny}>
               <div className="praxe-snimky">
-                <Image src={u.sprava.src} alt={u.sprava.alt} width={1600} height={1075} sizes="(min-width: 1024px) 720px, 100vw" className="praxe-sprava" />
+                <div className="praxe-papir">
+                  <span className="list-pripinacek" aria-hidden="true" />
+                  <Image src={u.sprava.src} alt={u.sprava.alt} width={1600} height={1075} sizes="(min-width: 1024px) 760px, 100vw" className="praxe-sprava" />
+                </div>
                 <div className="telefon">
-                  <Image src={u.telefon.src} alt={u.telefon.alt} width={640} height={u.telefon.vyska} sizes="210px" />
+                  <Image src={u.telefon.src} alt={u.telefon.alt} width={640} height={u.telefon.vyska} sizes="236px" />
                 </div>
               </div>
               <div className="praxe-popis">

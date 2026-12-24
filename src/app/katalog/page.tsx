@@ -42,13 +42,13 @@ function skupiny(): { nazev: string; zarizeni: SoucastkaKatalogu[] }[] {
 export default function Katalog() {
   const KATALOG = skupiny()
   return (
-    <div className="obal">
+    <>
       <StrankaHero
         nadpis="Katalog zařízení"
         popis="Brána v budově řídí topení a čidla i bez internetu. U zámků to záleží na zařízení, u každého je to uvedeno. Zámek jde vždy otevřít mechanickým klíčem a ochrana proti mrazu nezávisí na cloudu."
         tlacitka={[{ href: '/kontakt', text: 'Domluvit prohlídku budovy', primarni: true }]}
       />
-      <p className="mt-10 max-w-[44em]">
+      <p className="obal py-10 md:py-14 md:text-[20px]">
         Zařízení se platí jednorázově podle prohlídky budovy, montáž hodinovou sazbou experta {kc(HODINOVKA_EXPERTA)} bez DPH. Ceny jsou orientační ceny „od“ bez DPH. Měsíční poplatek modulu je v{' '}
         <Link href="/cenik" className="odkaz font-semibold text-akcent-tmavy">
           ceníku
@@ -56,19 +56,20 @@ export default function Katalog() {
         .
       </p>
 
-      <div className="mt-12 space-y-12">
+      <div className="kniha">
+        <div className="obal">
         {KATALOG.map((skupina) => (
           <Sekce key={skupina.nazev} nadpis={skupina.nazev}>
-            <ul className="divide-y divide-linka">
+            <ul className="space-y-12">
               {skupina.zarizeni.map((z) => (
-                <li key={z.klic} className="grid gap-x-10 gap-y-3 py-6 first:pt-0 md:grid-cols-[1fr_230px]">
+                <li key={z.klic} className="grid gap-x-12 gap-y-4 md:grid-cols-[1fr_260px]">
                   <div>
-                    <h3 className="text-[21px]">{z.nazev}</h3>
+                    <h3 className="text-[25px] tracking-[-0.015em]">{z.nazev}</h3>
                     <p className="mt-1 text-[17px]">{z.popis}</p>
                     <p className="mt-1 text-[17px]">{z.prinos}</p>
                     {z.poznamka ? <p className="mt-2 text-[16px] text-sediva">{text(z.poznamka)}</p> : null}
                   </div>
-                  <dl className="grid content-start gap-3 text-[17px]">
+                  <dl className="grid content-start gap-3 rounded-lg bg-plocha p-5 text-[17px]">
                     <div>
                       <dt className="text-[15px] text-sediva">Cena</dt>
                       <dd className={z.cenaOd !== undefined ? 'font-bold text-noc' : ''}>
@@ -93,8 +94,9 @@ export default function Katalog() {
             </ul>
           </Sekce>
         ))}
+        </div>
       </div>
-      <p className="stitek mt-8">{STITEK_CENY}</p>
+      <p className="obal stitek !mt-8">{STITEK_CENY}</p>
 
       <VyzvaSekce
         nadpis="Prohlídka budovy"
@@ -104,6 +106,6 @@ export default function Katalog() {
           { href: '/cenik', text: 'Ceník' },
         ]}
       />
-    </div>
+    </>
   )
 }

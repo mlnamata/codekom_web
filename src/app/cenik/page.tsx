@@ -98,16 +98,16 @@ export default function Cenik() {
   const email = udajFirmy('e-mail')
   const kontakt = [email, udajFirmy('telefon')].filter(Boolean).join(', ')
   return (
-    <div className="obal pb-4">
+    <>
       <JsonLd data={sluzbaJsonLd()} />
 
       <StrankaHero nadpis="Ceník webu pro obec" popis="Cena závisí na dvou věcech: kolik má obec obyvatel a kterou úroveň editoru zvolí. Všechny ceny jsou orientační, bez DPH, přesnou pošleme v písemné nabídce pro radu." />
 
-      <nav aria-label="Obsah ceníku" className="mt-5">
-        <ul className="flex flex-wrap gap-x-6">
+      <nav aria-label="Obsah ceníku" className="bg-smalt text-white na-tmave">
+        <ul className="obal flex flex-wrap gap-x-9 py-2">
           {OBSAH_STRANKY.map(([href, text]) => (
             <li key={href}>
-              <a href={href} className="odkaz font-semibold text-akcent-tmavy">
+              <a href={href} className="odkaz !min-h-12 font-bold !no-underline hover:!underline">
                 {text}
               </a>
             </li>
@@ -115,20 +115,23 @@ export default function Cenik() {
         </ul>
       </nav>
 
-      <section id="kalkulacka" aria-labelledby="nadpis-kalkulacka" className="mt-10 scroll-mt-24">
-        <div className="max-w-[42em]">
+      <section id="kalkulacka" aria-labelledby="nadpis-kalkulacka" className="pas pas-nebe scroll-mt-16">
+        <div className="obal">
+        <div>
           <h2 id="nadpis-kalkulacka">Spočítejte cenu pro svou obec</h2>
-          <p className="mt-3">Výsledek vytisknete jako podklad pro radu i s návrhem usnesení, nebo z něj uděláte text poptávky.</p>
+          <p className="perex">Výsledek vytisknete jako podklad pro radu i s návrhem usnesení, nebo z něj uděláte text poptávky.</p>
         </div>
         <noscript>
-          <p className="mt-6 rounded-lg bg-plocha p-5">Kalkulačka potřebuje zapnutý JavaScript. Všechny ceny jsou i v tabulce o kousek níž.</p>
+          <p className="mt-6 rounded-lg bg-white p-5">Kalkulačka potřebuje zapnutý JavaScript. Všechny ceny jsou i v tabulce o kousek níž.</p>
         </noscript>
         <KalkulackaCeniku email={email} kontakt={kontakt} />
+        </div>
       </section>
 
-      <section id="ceny-podle-velikosti" aria-labelledby="nadpis-ceny-podle-velikosti" className="mt-20 scroll-mt-24">
+      <section id="ceny-podle-velikosti" aria-labelledby="nadpis-ceny-podle-velikosti" className="pas scroll-mt-16">
+        <div className="obal">
         <h2 id="nadpis-ceny-podle-velikosti">Ceny podle velikosti obce</h2>
-        <p className="mt-3 max-w-[42em]">Modul Digitální úřad jde přikoupit ke kterékoli úrovni. Obcím nad 10&nbsp;000 obyvatel cenu pošleme v nabídce.</p>
+        <p className="perex">Modul Digitální úřad jde přikoupit ke kterékoli úrovni. Obcím nad 10&nbsp;000 obyvatel cenu pošleme v nabídce.</p>
         <div className="mt-8">
           <Srovnani popis="Měsíční ceny webu a modulu Digitální úřad podle velikosti obce" prvni="Měsíčně bez DPH" sloupce={VELIKOSTI.map((v) => pevneTisice(v.nazev))} skupiny={TABULKA_CEN} />
         </div>
@@ -139,52 +142,56 @@ export default function Cenik() {
           <Markdown html={naHtml(cast('Moduly navíc').replace(/^(\||Měsíčně bez DPH).*$/gm, '').trim())} />
         </div>
         <p className="stitek mt-3">Měsíčně bez DPH. {STITEK_CENY}</p>
+        </div>
       </section>
 
-      <section id="nasazeni" aria-labelledby="nadpis-nasazeni" className="mt-20 scroll-mt-24">
+      <section id="nasazeni" aria-labelledby="nadpis-nasazeni" className="pas scroll-mt-28 !pt-0">
+        <div className="obal">
         <h2 id="nadpis-nasazeni">Nasazení a jednorázové služby</h2>
-        <div className="mt-8 grid gap-10 md:grid-cols-[1fr_1.25fr] md:gap-14">
-          <div>
-            <h3 className="text-[23px]">Co je v ceně nasazení</h3>
+        <div className="mt-10 grid items-start gap-12 md:grid-cols-[5fr_7fr] md:gap-20">
+          <div className="rounded-xl bg-akcent p-7 text-cerna md:p-10">
+            <h3 className="text-[28px]">Co je v ceně nasazení</h3>
             <p className="mt-2">
               Základ od {kc(POPLATEK_NASAZENI.zaklad)}, Pokročilý od {kc(POPLATEK_NASAZENI.pokrocily)}, Advance od {kc(POPLATEK_NASAZENI.advance)}. Platí se jednou.
             </p>
-            <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-akcent-tmavy">
+            <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-cerna">
               {NASAZENI.map((b) => (
                 <li key={b}>{b}</li>
               ))}
             </ul>
           </div>
-          <ul className="border-t-2 border-noc">
+          <ul className="grid gap-x-14 gap-y-9 lg:grid-cols-2">
             {[...DOPLNKOVE_SLUZBY, ...DOSTUPNE.map((d) => ({ nazev: d.nazev, cena: `od ${kc(d.cenaOd)} ${d.jednotka}`, popis: d.popis }))].map((s) => (
-              <li key={s.nazev} className="border-b border-linka py-4">
-                <h3 className="text-[19px]">{s.nazev}</h3>
-                <p className="font-bold text-akcent-tmavy">{s.cena}</p>
+              <li key={s.nazev}>
+                <h3 className="text-[25px] tracking-[-0.015em]">{s.nazev}</h3>
+                <p className="mt-1 text-[20px] font-extrabold text-akcent-tmavy">{s.cena}</p>
                 <p className="mt-1 text-[16px]">{s.popis}</p>
               </li>
             ))}
           </ul>
         </div>
-        <p className="stitek mt-4">Ceny bez DPH. {STITEK_CENY}</p>
+        <p className="stitek mt-6">Ceny bez DPH. {STITEK_CENY}</p>
+        </div>
       </section>
 
-      <section id="podminky" aria-labelledby="podminky-zaruky" className="mt-20 scroll-mt-24">
+      <section id="podminky" aria-labelledby="podminky-zaruky" className="pas pas-noc na-tmave scroll-mt-16">
+        <div className="obal">
         <h2 id="podminky-zaruky">Platba a podmínky smlouvy</h2>
-        <div className="mt-8 grid gap-x-14 gap-y-9 md:grid-cols-2">
+        <div className="mt-12 grid gap-x-16 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
           {PODMINKY_SMLOUVY.map((p) => (
             <div key={p.titul}>
-              <h3 className="text-[21px]">{p.titul}</h3>
+              <h3 className="text-[25px] tracking-[-0.015em]">{p.titul}</h3>
               <p className="mt-2">{p.text}</p>
             </div>
           ))}
           <div>
-            <h3 className="text-[21px]">Jak se platí</h3>
+            <h3 className="text-[25px] tracking-[-0.015em]">Jak se platí</h3>
             <div className="prosa mt-2">
               <Markdown html={naHtml(cast('Jak se platí'))} />
             </div>
           </div>
           <div>
-            <h3 className="text-[21px]">Co v ceně není</h3>
+            <h3 className="text-[25px] tracking-[-0.015em]">Co v ceně není</h3>
             <div className="prosa mt-2">
               <Markdown html={naHtml(cast('Co v ceně není'))} />
             </div>
@@ -195,18 +202,20 @@ export default function Cenik() {
             Stáhnout vzorovou smlouvu
           </Link>
         </p>
+        </div>
       </section>
 
-      <section id="pripravujeme" aria-labelledby="nadpis-pripravujeme" className="mt-20 scroll-mt-24">
+      <section id="pripravujeme" aria-labelledby="nadpis-pripravujeme" className="pas scroll-mt-16 !pb-0">
+        <div className="obal">
         <h2 id="nadpis-pripravujeme">Co připravujeme</h2>
-        <p className="mt-3 max-w-[42em]">{TEXT_PRIPRAVUJEME}</p>
-        <ul className="mt-8 border-t-2 border-noc">
+        <p className="perex">{TEXT_PRIPRAVUJEME}</p>
+        <ul className="obrysy mt-10">
           {PRIPRAVOVANE.map((d) => (
-            <li key={d.klic} className="grid gap-x-8 gap-y-1 border-b border-linka py-4 md:grid-cols-[270px_1fr_190px] md:items-baseline">
-              <h3 className="text-[19px]">{d.nazev}</h3>
-              <p className="text-[17px]">{d.popis}</p>
-              <p className="text-sediva md:text-right">
-                <span className="text-[17px] font-bold">{d.cena}</span> <span className="text-[16px] md:block">{d.jednotka}</span>
+            <li key={d.klic}>
+              <h3 className="text-[21px]">{d.nazev}</h3>
+              <p className="mt-2 text-[17px]">{d.popis}</p>
+              <p className="mt-auto pt-4 text-[17px]">
+                <strong>{d.cena}</strong> {d.jednotka}
               </p>
             </li>
           ))}
@@ -217,9 +226,10 @@ export default function Cenik() {
             Celý katalog zařízení
           </Link>
         </p>
+        </div>
       </section>
 
       <VyzvaSekce nadpis="Připravíme nabídku pro vaši obec" perex="Napište velikost obce a moduly, o které máte zájem. Pošleme písemnou nabídku s přesnou cenou pro jednání rady." />
-    </div>
+    </>
   )
 }

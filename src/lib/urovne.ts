@@ -59,33 +59,33 @@ export const UROVNE: Uroven[] = [
     ceny: CENY_WEBU.pokrocily,
     coUdelate: [
       'Vše ze Základu.',
-      'Poskládáte úvodní stránku z bloků: přesunete je, skryjete nebo přidáte další.',
+      'Poskládáte úvodní stránku z bloků: přesunete je, skryjete a přidáte vlastní odkazy nebo časté otázky.',
       'Založíte podstránek, kolik chcete. Do menu přidáte nové položky a vnoříte je do dvou úrovní.',
       'Redaktor napíše, starosta schválí a zveřejní, nebo vrátí s komentářem.',
       'Dáte škole, školce nebo hasičům vlastní podweb s jejich redaktorem (3 podweby).',
       'Nastavíte vlastní hlavní barvu. Editor hned spočítá kontrast a slabou barvu nepustí.',
     ],
     obrazovky: [
-      { nazev: 'Skladatel úvodní stránky', popis: 'Každý blok posunete nahoru a dolů, skryjete nebo přesunete do jiného sloupce.', snimek: '/produkt/navod-skladatel.webp' },
+      { nazev: 'Skladatel úvodní stránky', popis: 'Blok posunete nahoru a dolů nebo ho přesunete do jiné části stránky. Náhled vpravo ukazuje, jak budou bloky za sebou.', snimek: '/produkt/navod-skladatel.webp' },
       { nazev: 'Ke schválení', popis: 'Fronta příspěvků, které čekají na schválení, s možností vrátit s komentářem.', snimek: '/produkt/navod-schvalovani.webp' },
       { nazev: 'Stránky a menu', popis: 'Název, cíl, pořadí a vnoření položek hlavního menu. Pod ním zakládáte vlastní podstránky.', snimek: '/produkt/navod-menu-pokrocily.webp' },
     ],
     hlavni: 0,
     podpora: 'E-mail a telefon s odpovědí do 1 pracovního dne, 1 hodina školení online.',
-    vUkazce: 'Skládání úvodní stránky, podweby, ankety a vlastní barvu si dnes vyzkoušíte v ukázce.',
+    vUkazce: 'Podweby, ankety a vlastní barvu si dnes vyzkoušíte v ukázce.',
   },
   {
     klic: 'advance',
     nazev: 'Advance',
     princip: 'Upravuji skoro vše',
     popis:
-      'Úvodní stránku rozvrhnete do sloupců a změníte všechny barvy šablony, písmo a zaoblení. AI asistenta na web připravujeme.',
+      'Bloky úvodní stránky dáte vedle sebe a změníte všechny barvy šablony, písmo a zaoblení. AI asistenta na web připravujeme.',
     proKoho: 'Město nebo obec s člověkem, který má na starosti komunikaci.',
     uzivatele: 'Neomezeně uživatelů',
     ceny: CENY_WEBU.advance,
     coUdelate: [
       'Vše z Pokročilého.',
-      'Rozvrhnete části úvodní stránky do 1 až 3 sloupců a vidíte, jak se poskládají.',
+      'Nastavíte šířku bloků na úvodní stránce, takže stojí vedle sebe, a přidáte bloky s vlastním textem.',
       'Upravíte všech 12 barev šablony, písmo a zaoblení. Kontrast se počítá živě.',
       'Připravujeme: AI asistent, který občanům odpoví z dokumentů obce a cituje je.',
       'Připravujeme: vlastní role po sekcích webu a vícestupňové schvalování.',
@@ -93,12 +93,12 @@ export const UROVNE: Uroven[] = [
     ],
     obrazovky: [
       { nazev: 'Vzhled', popis: 'Barvy, písmo a zaoblení rohů s náhledem. U každé dvojice barev vidíte kontrast, slabá barva nejde zveřejnit.', snimek: '/produkt/navod-vzhled.webp' },
-      { nazev: 'Rozvržení sekcí', popis: 'U každého bloku vyberete část stránky a počet sloupců. Vpravo vidíte, jak se úvodní stránka poskládá.', snimek: '/produkt/navod-skladatel-advance.webp' },
+      { nazev: 'Šířka bloků', popis: 'Blokům přes celou šířku nastavíte třetinu, polovinu nebo dvě třetiny. Vpravo vidíte, jak se úvodní stránka poskládá.', snimek: '/produkt/navod-skladatel-advance.webp' },
       { nazev: 'AI asistent (připravujeme)', popis: 'Zapnutí na webu, povinné představení a zkušební otázka s odpovědí a zdrojem.', snimek: '/produkt/navod-asistent.webp' },
     ],
     hlavni: 0,
     podpora: 'Vlastní kontakt s odpovědí do 4 hodin, 2 hodiny školení na místě.',
-    vUkazce: 'Rozvržení do sloupců, barvy, písmo a podweby si dnes vyzkoušíte v ukázce.',
+    vUkazce: 'Barvy, písmo a podweby si dnes vyzkoušíte v ukázce.',
   },
 ]
 
@@ -117,7 +117,7 @@ export interface RadekMatice {
  */
 export const MATICE: RadekMatice[] = [
   { oblast: 'Obsah', funkce: 'Články, akce a dokumenty', hodnoty: [true, true, true] },
-  { oblast: 'Stránky', funkce: 'Úvodní stránka', hodnoty: ['obsah v pevných blocích', 'bloky přeskládáte, skryjete a přidáte', 'navíc 1 až 3 sloupce'] },
+  { oblast: 'Stránky', funkce: 'Úvodní stránka', hodnoty: ['obsah v pevných blocích', 'bloky přeskládáte, skryjete a přidáte', 'navíc šířka bloků a vlastní text'] },
   { oblast: 'Stránky', funkce: 'Vlastní podstránky (text, rozcestník, kontakt)', hodnoty: ['do 30', 'neomezeně', 'neomezeně'] },
   { oblast: 'Stránky', funkce: 'Úprava hlavního menu', hodnoty: ['přejmenovat a přeskládat', 'přidat a vnořit, 2 úrovně', 'navíc 3 úrovně v panelu se sloupci'] },
   { oblast: 'Vzhled', funkce: 'Znak, barvy a písmo', hodnoty: ['znak a 1 ze 3 palet', 'vlastní hlavní barva', 'všech 12 barev, písmo a zaoblení'] },
@@ -150,18 +150,18 @@ export const ROLE: { role: string; coSmi: string; od: string; stav?: 'připravuj
   { role: 'Vlastní role', coSmi: 'libovolná kombinace oprávnění po sekcích', od: 'Advance', stav: 'připravujeme' },
 ]
 
-/** Bloky úvodní stránky ze skladatele v ukázce. Bloky k doplňkům, které neběží (čidla, půjčovna, AED), tu nejsou. */
+/** Bloky úvodní stránky, stejné jako ve skladateli v platformě (codecom, apps/web/src/lib/skladba.ts). */
 export const BLOKY: { nazev: string; k: string; od: string }[] = [
-  { nazev: 'Fotka obce a uvítání', k: 'nahoře přes celou šířku', od: 'Základ' },
+  { nazev: 'Název obce s fotkou', k: 'vždy první, přes celou šířku', od: 'Základ' },
+  { nazev: 'Nejčastější úkony', k: 'odkazy na služby úřadu', od: 'Základ' },
   { nazev: 'Úřední deska', k: 'dokumenty, které právě visí', od: 'Základ' },
-  { nazev: 'Aktuality', k: 'nejnovější články', od: 'Základ' },
-  { nazev: 'Hlášení rozhlasu', k: 'text posledních hlášení', od: 'Základ' },
-  { nazev: 'Co nejčastěji vyřizujete', k: 'odkazy na služby úřadu', od: 'Základ' },
   { nazev: 'Úřední hodiny a kontakt', k: 'kdy je otevřeno a kam zavolat', od: 'Základ' },
-  { nazev: 'Kalendář akcí', k: 'co se v obci chystá', od: 'Základ' },
-  { nazev: 'Mapa obce', k: 'přidáte ji ve skladateli', od: 'Pokročilý' },
+  { nazev: 'Zprávy z obce', k: 'nejnovější články', od: 'Základ' },
+  { nazev: 'Hlášení rozhlasu', k: 'text posledních hlášení', od: 'Základ' },
+  { nazev: 'Nejbližší akce', k: 'co se v obci chystá', od: 'Základ' },
+  { nazev: 'Vlastní odkazy', k: 'kam chcete lidi poslat', od: 'Pokročilý' },
   { nazev: 'Na co se lidé ptají', k: 'otázky a odpovědi', od: 'Pokročilý' },
-  { nazev: 'Vlastní text ve sloupcích', k: 'obsah v 1 až 3 sloupcích', od: 'Advance' },
+  { nazev: 'Vlastní text', k: 'nadpis a odstavce', od: 'Advance' },
 ]
 
 export const najdiUroven = (klic: string) => UROVNE.find((u) => u.klic === klic)

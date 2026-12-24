@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 /**
  * Vodorovný pás položek s tlačítky Předchozí a Další.
  * Bez JavaScriptu zůstane obyčejný posuvný pás, šipkami jde posouvat i z klávesnice.
- * Položky (`<li>`) si šířku a `snap-start` nastavují samy.
+ * Pás pokračuje až k pravé hraně okna, rozměry položek (`<li>`) určuje `.karusel-pas`.
  */
 export function Karusel({ children, popis, popisPasu }: { children: ReactNode; popis: string; popisPasu: string }) {
   const pas = useRef<HTMLUListElement>(null)
@@ -49,7 +49,7 @@ export function Karusel({ children, popis, popisPasu }: { children: ReactNode; p
     <div role="region" aria-roledescription="karusel" aria-label={popis}>
       <div className="flex items-center justify-end gap-2">
         {pozice.celkem ? (
-          <p className="mr-auto text-[15px] text-sediva" aria-hidden="true">
+          <p className="mr-auto text-[17px] font-bold text-noc" aria-hidden="true">
             {pozice.od === pozice.do ? pozice.od : `${pozice.od}–${pozice.do}`} z {pozice.celkem}
           </p>
         ) : null}
@@ -65,7 +65,7 @@ export function Karusel({ children, popis, popisPasu }: { children: ReactNode; p
         ref={pas}
         tabIndex={0}
         aria-label={popisPasu}
-        className="mt-6 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-6 outline-offset-4 motion-reduce:scroll-auto"
+        className="karusel-pas mt-5 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-8 outline-offset-4 motion-reduce:scroll-auto md:gap-8"
       >
         {children}
       </ul>

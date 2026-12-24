@@ -18,16 +18,17 @@ export const metadata: Metadata = {
 export default function Prirucky() {
   const uvod = stranka.telo.replace(/^# .+$/m, '').trim()
   return (
-    <div className="obal">
+    <>
       <StrankaHero nadpis="Příručky" popis={uvod} />
-      <ul className="police mt-14">
+      <div className="pas pas-nebe">
+      <ul className="police obal">
         {PRIRUCKY.map(nactiPrirucku).map((p) => (
           <li key={p.klic}>
             <Link href={`/prirucky/${p.klic}`} className={`desky desky-${p.klic}`}>
               <h2>{p.nadpis}</h2>
               <span className="desky-stran">{pocetStran(p.pdf.stran)} A4</span>
             </Link>
-            <p className="mt-6">{p.description}</p>
+            <p className="mt-10">{p.description}</p>
             <p className="mt-2">
               <a href={`/ke-stazeni/${p.pdf.soubor}`} className="odkaz font-semibold text-akcent-tmavy" download>
                 Stáhnout PDF, {velikostSouboru(p.pdf.velikostKb)}<span className="sr-only">: {p.nadpis}</span>
@@ -36,7 +37,8 @@ export default function Prirucky() {
           </li>
         ))}
       </ul>
+      </div>
       <VyzvaSekce />
-    </div>
+    </>
   )
 }

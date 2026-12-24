@@ -153,14 +153,17 @@ Platí pro: všechny úrovně. Základ má 3 uživatele, Pokročilý 10, Advance
 
 ## Poskládat úvodní stránku
 
-Platí pro: úroveň Pokročilý a Advance. Zatím jen v ukázce.
+Platí pro: úroveň Pokročilý a Advance. V Základu úvodní stránku určuje šablona.
 
 ![Skladatel úvodní stránky s bloky a náhledem, jak budou za sebou.](/produkt/navod-skladatel.webp)
 
 1. V menu zvolte „Skladatel úvodní stránky“.
-2. Bloky přesuňte tlačítky „Nahoru“ a „Dolů“, nepotřebné schovejte tlačítkem „Skrýt“.
-3. U každého bloku vyberte místo: nahoře přes celou šířku, hlavní sloupec, boční sloupec nebo dole.
-4. V náhledu „Jak to bude vypadat“ zkontrolujte pořadí. Na telefonu se boční sloupec řadí pod hlavní.
+2. Blok posuňte tlačítky „Nahoru“ a „Dolů“, nebo mu v seznamu vyberte jinou část stránky: nahoře, hlavní sloupec, boční sloupec, dole.
+3. Blok, který teď nepotřebujete, schovejte tlačítkem „Skrýt“. Úřední deska, nejčastější úkony a kontakt na úřad zůstávají vidět vždy.
+4. V části „Přidat blok“ přidejte „Vlastní odkazy“ nebo „Na co se lidé ptají“ a vyplňte jejich obsah.
+5. V náhledu „Jak to bude vypadat“ zkontrolujte pořadí a zvolte „Uložit úvodní stránku“. Změna je na webu hned.
+
+> V úrovni Advance nastavíte blokům nahoře a dole i šířku, takže stojí vedle sebe, a přidáte blok „Vlastní text“.
 
 ## Schválit příspěvek
 

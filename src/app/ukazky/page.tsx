@@ -19,20 +19,22 @@ export default function Ukazky() {
   const vyber = c.find((x) => x.nadpis === 'Jak šablonu vybrat')
 
   return (
-    <div className="obal">
+    <>
       <StrankaHero nadpis="Šablony webů pro obce" popis="Všech 23 šablon na smyšlené obci Javoří Lhota se 684 obyvateli. Obsah je ve všech stejný, liší se rozvržení, písmo a barvy. Každá má 3 barevné varianty." />
 
-      <section id="galerie" aria-label="Všechny šablony" className="mt-12 scroll-mt-24">
+      <section id="galerie" aria-label="Všechny šablony" className="pas-nebe scroll-mt-16 py-12 md:py-16">
+        <div className="obal">
         <GalerieSablon
           sablony={sablonyGalerie().map((s) => ({ klic: s.klic, nazev: s.nazev, proKoho: s.proKoho, snimek: s.palety[0]!.snimek, paleta: s.palety[0]!.nazev, barvy: s.palety.map((p) => p.barvy[3]!.hodnota) }))}
         />
+        </div>
       </section>
 
       {/* Jak šablonu vybrat */}
       {vyber ? (
-        <section aria-labelledby="jak-vybrat" className="mt-20">
+        <section aria-labelledby="jak-vybrat" className="obal grid gap-6 pt-16 md:grid-cols-[5fr_7fr] md:gap-20 md:pt-28">
           <h2 id="jak-vybrat">Jak šablonu vybrat</h2>
-          <div className="prosa mt-4">
+          <div className="prosa">
             <Markdown html={naHtml(vyber.telo)} />
           </div>
         </section>
@@ -42,6 +44,6 @@ export default function Ukazky() {
         nadpis="Vybrali jste si šablonu?"
         perex="Napište nám, která šablona se vám líbí. Připravíme ukázku přímo s vaším znakem a obsahem."
       />
-    </div>
+    </>
   )
 }

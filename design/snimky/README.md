@@ -1,21 +1,16 @@
 # Snímky šablon
 
-Snímky úvodních stránek 20 šablon pro galerii prezentačního webu (`prompty/06-prezentacni-web.md`). Vznikly 4. 11. 2026 z prototypů v `design/prototypy` s ukázkovou obcí Javoří Lhota, krizový banner je vypnutý.
+Snímky úvodních stránek 23 šablon pro galerii prezentačního webu. Vznikly 24. 12. 2026 z běžícího webu s ukázkovou obcí Javoří Lhota, krizový banner je vypnutý.
 
 | Soubor | Co to je |
 | --- | --- |
-| `<klic>-<paleta>-1280.webp` | úvod na šířku 1280 × 900 px, paleta 0, 1 nebo 2 (60 souborů) |
-| `<klic>-0-375.webp` | úvod na telefonu 375 × 800 px, první paleta (20 souborů) |
+| `<klic>-<paleta>-1280.webp` | úvod na šířku 1280 × 900 px, paleta 0, 1 nebo 2 (69 souborů) |
+| `<klic>-0-375.webp` | úvod na telefonu 375 × 800 px, první paleta (23 souborů) |
 
-Klíče šablon v pořadí 01–20: naves, zvonice, studanka, lipa, majka, hnizdo, hranice, vinice, hreben, rynek, radnice, kolonada, mlyn, hraz, lupa, kompas, magistrat, zpravodaj, mikroregion, urad. Názvy palet jsou v `design/generator/palettes.py` (např. naves: Luční, Modrotisk, Šípek).
+Klíče a pořadí šablon i názvy palet jsou v `apps/web/src/sablony` a v `packages/tokeny`. Starší snímky z prototypů (`design/prototypy`) už se nepoužívají.
 
-Přegenerování z prototypů:
+Po změně vzhledu šablony web sestav a spusť (`pnpm --filter web build`, `pnpm --filter web start`), přegeneruj snímky a zkopíruj je do `codekom_web`:
 
 ```bash
-cd design/nastroje
-npm install
-node snimky.js /tmp/snimky
-python3 -c "from PIL import Image; import glob; [Image.open(f).convert('RGB').save('../snimky/'+f.split('/')[-1][:-4]+'.webp','WEBP',quality=80,method=6) for f in glob.glob('/tmp/snimky/*.png')]"
+SNIMKY_URL=http://localhost:3000 pnpm --filter web snimky
 ```
-
-Až poběží funkční prototyp (`prompty/07-prototyp-webu.md`), snímky nahradí `pnpm --filter web snimky` se stejnými názvy souborů.

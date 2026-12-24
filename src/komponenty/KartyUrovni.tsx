@@ -3,33 +3,33 @@ import Link from 'next/link'
 import { STITEK_CENY, kc } from '@/lib/cenik'
 import { UROVNE } from '@/lib/urovne'
 
-/** Tři úrovně editoru, každá se snímkem obrazovky, na které je nejlépe vidět, co navíc umí. */
+/** Tři úrovně editoru jako schody: čím víc obec ovládá, tím vyšší stupeň. Každý má snímek obrazovky, na které je nejlépe vidět, co navíc umí. */
 export function KartyUrovni() {
   return (
     <>
-      <ul className="grid gap-6 md:grid-cols-3">
-        {UROVNE.map((u) => (
-          <li key={u.klic} className="karta-urovne">
-            <div className="karta-urovne-snimek">
-              <Image src={u.obrazovky[u.hlavni]!.snimek} alt="" width={1200} height={918} sizes="(min-width: 1080px) 340px, (min-width: 768px) 33vw, 100vw" />
+      <ul className="schody">
+        {UROVNE.map((u, i) => (
+          <li key={u.klic} className={`schod schod-${i + 1} ${i ? 'na-tmave' : ''}`}>
+            <div className="schod-snimek">
+              <Image src={u.obrazovky[u.hlavni]!.snimek} alt="" width={1200} height={918} sizes="(min-width: 900px) 480px, 110vw" />
             </div>
-            <div className="flex flex-1 flex-col p-6">
-              <h3 className="text-[28px]">
+            <div className="schod-text">
+              <h3 className="text-[36px] tracking-[-0.025em]">
                 <Link href={`/urovne/${u.klic}`} className="no-underline after:absolute after:inset-0 hover:underline">
                   {u.nazev}
                 </Link>
               </h3>
-              <p className="mt-1 font-bold">{u.proKoho}</p>
-              <p className="mt-3 flex-1">{u.popis}</p>
-              <p className="mt-5">
-                <span className="text-[30px] font-extrabold text-noc">od {kc(u.ceny[0])}</span>
-                <span className="block text-[16px] text-sediva">měsíčně, {u.uzivatele.toLocaleLowerCase('cs-CZ')}</span>
+              <p className="mt-2 font-bold">{u.proKoho}</p>
+              <p className="mt-3">{u.popis}</p>
+              <p className="schod-cena">
+                <strong>od {kc(u.ceny[0])}</strong>
+                měsíčně, {u.uzivatele.toLocaleLowerCase('cs-CZ')}
               </p>
             </div>
           </li>
         ))}
       </ul>
-      <p className="stitek mt-4">Ceny bez DPH, obec do 500 obyvatel. {STITEK_CENY}</p>
+      <p className="stitek mt-5">Ceny bez DPH, obec do 500 obyvatel. {STITEK_CENY}</p>
     </>
   )
 }

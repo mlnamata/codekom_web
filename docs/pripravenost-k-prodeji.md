@@ -28,8 +28,8 @@ Web nesmí nabízet s cenou něco, co neexistuje: obec by si to objednala smlouv
 
 | Stav | Služby |
 | --- | --- |
-| Běží (web s databází a administrací, aplikace v prohlížeči) | web obce, úřední deska, články, akce, krizová hlášení, hlášení závad, žádosti o rezervaci, sazby poplatků, přihlášení úřadu, dvoufázové přihlášení správce, schvalování příspěvků redaktora |
-| Jen v ukázce | skladatel stránek, podweby a vlastní vzhled z úrovní Pokročilý a Advance, řídicí panel |
+| Běží (web s databází a administrací, aplikace v prohlížeči) | web obce, úřední deska, články, akce, krizová hlášení, hlášení závad, žádosti o rezervaci, sazby poplatků, přihlášení úřadu, dvoufázové přihlášení správce, schvalování příspěvků redaktora, vlastní podstránky, hlavní menu a skládání úvodní stránky z bloků |
+| Jen v ukázce | podweby, ankety a vlastní vzhled z úrovní Pokročilý a Advance, řídicí panel |
 | Neexistuje | AI asistent a hlasový bot, brána do budov, SMS, upozornění na telefon, vícestupňové schvalování, digitální doplňky |
 
 Aplikace zatím není v Google Play ani App Store. `[DOPLNIT: termín vydání]`

@@ -48,6 +48,18 @@ describe('Co umíme', () => {
     expect(MATICE.find((r) => r.funkce.startsWith('Vlastní podstránky'))?.hodnoty[0]).toBe('do 30')
   })
 
+  it('hotový skladatel úvodní stránky není označený jen jako ukázka', () => {
+    const [hotove = '', pripravovane = ''] = nactiStranku('co-umime').telo.split('## Co připravujeme')
+    expect(hotove).toContain('vlastní z bloků')
+    expect(pripravovane).not.toMatch(/sklada|úvodní stránk/i)
+    expect(UROVNE.map((u) => u.vUkazce ?? '').join(' ')).not.toMatch(/sklád|úvodní|sloup/i)
+    expect(BLOKY.filter((b) => b.od !== 'Základ').map((b) => [b.nazev, b.od])).toEqual([
+      ['Vlastní odkazy', 'Pokročilý'],
+      ['Na co se lidé ptají', 'Pokročilý'],
+      ['Vlastní text', 'Advance'],
+    ])
+  })
+
   it('role, které systém nerozlišuje, mají stav', () => {
     expect(ROLE.filter((r) => !r.stav).map((r) => r.role)).toEqual(['Správce obce', 'Redaktor'])
   })

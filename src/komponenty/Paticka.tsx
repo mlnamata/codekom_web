@@ -43,8 +43,8 @@ export function Paticka() {
   const telefon = udajFirmy('telefon')
   const email = udajFirmy('e-mail')
   return (
-    <footer className="na-tmave mt-20 bg-noc text-white">
-      <div className="obal grid gap-12 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+    <footer className="na-tmave bg-noc text-white">
+      <div className="obal grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Logo bile />
           <p className="mt-3 text-[17px] text-sediva-tma">Tvoříme kódy pro lidi.</p>

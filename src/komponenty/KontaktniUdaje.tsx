@@ -16,7 +16,8 @@ export function KontaktniUdaje({ vzorZpravy }: { vzorZpravy: string }) {
   const telefon = udajFirmy('telefon')
   const email = udajFirmy('e-mail')
   return (
-    <section aria-label="Kontaktní údaje" className="mt-12 grid items-start gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+    <section aria-label="Kontaktní údaje" className="pas pas-nebe">
+      <div className="obal grid items-start gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
       <div>
         <div className="tabulka-dveri">
           <p className="tabulka-dveri-nazev">{udajFirmy('IČO') ? 'CodeKom s.r.o.' : 'CodeKom'}</p>
@@ -53,6 +54,7 @@ export function KontaktniUdaje({ vzorZpravy }: { vzorZpravy: string }) {
         <p className="mt-1 text-[16px] text-sediva">Zkopírujte ho a doplňte místa v závorkách.</p>
         <div className="dopis-text">{vzorZpravy}</div>
         <KopirovatText text={vzorZpravy} popisek="Zkopírovat zprávu" />
+      </div>
       </div>
     </section>
   )

@@ -25,8 +25,8 @@ Měsíčně bez DPH. Orientační cena, přesnou pošleme v nabídce. Platí ke 
 ### Co obsahují úrovně
 
 - **Základ, píšu obsah:** články, akce, úřední deska, dokumenty a až 30 vlastních podstránek jde do pevných míst šablony, rozvržení se nemění. Pro starostu nebo účetní, 3 uživatelé.
-- **Pokročilý, skládám stránky:** úvodní stránku skládáte z bloků, podstránek máte, kolik chcete, do menu přidáváte vlastní položky, funguje schvalování a podweby organizací obce. 10 uživatelů.
-- **Advance, upravuji skoro vše:** úvodní stránka ve sloupcích, vlastní barvy a písmo, AI asistenta připravujeme. Neomezeně uživatelů.
+- **Pokročilý, skládám stránky:** úvodní stránku si poskládáte z bloků, podstránek máte, kolik chcete, do menu přidáváte vlastní položky, funguje schvalování a podweby organizací obce. 10 uživatelů.
+- **Advance, upravuji skoro vše:** bloky úvodní stránky vedle sebe, vlastní barvy a písmo, AI asistenta připravujeme. Neomezeně uživatelů.
 
 Ve všech úrovních je úřední deska s archivem a záznamem o vyvěšení, povinně zveřejňované informace, prohlášení o přístupnosti a mobilní aplikace pro občany. Na vyšší úroveň můžete přejít kdykoli a obsah se zachová.
 

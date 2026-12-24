@@ -108,7 +108,8 @@ Porovnáno s kódem platformy 24. 12. 2026.
 | Články, akce, úřední deska se záznamem o vyvěšení, krizová hlášení, závady, rezervace, poplatky | Naprogramované v systému | Ukažte v ukázce. Skutečná administrace vypadá jinak, před předvedením si ji projděte. |
 | Schvalování příspěvků správcem, druhý krok přihlášení | Naprogramované v systému | Redaktor napíše, správce zveřejní, nebo vrátí s komentářem. |
 | Vlastní podstránky a hlavní menu | Naprogramované v systému | Základ má 30 podstránek a menu přejmenuje a přeskládá, Pokročilý do něj přidává a vnořuje, Advance má tři úrovně. V ukázce je menu po uložení hned na webu. |
-| Skládání úvodní stránky, podweby, ankety, vlastní barvy a písmo | Jen v ukázce | Zapneme je podle nabídky. Termín napište, jen když ho potvrdí vývoj. |
+| Skládání úvodní stránky | Naprogramované v systému | V Základu ji určuje šablona. Od Pokročilého obec bloky přesune, skryje a přidá vlastní odkazy nebo otázky, v Advance nastaví šířku bloků a přidá vlastní text. V ukázce je změna po uložení hned na webu. |
+| Podweby, ankety, vlastní barvy a písmo | Jen v ukázce | Zapneme je podle nabídky. Termín napište, jen když ho potvrdí vývoj. |
 | Fotogalerie, jazykové verze, rozpočet z účetnictví, participativní rozpočet | Není | Připravujeme, do ceny nepočítejte. |
 
 Než podepíšete první smlouvu, ověřte s vývojem, že systém běží na skutečné doméně. Ke 24. 12. 2026 je veřejně nasazená jen ukázka.

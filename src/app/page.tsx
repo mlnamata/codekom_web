@@ -27,12 +27,12 @@ export const metadata: Metadata = {
 const cenaAsistenta = DIGITALNI_DOPLNKY.find((d) => d.klic === 'ai-asistent')!.cenaOd
 
 /** Moduly s cenou z ceníku, ať starosta hned vidí, co je v základu a co se přikupuje. */
-const MODULY: { nazev: string; text: string; cena: string; dodatek: string }[] = [
-  { nazev: 'Web a úřední deska', text: 'Povinně zveřejňované informace ve struktuře podle vyhlášky č. 515/2020 Sb. a deska s evidencí vyvěšení a sejmutí.', cena: `od ${kc(CENY_WEBU.zaklad[0])}`, dodatek: 'měsíčně' },
-  { nazev: 'Aplikace pro občany', text: 'Oznámení a krizová hlášení v mobilu, vždy jen to nejzávažnější.', cena: 'v ceně webu', dodatek: 've všech úrovních' },
-  { nazev: 'Digitální úřad', text: 'Poplatky, rezervace sálu, hlášení závad a podání. Peníze jdou přímo na účet obce.', cena: `od ${kc(CENA_URADU[0])}`, dodatek: 'měsíčně navíc' },
-  { nazev: 'Chytré budovy', text: 'Topení a čidla, která fungují i bez internetu.', cena: 'připravujeme', dodatek: `předběžně od ${kc(CENA_BUDOVY)} měsíčně za budovu` },
-  { nazev: 'AI asistent', text: 'Odpovídá z dokumentů obce, cituje je a řekne, že je umělá inteligence.', cena: 'připravujeme', dodatek: `bude v úrovni Advance, jinak od ${kc(cenaAsistenta)}` },
+const MODULY: { nazev: string; text: string; cena: string; dodatek: string; cedule: 'modra' | 'bila' | 'zluta' | 'obrys' }[] = [
+  { nazev: 'Web a úřední deska', text: 'Povinně zveřejňované informace ve struktuře podle vyhlášky č. 515/2020 Sb. a deska s evidencí vyvěšení a sejmutí.', cena: `od ${kc(CENY_WEBU.zaklad[0])}`, dodatek: 'měsíčně', cedule: 'modra' },
+  { nazev: 'Aplikace pro občany', text: 'Oznámení a krizová hlášení v mobilu, vždy jen to nejzávažnější.', cena: 'v ceně webu', dodatek: 've všech úrovních', cedule: 'bila' },
+  { nazev: 'Digitální úřad', text: 'Poplatky, rezervace sálu, hlášení závad a podání. Peníze jdou přímo na účet obce.', cena: `od ${kc(CENA_URADU[0])}`, dodatek: 'měsíčně navíc', cedule: 'zluta' },
+  { nazev: 'Chytré budovy', text: 'Topení a čidla, která fungují i bez internetu.', cena: 'připravujeme', dodatek: `předběžně od ${kc(CENA_BUDOVY)} měsíčně za budovu`, cedule: 'obrys' },
+  { nazev: 'AI asistent', text: 'Odpovídá z dokumentů obce, cituje je a řekne, že je umělá inteligence.', cena: 'připravujeme', dodatek: `bude v úrovni Advance, jinak od ${kc(cenaAsistenta)}`, cedule: 'obrys' },
 ]
 
 const DUVODY = [
@@ -70,150 +70,162 @@ export default function Uvod() {
     <>
       <JsonLd data={organizaceJsonLd()} />
 
-      {/* Vlevo sdělení, vpravo cesta a prosklená vývěska, kterou si jde vyzkoušet */}
-      <section className="grid lg:min-h-[660px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)]">
-        <div className="uvod-text na-tmave flex flex-col justify-center bg-noc">
-          <h1 className="text-[38px] font-[850] leading-[1.06] md:text-[56px]">Web, úřední deska a aplikace pro vaši obec</h1>
-          <p className="mt-5 max-w-[34em] md:text-[20px]">Pro starosty, účetní i administrátory obcí a měst všech velikostí. Úřední deska hlídá lhůty sama, obsah píšete do hotové šablony a cenu vidíte předem.</p>
-          <p className="mt-4 text-[22px] font-extrabold text-akcent">Ukážeme vám cestu.</p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/cenik#kalkulacka" className="tlacitko w-full sm:w-auto">
-              Spočítat cenu pro obec
-            </Link>
-            <Link href="/ukazky" className="tlacitko-obrys w-full sm:w-auto">
-              Prohlédnout 23 šablon
-            </Link>
-          </div>
-          <p className="mt-7 max-w-[34em]">
-            Od {kc(CENY_WEBU.zaklad[0])} měsíčně bez DPH, 30 dní na vyzkoušení s vrácením celé ceny, výpověď kdykoli.
-            <span className="stitek mt-1 block">{STITEK_CENY}</span>
-          </p>
+      {/* Pod modrou oblohou krajina přes celou šířku a v ní vývěska, kterou si jde vyzkoušet */}
+      <section className="uvod na-tmave">
+        <div className="uvod-krajina" aria-hidden="true">
+          <Image src="/fotky/uvod-cesta.webp" alt="" fill priority sizes="100vw" />
         </div>
-        <div className="relative isolate flex items-center justify-center overflow-hidden px-4 py-10 md:px-10 lg:justify-start lg:px-12">
-          <Image src="/fotky/uvod-cesta.webp" alt="" fill priority sizes="(min-width: 1024px) 55vw, 100vw" className="-z-10 object-cover object-[32%_50%]" />
-          <Vyveska />
+        <div className="obal uvod-mrizka">
+          <div className="uvod-text">
+            <h1>Web, úřední deska a aplikace pro vaši obec</h1>
+            <p className="mt-6 max-w-[32em] md:text-[21px]">Pro starosty, účetní i administrátory obcí a měst všech velikostí. Úřední deska hlídá lhůty sama, obsah píšete do hotové šablony a cenu vidíte předem.</p>
+            <p className="mt-4 text-[24px] font-extrabold text-akcent">Ukážeme vám cestu.</p>
+            <div className="mb-8 mt-7 flex flex-wrap gap-3">
+              <Link href="/cenik#kalkulacka" className="tlacitko w-full sm:w-auto">
+                Spočítat cenu pro obec
+              </Link>
+              <Link href="/ukazky" className="tlacitko-obrys w-full sm:w-auto">
+                Prohlédnout 23 šablon
+              </Link>
+            </div>
+            <p className="uvod-cena">
+              Od {kc(CENY_WEBU.zaklad[0])} měsíčně bez DPH, 30 dní na vyzkoušení s vrácením celé ceny, výpověď kdykoli.
+              <span className="stitek mt-1 block">{STITEK_CENY}</span>
+            </p>
+          </div>
+          <div className="uvod-deska sloupky">
+            <Vyveska />
+          </div>
         </div>
       </section>
 
-      <section aria-labelledby="sablony" className="obal pt-16 md:pt-24">
-        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
-          <div className="max-w-[38em]">
-            <h2 id="sablony">Podívejte se, jak bude web vypadat</h2>
-            <p className="mt-3">Všech 23 šablon na smyšlené obci Javoří Lhota se 684 obyvateli. Obsah je ve všech stejný, liší se rozvržení, písmo a barvy.</p>
+      <section aria-labelledby="sablony" className="pas pas-nebe overflow-x-clip">
+        <div className="obal">
+          <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-6">
+            <div className="max-w-[44em]">
+              <h2 id="sablony">Podívejte se, jak bude web vypadat</h2>
+              <p className="perex">Všech 23 šablon na smyšlené obci Javoří Lhota se 684 obyvateli. Obsah je ve všech stejný, liší se rozvržení, písmo a barvy.</p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              {demo ? (
+                <a href={demo} className="tlacitko" rel="noopener noreferrer">
+                  Otevřít živou ukázku
+                </a>
+              ) : null}
+              {aplikace ? (
+                <a href={aplikace} className="tlacitko-obrys" rel="noopener noreferrer">
+                  Vyzkoušet aplikaci
+                </a>
+              ) : null}
+            </div>
           </div>
-          <div className="flex flex-wrap gap-3">
-            {demo ? (
-              <a href={demo} className="tlacitko" rel="noopener noreferrer">
-                Otevřít živou ukázku
+          <div className="mt-10">
+            <Karusel popis="Karusel šablon" popisPasu="Seznam 23 šablon">
+              {sablony.map((s) => (
+                <li key={s.klic}>
+                  <Link href={`/ukazky/${s.klic}`} className="group block no-underline">
+                    <Snimek src={s.palety[0]!.snimek} alt={`Úvodní stránka šablony ${s.nazev} pro obec Javoří Lhota, paleta ${s.palety[0]!.nazev}.`} sizes="(min-width: 1280px) 860px, (min-width: 768px) 70vw, 86vw" />
+                    <span className="mt-5 flex flex-wrap items-baseline gap-x-5">
+                      <span className="text-[30px] font-extrabold text-cerna group-hover:underline">{s.nazev}</span>
+                      <span>{velkymPismenem(s.proKoho)}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </Karusel>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="praxe" className="pas pas-deska na-tmave">
+        <div className="obal">
+          <h2 id="praxe">Tři věci, které budete dělat nejčastěji</h2>
+          <p className="perex">Snímky jsou z běžící ukázky smyšlené obce Javoří Lhota. Administraci si můžete proklikat bez přihlášení.</p>
+          <Praxe />
+          {administrace ? (
+            <p className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3">
+              <a href={administrace} className="tlacitko" rel="noopener noreferrer">
+                Vyzkoušet administraci
               </a>
-            ) : null}
-            {aplikace ? (
-              <a href={aplikace} className="tlacitko-obrys" rel="noopener noreferrer">
-                Vyzkoušet aplikaci
-              </a>
-            ) : null}
-          </div>
-        </div>
-        <div className="mt-8">
-          <Karusel popis="Karusel šablon" popisPasu="Seznam 23 šablon">
-            {sablony.map((s) => (
-              <li key={s.klic} className="w-[85%] shrink-0 snap-start sm:w-[calc(50%-12px)] lg:w-[calc((100%-24px)/2)]">
-                <Link href={`/ukazky/${s.klic}`} className="group block no-underline">
-                  <Snimek src={s.palety[0]!.snimek} alt={`Úvodní stránka šablony ${s.nazev} pro obec Javoří Lhota, paleta ${s.palety[0]!.nazev}.`} sizes="(min-width: 1080px) 500px, (min-width: 640px) 50vw, 85vw" />
-                  <span className="mt-3 block text-[22px] font-extrabold group-hover:underline">{s.nazev}</span>
-                  <span className="block text-sediva">{velkymPismenem(s.proKoho)}</span>
-                </Link>
-              </li>
-            ))}
-          </Karusel>
+              <Link href="/prirucky/redaktor" className="odkaz font-bold">
+                Přečíst příručku redaktora
+              </Link>
+            </p>
+          ) : null}
         </div>
       </section>
 
-      <section aria-labelledby="praxe" className="obal pt-16 md:pt-24">
-        <h2 id="praxe">Tři věci, které budete dělat nejčastěji</h2>
-        <p className="mt-3 max-w-[38em]">Snímky jsou z běžící ukázky smyšlené obce Javoří Lhota. Administraci si můžete proklikat bez přihlášení.</p>
-        <Praxe />
-        {administrace ? (
-          <p className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
-            <a href={administrace} className="tlacitko-obrys" rel="noopener noreferrer">
-              Vyzkoušet administraci
-            </a>
-            <Link href="/prirucky/redaktor" className="odkaz font-bold text-akcent-tmavy">
-              Přečíst příručku redaktora
-            </Link>
-          </p>
-        ) : null}
-      </section>
-
-      <section aria-labelledby="moduly" className="mt-16 bg-plocha py-16 md:mt-24 md:py-24">
+      <section aria-labelledby="moduly" className="pas">
         <div className="obal">
           <h2 id="moduly">Jeden systém místo několika dodavatelů</h2>
-          <p className="mt-3 max-w-[38em]">Začnete webem. Další moduly přidáte, až je budete potřebovat.</p>
-          <ul className="mt-8 border-t-2 border-noc">
+          <p className="perex">Začnete webem. Další moduly přidáte, až je budete potřebovat.</p>
+          <ul className="zed">
             {MODULY.map((m) => (
-              <li key={m.nazev} className="grid gap-x-8 gap-y-1 border-b border-[#b9c2ce] py-5 md:grid-cols-[230px_1fr_210px] md:items-baseline">
-                <h3 className="text-[22px]">{m.nazev}</h3>
-                <p>{m.text}</p>
-                <p className="md:text-right">
-                  <span className="text-[20px] font-extrabold text-noc">{m.cena}</span> <span className="text-[16px] text-sediva md:block">{m.dodatek}</span>
+              <li key={m.nazev} className={`zed-${m.cedule}`}>
+                <h3>{m.nazev}</h3>
+                <p className="zed-text">{m.text}</p>
+                <p className="zed-cena">
+                  <strong>{m.cena}</strong> {m.dodatek}
                 </p>
               </li>
             ))}
           </ul>
-          <p className="stitek mt-4">
-            Ceny bez DPH, obec do 500 obyvatel. {STITEK_CENY}
-          </p>
-          <p className="mt-6">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-x-10 gap-y-2">
+            <p className="stitek">Ceny bez DPH, obec do 500 obyvatel. {STITEK_CENY}</p>
             <Link href="/co-umime" className="odkaz font-bold text-akcent-tmavy">
               Co moduly umí a co nedělají
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="duvody" className="pas pas-noc na-tmave">
+        <div className="obal">
+          <h2 id="duvody">Proč si obec vybere CodeKom</h2>
+          <div className="duvody">
+            {DUVODY.map((d) => (
+              <div key={d.nadpis}>
+                <h3 className="text-[26px] tracking-[-0.025em] md:text-[38px] md:leading-[1.08]">{d.nadpis}</h3>
+                <p className="max-md:mt-3 md:text-[20px]">{d.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="urovne" className="pas">
+        <div className="obal">
+          <h2 id="urovne">Kolik času na web máte?</h2>
+          <p className="perex">Podle toho zvolíte úroveň editoru. Přístupnost ani povinné části webu nejde rozbít v žádné z nich a na vyšší úroveň přejdete kdykoli.</p>
+          <div className="mt-10 md:mt-4">
+            <KartyUrovni />
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="spoluprace" className="pas pas-nebe overflow-x-clip">
+        <div className="obal">
+          <h2 id="spoluprace">Od první zprávy ke spuštění webu</h2>
+          <ol className="kroky mt-10 md:mt-14">
+            {KROKY.map(([nadpis, text]) => (
+              <li key={nadpis}>
+                <h3 className="text-[25px] tracking-[-0.015em]">{nadpis}</h3>
+                <p className="mt-2">{text}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-10">
+            <Link href="/prechod" className="tlacitko-obrys">
+              Celý postup přechodu
             </Link>
           </p>
         </div>
       </section>
 
-      <section aria-labelledby="duvody" className="obal pt-16 md:pt-24">
-        <h2 id="duvody" className="max-w-[18ch]">
-          Proč si obec vybere CodeKom
-        </h2>
-        <div className="mt-8 grid gap-x-14 gap-y-9 md:grid-cols-2">
-          {DUVODY.map((d) => (
-            <div key={d.nadpis}>
-              <h3 className="text-[23px]">{d.nadpis}</h3>
-              <p className="mt-2">{d.text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section aria-labelledby="urovne" className="obal pt-16 md:pt-24">
-        <h2 id="urovne">Kolik času na web máte?</h2>
-        <p className="mt-3 max-w-[38em]">Podle toho zvolíte úroveň editoru. Přístupnost ani povinné části webu nejde rozbít v žádné z nich a na vyšší úroveň přejdete kdykoli.</p>
-        <div className="mt-8">
-          <KartyUrovni />
-        </div>
-      </section>
-
-      <section aria-labelledby="spoluprace" className="obal pt-16 md:pt-24">
-        <h2 id="spoluprace">Od první zprávy ke spuštění webu</h2>
-        <ol className="kroky mt-8">
-          {KROKY.map(([nadpis, text]) => (
-            <li key={nadpis}>
-              <h3 className="text-[22px]">{nadpis}</h3>
-              <p className="mt-1.5">{text}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-6">
-          <Link href="/prechod" className="odkaz font-bold text-akcent-tmavy">
-            Celý postup přechodu
-          </Link>
-        </p>
-      </section>
-
-      <section aria-labelledby="otazky" className="obal grid gap-8 pt-16 md:grid-cols-[300px_1fr] md:gap-14 md:pt-24">
+      <section aria-labelledby="otazky" className="obal grid gap-8 pt-16 md:grid-cols-[5fr_7fr] md:gap-20 md:pt-28">
         <div>
           <h2 id="otazky">Na co se starostové ptají</h2>
-          <p className="mt-4">
+          <p className="mt-6">
             <Link href="/ke-stazeni#caste-otazky" className="odkaz font-bold text-akcent-tmavy">
               Všechny časté otázky
             </Link>
@@ -233,9 +245,7 @@ export default function Uvod() {
         </div>
       </section>
 
-      <div className="obal">
-        <VyzvaSekce nadpis="Připravíme nabídku pro radu" />
-      </div>
+      <VyzvaSekce nadpis="Připravíme nabídku pro radu" />
     </>
   )
 }

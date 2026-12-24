@@ -44,23 +44,25 @@ export function GalerieSablon({ sablony }: { sablony: PolozkaGalerie[] }) {
           </button>
         ))}
       </div>
-      <p role="status" className="mt-4 text-sediva">
+      <p role="status" className="mt-5 font-bold text-noc">
         {pocetSablon(vidim.length)}
       </p>
-      <ul className="mt-6 grid gap-x-8 gap-y-12 sm:grid-cols-2">
+      <ul className="galerie mt-6">
         {vidim.map((s) => (
           <li key={s.klic}>
-            <Link href={`/ukazky/${s.klic}`} className="group block no-underline">
-              <Snimek src={s.snimek} alt={`Úvodní stránka šablony ${s.nazev} pro obec Javoří Lhota, paleta ${s.paleta}.`} sizes="(min-width: 1080px) 500px, (min-width: 640px) 50vw, 100vw" />
-              <span className="mt-3 flex items-center justify-between gap-4">
-                <span className="text-[24px] font-extrabold text-cerna group-hover:underline">{s.nazev}</span>
-                <span className="flex gap-1.5" aria-hidden="true">
-                  {s.barvy.map((b, i) => (
-                    <span key={i} className="h-5 w-8 rounded-sm" style={{ background: b }} />
-                  ))}
+            <Link href={`/ukazky/${s.klic}`} className="group no-underline">
+              <Snimek src={s.snimek} alt={`Úvodní stránka šablony ${s.nazev} pro obec Javoří Lhota, paleta ${s.paleta}.`} sizes="(min-width: 1280px) 830px, (min-width: 640px) 66vw, 100vw" />
+              <span className="block">
+                <span className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+                  <span className="galerie-nazev text-[30px] font-extrabold leading-tight text-cerna group-hover:underline">{s.nazev}</span>
+                  <span className="flex" aria-hidden="true">
+                    {s.barvy.map((b, i) => (
+                      <span key={i} className="h-7 w-10 first:rounded-l-md last:rounded-r-md" style={{ background: b }} />
+                    ))}
+                  </span>
                 </span>
+                <span className="mt-1 block">{velkymPismenem(s.proKoho)}</span>
               </span>
-              <span className="mt-0.5 block text-sediva">{velkymPismenem(s.proKoho)}</span>
             </Link>
           </li>
         ))}

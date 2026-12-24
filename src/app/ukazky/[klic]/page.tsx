@@ -39,65 +39,63 @@ export default async function DetailSablony({ params }: { params: Promise<{ klic
   const odkazy = s.palety.map((p) => odkazDema(s.klic, p.index))
 
   return (
-    <div className="obal">
-      <nav aria-label="Drobečková navigace" className="pt-6 text-[14px] text-sediva">
-        <Link href="/ukazky" className="inline-flex min-h-11 items-center underline hover:text-text hover:no-underline">
-          Šablony
-        </Link>
-        <span className="mx-2 text-linka" aria-hidden="true">
-          /
-        </span>
-        <span aria-current="page" className="font-medium text-text">
-          {s.nazev}
-        </span>
-      </nav>
-
-      <h1 className="mt-2 text-[38px] md:text-[56px]">Šablona {s.nazev}</h1>
-      <p className="mt-2 text-[20px]">{velkymPismenem(s.proKoho)}</p>
+    <>
+      <div className="obal pt-4">
+        <nav aria-label="Drobečková navigace" className="text-[16px]">
+          <ol className="flex gap-2">
+            <li>
+              <Link href="/ukazky" className="inline-flex min-h-11 items-center text-sediva underline">
+                Šablony
+              </Link>
+            </li>
+            <li aria-current="page" className="inline-flex min-h-11 items-center font-semibold">
+              {s.nazev}
+            </li>
+          </ol>
+        </nav>
+        <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-4 pb-10 pt-4">
+          <h1 className="text-[44px] leading-none tracking-[-0.03em] md:text-[88px]">Šablona {s.nazev}</h1>
+          <p className="max-w-[24em] text-[20px] md:text-[23px]">{velkymPismenem(s.proKoho)}</p>
+        </div>
+      </div>
 
       <section aria-label="Ukázka šablony a barevné varianty">
-        <PrepinacPalet nazev={s.nazev} palety={s.palety} odkazyDema={odkazy} aplikace={odkazAplikace()} />
+        <PrepinacPalet nazev={s.nazev} palety={s.palety} odkazyDema={odkazy} aplikace={odkazAplikace()} mobil={s.snimekMobil} />
       </section>
 
-      <div className="mt-16 grid items-start gap-10 md:grid-cols-[1fr_300px] md:gap-16">
-        <div>
-          <section aria-labelledby="cim-se-lisi">
-            <h2 id="cim-se-lisi">Čím se šablona liší</h2>
-            <p className="mt-3 text-[20px]">{velkymPismenem(s.cimSeLisi)}</p>
-            <p className="mt-4 max-w-[60ch]">Všechny šablony mají úřední desku, rychlé úkony, kontakt na úřad a povinnou patičku a na telefonu sbalené menu.</p>
-          </section>
-          <section aria-labelledby="foto-uvod" className="mt-12">
-            <h2 id="foto-uvod">Co do ní dodáte</h2>
-            <p className="mt-3 max-w-[60ch]">Znak obce, kontakty a vlastní fotku do úvodu. Fotka v ukázce je jen ilustrační, vytvořila ji umělá inteligence.</p>
-          </section>
-          <p className="mt-10">
+      <div className="obal grid items-start gap-12 py-16 md:grid-cols-2 md:gap-20 md:py-24">
+        <section aria-labelledby="cim-se-lisi">
+          <h2 id="cim-se-lisi" className="md:!text-[40px]">Čím se šablona liší</h2>
+          <p className="mt-4 text-[21px]">{velkymPismenem(s.cimSeLisi)}</p>
+          <p className="mt-4">Všechny šablony mají úřední desku, rychlé úkony, kontakt na úřad a povinnou patičku a na telefonu sbalené menu.</p>
+        </section>
+        <section aria-labelledby="foto-uvod">
+          <h2 id="foto-uvod" className="md:!text-[40px]">Co do ní dodáte</h2>
+          <p className="mt-4 text-[21px]">Znak obce, kontakty a vlastní fotku do úvodu. Fotka v ukázce je jen ilustrační, vytvořila ji umělá inteligence.</p>
+          <p className="mt-8">
             <Link href="/cenik#kalkulacka" className="tlacitko">
               Spočítat cenu pro naši obec
             </Link>
           </p>
-        </div>
-        <figure className="mx-auto w-[280px] md:w-full">
-          <div className="overflow-hidden rounded-[34px] border-[9px] border-[#23272e] bg-white">
-            <img src={s.snimekMobil} alt={`Úvodní stránka šablony ${s.nazev} na telefonu, paleta ${s.palety[0]!.nazev}.`} width={375} height={800} loading="lazy" className="h-auto w-full" />
-          </div>
-          <figcaption className="mt-3 text-[16px] text-sediva">Na telefonu se menu sbalí a obsah jde pod sebou ve stejném pořadí.</figcaption>
-        </figure>
+        </section>
       </div>
 
       {/* Navigace na předchozí a další šablonu */}
-      <nav aria-label="Další šablony" className="mt-16 flex flex-wrap justify-between gap-4 border-t border-linka pt-4 text-[20px] font-bold">
+      <nav aria-label="Další šablony" className="bg-plocha text-[21px] font-bold">
+        <div className="obal flex flex-wrap justify-between gap-x-10 py-5">
         <Link href={`/ukazky/${predchozi.klic}`} className="odkaz text-akcent-tmavy">
           Předchozí: {predchozi.nazev}
         </Link>
         <Link href={`/ukazky/${dalsi.klic}`} className="odkaz text-akcent-tmavy">
           Další: {dalsi.nazev}
         </Link>
+        </div>
       </nav>
 
       <VyzvaSekce
         nadpis={`Zaujala vás šablona ${s.nazev}?`}
         perex="Napište jméno obce. Připravíme nabídku s touto šablonou, vaším znakem a kontakty."
       />
-    </div>
+    </>
   )
 }

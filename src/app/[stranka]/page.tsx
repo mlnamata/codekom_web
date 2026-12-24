@@ -53,10 +53,14 @@ function rozeberUvod(uvodText: string) {
 
 /** Doplněk úvodu (kontakty, seznamy, další odstavce) pod úvodním pásem. */
 function DoplnekUvodu({ md }: { md: string }) {
-  if (!md) return null
+  const html = naHtml(md)
+  // Odstavec s nedoplněnými údaji návštěvník nevidí, prázdný pás by byl jen mezera.
+  if (!html.replace(/<[^>]+>/g, '').trim()) return null
   return (
-    <div className="prosa mt-10">
-      <Markdown html={naHtml(md)} />
+    <div className="obal pt-12">
+      <div className="prosa">
+        <Markdown html={html} />
+      </div>
     </div>
   )
 }
@@ -66,7 +70,7 @@ function perex(text: string): ReactNode[] {
   return (zobrazitZnacky() ? text : proNavstevnika(text)).split(/(\[[^\]]+\]\([^)]+\))/g).map((kus, i) => {
     const m = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(kus)
     return m ? (
-      <Link key={i} href={m[2]!} className="font-semibold text-akcent-tmavy underline hover:no-underline">
+      <Link key={i} href={m[2]!} className="font-semibold underline hover:no-underline">
         {m[1]}
       </Link>
     ) : (
@@ -150,16 +154,17 @@ function KeStazeni({ soubor }: { soubor: string }) {
       />
       <DoplnekUvodu md={doplnek} />
 
-      <section id="dokumenty" aria-labelledby="dokumenty-nadpis" className="mt-14 scroll-mt-24">
+      <section id="dokumenty" aria-labelledby="dokumenty-nadpis" className="pas pas-nebe scroll-mt-16">
+        <div className="obal">
         <h2 id="dokumenty-nadpis">Dokumenty</h2>
-        <ul className="mt-6 border-t-2 border-noc">
+        <ul className="listy">
           {soubory.map((f, i) => {
             const popis = (popisy[i] ?? '').replace(/^- \*\*[^*]+\*\*\s*/, '')
             return (
-              <li key={f.soubor} className="grid gap-x-8 gap-y-3 border-b border-linka py-5 md:grid-cols-[1fr_auto] md:items-center">
+              <li key={f.soubor} className="listy-dokument">
                 <div>
-                  <h3 className="text-[21px]">{f.nazev}</h3>
-                  {popis ? <div className="prosa mt-1 max-w-[62ch]" dangerouslySetInnerHTML={{ __html: naHtml(popis) }} /> : null}
+                  <h3 className="text-[25px] tracking-[-0.015em]">{f.nazev}</h3>
+                  {popis ? <div className="prosa mt-3" dangerouslySetInnerHTML={{ __html: naHtml(popis) }} /> : null}
                 </div>
                 <a href={`/ke-stazeni/${f.soubor}`} className="tlacitko-obrys" download>
                   Stáhnout PDF, {velikostSouboru(f.velikostKb)}<span className="sr-only">: {f.nazev}</span>
@@ -168,9 +173,11 @@ function KeStazeni({ soubor }: { soubor: string }) {
             )
           })}
         </ul>
+        </div>
       </section>
 
-      <div className="mt-16 space-y-12">
+      <div className="kniha">
+        <div className="obal">
         {ostatni.map((x) => (
           <Sekce key={x.nadpis} nadpis={x.nadpis}>
             <div className="prosa">
@@ -179,12 +186,16 @@ function KeStazeni({ soubor }: { soubor: string }) {
             {x.nadpis === 'Vzor usnesení' ? <KopirovatText text={textUsneseni(x.telo)} popisek="Zkopírovat text usnesení" /> : null}
           </Sekce>
         ))}
+        </div>
       </div>
 
-      <h2 id="caste-otazky" className="mt-20 scroll-mt-28">
-        Časté otázky
-      </h2>
-      <div className="mt-8 space-y-10">
+      <div className="pas-noc na-tmave">
+        <h2 id="caste-otazky" className="obal scroll-mt-16 py-10 md:py-16">
+          Časté otázky
+        </h2>
+      </div>
+      <div className="kniha">
+        <div className="obal">
         {casti(faq).casti.map((x) => (
           <Sekce key={x.nadpis} nadpis={x.nadpis}>
             <div className="prosa">
@@ -192,6 +203,7 @@ function KeStazeni({ soubor }: { soubor: string }) {
             </div>
           </Sekce>
         ))}
+        </div>
       </div>
       <JsonLd data={faqJsonLd([s.telo, faq])} />
 
@@ -206,7 +218,7 @@ function KeStazeni({ soubor }: { soubor: string }) {
 /** Část stránky Kontakt, kterou vykresluje KontaktniUdaje. */
 const VZOR_ZPRAVY = 'Vzor zprávy'
 
-/** Podstránka z textu: nadpis v ceduli a pod ním části s nadpisem vlevo a textem vpravo. */
+/** Podstránka z textu: vjezd s cedulí a pod ním části s nadpisem v modrém okraji a textem vpravo. */
 function ObecnaStranka({ s }: { s: { soubor: string; telo: string; title: string } }) {
   const { uvod, casti: c } = casti(s.telo)
   const { nadpis, zbytek, doplnek } = rozeberUvod(uvod)
@@ -218,7 +230,8 @@ function ObecnaStranka({ s }: { s: { soubor: string; telo: string; title: string
 
       {s.soubor === 'kontakt' ? <KontaktniUdaje vzorZpravy={c.find((x) => x.nadpis === VZOR_ZPRAVY)?.telo.trim() ?? ''} /> : <DoplnekUvodu md={doplnek} />}
 
-      <div className="mt-14 space-y-12">
+      <div className="kniha">
+        <div className="obal">
         {sekce.map((x) => {
           const { uvod: podUvod, podsekce } = rozdelPodsekce(x.telo)
           return (
@@ -232,8 +245,8 @@ function ObecnaStranka({ s }: { s: { soubor: string; telo: string; title: string
               {podsekce.length ? (
                 <div className={`grid gap-x-12 gap-y-9 md:grid-cols-2 ${podUvod ? 'mt-7' : ''}`}>
                   {podsekce.map((sub) => (
-                    <div key={sub.nadpis} className="min-w-0">
-                      <h3 className="text-[21px]">{sub.nadpis}</h3>
+                    <div key={sub.nadpis} className="min-w-0 md:has-[.tabulka]:col-span-2">
+                      <h3 className="text-[23px]">{sub.nadpis}</h3>
                       <div className="prosa mt-2">
                         <Markdown html={naHtml(sub.telo, { nazev: sub.nadpis })} />
                       </div>
@@ -251,6 +264,7 @@ function ObecnaStranka({ s }: { s: { soubor: string; telo: string; title: string
             </Sekce>
           )
         })}
+        </div>
       </div>
 
       {s.soubor === 'kontakt' ? null : <VyzvaSekce />}
@@ -263,9 +277,5 @@ export default async function Stranka({ params }: { params: Promise<{ stranka: s
   const s = stranky().find((x) => x.adresa === `/${stranka}`)
   if (!s) notFound()
 
-  return (
-    <div className="obal">
-      {s.soubor === 'ke-stazeni' ? <KeStazeni soubor={s.soubor} /> : <ObecnaStranka s={s} />}
-    </div>
-  )
+  return s.soubor === 'ke-stazeni' ? <KeStazeni soubor={s.soubor} /> : <ObecnaStranka s={s} />
 }

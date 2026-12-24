@@ -32,10 +32,10 @@ export function SnimkyModulu({ modul }: { modul: string }) {
       {snimky.map((s) =>
         s.telefon ? (
           <div key={s.src} className="telefon">
-            <Image src={s.src} alt={s.alt} width={640} height={s.vyska} sizes="200px" />
+            <Image src={s.src} alt={s.alt} width={640} height={s.vyska} sizes="230px" />
           </div>
         ) : (
-          <Image key={s.src} src={s.src} alt={s.alt} width={1200} height={s.vyska} sizes="(min-width: 1080px) 520px, 100vw" className="snimky-modulu-sprava" />
+          <Image key={s.src} src={s.src} alt={s.alt} width={1200} height={s.vyska} sizes="(min-width: 1080px) 620px, 100vw" className="snimky-modulu-sprava" />
         ),
       )}
     </div>

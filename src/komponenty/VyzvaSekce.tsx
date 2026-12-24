@@ -7,7 +7,7 @@ export interface TlacitkoVyzvy {
   primarni?: boolean
 }
 
-/** Závěr stránky ve tvaru žluté směrovky: co má obec udělat teď. Vyplněný telefon a e-mail jsou vidět přímo tady. */
+/** Závěr stránky ve tvaru žluté směrovky přes celou šířku okna (patří mimo `.obal`): co má obec udělat teď. Vyplněný telefon a e-mail jsou vidět přímo tady. */
 export function VyzvaSekce({
   nadpis = 'Napište nám',
   perex,
@@ -29,10 +29,11 @@ export function VyzvaSekce({
       ? (perex ?? 'Napište, jak se obec jmenuje a co se vám na dnešním webu nelíbí. Odpovíme a pošleme nabídku, kterou můžete předložit radě.')
       : 'Vyberte velikost obce a co potřebujete. Dostanete cenu, podklad pro radu na jednu stranu a text poptávky.'
   return (
-    <section aria-labelledby="vyzva" className="smerovka mt-20 md:mt-24">
+    <section aria-labelledby="vyzva" className="smerovka-pas">
+      <div className="smerovka">
       <div>
         <h2 id="vyzva">{nadpis}</h2>
-        <p className="mt-3 max-w-[56ch] text-balance">{text}</p>
+        <p className="mt-4 max-w-[52ch] text-balance md:text-[20px]">{text}</p>
         {telefon || email ? (
           <p className="mt-4 flex flex-wrap gap-x-8 text-[20px] font-bold">
             {telefon ? (
@@ -54,6 +55,7 @@ export function VyzvaSekce({
             {t.text}
           </Link>
         ))}
+      </div>
       </div>
     </section>
   )
