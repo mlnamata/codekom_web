@@ -18,7 +18,7 @@ Pro starostu, účetní a každého, kdo web obce spravuje.
 - Povinně zveřejňované informace ve struktuře podle vyhlášky č. 515/2020 Sb.
 - Elektronická úřední deska s evidencí vyvěšení a sejmutí. Dokument, který už na desce visel, nejde smazat a každá změna se uloží jako nová verze.
 - Po posledním dni vyvěšení dokument přejde do archivu, nebo z webu zmizí, je-li označený „Po sejmutí nezveřejňovat“. To je výchozí volba.
-- Přístupnost: web stavíme podle WCAG 2.2 AA a editor nepustí do publikace změnu, která přístupnost rozbije. Každý web má prohlášení o přístupnosti.
+- Přístupnost: web stavíme podle WCAG 2.2 AA obrázek bez popisu editor neuloží a barevné varianty šablon mají ověřený kontrast. Každý web má prohlášení o přístupnosti.
 
 Editor má tři úrovně. Základ: píšete obsah. Pokročilý: skládáte stránky. Advance: upravujete skoro vše. Podrobnosti jsou v [ceníku](/cenik).
 
@@ -49,12 +49,12 @@ Pro občany, kteří chtějí věci vyřídit bez cesty na úřad, a pro úřad,
 - Místní poplatky, například za odpad a ze psů, s QR platbou.
 - Rezervace sálu a dalších prostor se schválením obcí.
 - Hlášení závad s fotkou a popisem místa. Občan dostane číslo a sleduje, jak se hlášení řeší.
-- Formuláře a průvodce životními situacemi: co vyřídíte online, kdy musíte na úřad a co proběhne samo.
+- Průvodce životními situacemi: co vyřídíte online, kdy musíte na úřad a co proběhne samo.
 - Peníze občanů jdou přímo na účet obce. CodeKom peníze nikdy nedrží.
 
 Každá online služba má na stránce i cestu přes úřad: telefon, úřední hodiny a adresu.
 
-Co nedělá: nenahrazuje spisovou službu ani účetnictví obce, napojuje se na ně. Hlášení závady není úřední podání podle správního řádu. Přihlášení Identitou občana připravujeme, podmínky napojení ještě ověřujeme.
+Co nedělá: nenahrazuje spisovou službu ani účetnictví obce, napojení na ně připravujeme. Hlášení závady není úřední podání podle správního řádu. Přihlášení Identitou občana připravujeme, podmínky napojení ještě ověřujeme.
 
 ## Chytré budovy
 
@@ -98,6 +98,20 @@ Kromě Chytrých budov a AI asistenta chystáme i tyhle věci, hotové zatím ne
 - Obnovení starší verze stránky.
 - Návrhy textu od umělé inteligence: zkrácení článku, verze v prostém jazyce, popis obrázku a oprava pravopisu.
 - Vlastní kód na stránce, oddělený tak, aby nerozbil zbytek webu.
+- Vlastní podstránky ze tří typů: text, rozcestník a kontakt.
+- Fotogalerie z akcí a další bloky, například formulář, tabulka, časová osa nebo odpočet.
+- Opakované bloky, třeba kontakt na úřad na více stránkách najednou, a široké menu se sloupci (mega menu).
+- Jazykové verze webu.
+- Kontrola přístupnosti celé stránky před zveřejněním. Dnes editor hlídá popis obrázků a kontrast barev.
+- Role schvalovatel a úřední deska, vlastní role po sekcích webu a vícestupňové schvalování.
+- Video kurz pro redaktory.
+
+### Rozpočet a účetnictví
+
+- Rozpočet obce načtený z účetního programu.
+- Upozornění na termíny rozpočtu a závěrečného účtu.
+- Participativní rozpočet: občané navrhují a vybírají, co se v obci postaví.
+- Napojení na spisovou službu a účetnictví.
 
 ### Čidla a doprava
 

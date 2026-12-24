@@ -84,6 +84,7 @@ export default async function DetailUrovne({ params }: { params: Promise<{ urove
             <li key={t}>{t}</li>
           ))}
         </ul>
+        <p className="mt-6 max-w-[46em]">{u.vUkazce} Kdy to zapneme u vaší obce, napíšeme v nabídce.</p>
       </section>
 
       <section aria-labelledby="obrazovky-admin" className="mt-20">
@@ -118,8 +119,8 @@ export default async function DetailUrovne({ params }: { params: Promise<{ urove
           {[
             'Úřední deska s archivem a záznamem o vyvěšení, který nejde smazat.',
             'Povinně zveřejňované informace, prohlášení o přístupnosti a GDPR.',
-            'Kontrola přístupnosti před publikací, která chybu nepustí na web.',
-            'Hlídání lhůt: rozpočet, závěrečný účet, sejmutí z desky.',
+            'Po posledním dni vyvěšení se dokument z desky sejme sám.',
+            'Popis u každého obrázku je povinný, bez něj ho editor neuloží.',
             'Aplikace pro občany s články, úřední deskou a krizovými hlášeními.',
             'Přechod na vyšší úroveň kdykoli, obsah se zachová.',
           ].map((t) => (

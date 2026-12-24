@@ -64,7 +64,7 @@ Orientační ceny bez DPH podle ceníku platného ke 4. 11. 2026. Vždy řeknět
 | 1 200 obyvatel | Pokročilý a Digitální úřad | od 2 490 Kč | od 8 900 Kč | od 38 780 Kč |
 | 4 000 obyvatel | Advance a Digitální úřad | od 5 790 Kč | od 14 900 Kč | od 84 380 Kč |
 
-Chytré budovy, AI asistent, hlasový bot, SMS, rozhlas a digitální doplňky ještě neběží. Do ceny je nepočítejte a neslibujte termín. Když o ně má obec zájem, zapište to do poptávky zvlášť, kalkulačka to umí. Skladatel stránek, schvalování, podweby a vlastní vzhled ukazujte v ukázce a řekněte, že u obce je zapneme podle nabídky.
+Chytré budovy, AI asistent, hlasový bot, SMS, rozhlas a digitální doplňky ještě neběží. Do ceny je nepočítejte a neslibujte termín. Když o ně má obec zájem, zapište to do poptávky zvlášť, kalkulačka to umí. Skladatel stránek, podweby, ankety a vlastní vzhled ukazujte v ukázce a řekněte, že u obce je zapneme podle nabídky.
 
 ## Co obce namítají
 
@@ -89,22 +89,28 @@ Tyhle věci web uvádí jako připravované nebo neověřené. Do nabídky patř
 - Společná správa více obcí pro mikroregion nebo MAS
 - Přihlášení Identitou občana
 - Naplánované zveřejnění, obnovení starší verze stránky, návrhy textu od umělé inteligence a vlastní kód
+- Vlastní podstránky, fotogalerii, opakované bloky, mega menu a jazykové verze
+- Rozpočet z účetnictví, hlídání termínů rozpočtu a závěrečného účtu, participativní rozpočet
+- Kontrolu přístupnosti celé stránky. Editor hlídá popis obrázků a kontrast barev, nic víc
+- Role schvalovatel a úřední deska, vlastní role a video kurz
 - Všechno ostatní z části „Co připravujeme“ na stránce Co umíme
 - Přesný počet dní na převod webu, dokud ho nemáte změřený
 - Získání dotace: pomáháme s podklady, o dotaci rozhoduje poskytovatel
 - Že web splní zákon o přístupnosti za obec: za dokumenty, které vkládá, odpovídá obec
 - Že krizové hlášení nahradí sirény nebo varovný systém IZS
 
-## Ověřte, než to slíbíte
+## Co ukázat a jak o tom mluvit
 
-Tyhle funkce jsou v přehledu úrovní, v ukázce administrace je ale nenajdete. Než je dáte do nabídky, potvrďte si s vývojem, že fungují.
+Porovnáno s kódem platformy 24. 12. 2026.
 
-- Jazykové verze webu
-- Rozpočet načtený z účetnictví
-- Participativní rozpočet
-- Opakované bloky a mega menu
-- Hlídání lhůt rozpočtu a závěrečného účtu
-- Kontrola přístupnosti, která nepustí chybu na web
+| Co | Stav | Co říct |
+| --- | --- | --- |
+| Články, akce, úřední deska se záznamem o vyvěšení, krizová hlášení, závady, rezervace, poplatky | Naprogramované v systému | Ukažte v ukázce. Skutečná administrace vypadá jinak, před předvedením si ji projděte. |
+| Schvalování příspěvků správcem, druhý krok přihlášení | Naprogramované v systému | Redaktor napíše, správce zveřejní, nebo vrátí s komentářem. |
+| Úprava menu, skládání úvodní stránky, podweby, ankety, vlastní barvy a písmo | Jen v ukázce | Zapneme je podle nabídky. Termín napište, jen když ho potvrdí vývoj. |
+| Podstránky, fotogalerie, jazykové verze, rozpočet z účetnictví, participativní rozpočet | Není | Připravujeme, do ceny nepočítejte. |
+
+Než podepíšete první smlouvu, ověřte s vývojem, že systém běží na skutečné doméně. Ke 24. 12. 2026 je veřejně nasazená jen ukázka.
 
 ## Po schůzce
 

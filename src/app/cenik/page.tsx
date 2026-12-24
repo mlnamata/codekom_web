@@ -74,7 +74,7 @@ const NASAZENI = [
   'Nastavení šablony, znak a kontakty obce',
   'Převod základního obsahu a přesměrování starých adres',
   'Spuštění elektronické úřední desky a aplikace pro občany',
-  'Zaškolení: video kurz, u Pokročilého navíc 1 hodina online, u Advance 2 hodiny na místě',
+  'Zaškolení: příručka redaktora, u Pokročilého navíc 1 hodina online, u Advance 2 hodiny na místě',
 ]
 
 const DOSTUPNE = DIGITALNI_DOPLNKY.filter((d) => !PRIPRAVUJEME.has(d.klic))

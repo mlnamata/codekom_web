@@ -29,7 +29,7 @@ Javoří Lhota je smyšlená obec s 684 obyvateli. Všechna data v ukázce jsou 
 
 ### Méně práce pro starostu a účetní
 
-Základní úroveň editoru je navržená pro člověka, který má na web jednu až dvě hodiny týdně. Články, akce a dokumenty se píší do pevných míst šablony, rozvržení nejde rozbít. Lhůty hlídá systém.
+Základní úroveň editoru je navržená pro člověka, který má na web jednu až dvě hodiny týdně. Články, akce a dokumenty se píší do pevných míst šablony, rozvržení nejde rozbít. Konec vyvěšení na úřední desce hlídá systém.
 
 ### Úřední deska, na kterou se dá spolehnout
 
@@ -37,7 +37,7 @@ Dokument, který už na desce visel, nejde smazat. Každá změna se uloží jak
 
 ### Přístupnost podle zákona a data v EU
 
-Web stavíme podle WCAG 2.2 AA, zákon o přístupnosti (č. 99/2019 Sb.) vyžaduje úroveň 2.1 AA. Editor nepustí do publikace změnu, která přístupnost rozbije. Data obce zůstávají v Evropské unii.
+Web stavíme podle WCAG 2.2 AA, zákon o přístupnosti (č. 99/2019 Sb.) vyžaduje úroveň 2.1 AA. Obrázek bez popisu editor neuloží a barevné varianty šablon mají ověřený kontrast. Data obce zůstávají v Evropské unii.
 
 ### Férové podmínky
 

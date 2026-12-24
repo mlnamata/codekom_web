@@ -65,9 +65,9 @@ Podle přílohy B3 smlouvy o zpracování:
 
 Obce jsou povinným subjektem podle zákona č. 99/2019 Sb., o přístupnosti internetových stránek a mobilních aplikací. Metodický pokyn Digitální a informační agentury požaduje normu EN 301 549 V3.2.1, tedy úroveň WCAG 2.1 AA.
 
-Weby obcí stavíme podle novější WCAG 2.2 AA. Editor před publikací zkontroluje přístupnost a změnu, která ji rozbije, nepustí ven. Každý web má prohlášení o přístupnosti a odkaz na něj v patičce.
+Weby obcí stavíme podle novější WCAG 2.2 AA. Obrázek bez popisu editor neuloží a barevné varianty šablon mají ověřený kontrast. Kontrolu celé stránky před zveřejněním připravujeme. Každý web má prohlášení o přístupnosti a odkaz na něj v patičce.
 
-Za přístupnost obsahu, který obec vloží, například naskenovaných dokumentů, odpovídá obec. Editor na nepřístupné PDF upozorní.
+Za přístupnost obsahu, který obec vloží, například naskenovaných dokumentů, odpovídá obec.
 
 {/* kotva: uredni-deska */}
 

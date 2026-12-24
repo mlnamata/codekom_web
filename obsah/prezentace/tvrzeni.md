@@ -46,6 +46,7 @@ Zkratky zdrojů: A, B, D = části `docs/pravni-dokumenty.md` (návrhy ke kontro
 | Katalog součástí pro chytrou obec od 1 490 Kč | cenik | požadavek zakladatele 4. 11. 2026 | 2026-11-04 | orientacni |
 | Doplňkové služby pro obce: archiv od 2 900 Kč, školení od 3 500 Kč | cenik | požadavek zakladatele 4. 11. 2026 | 2026-11-04 | orientacni |
 | Připravujeme (na webu označené jako připravované): editor webu: naplánované zveřejnění, obnovení starší verze, návrhy textu od AI, vlastní kód | co-umime, urovne | potvrdil zakladatel 23. 12. 2026: funkce nejsou hotové | 2026-12-23 | hypoteza |
+| Připravujeme (na webu označené jako připravované): vlastní podstránky, fotogalerie a další bloky, opakované bloky, mega menu, jazykové verze, kontrola přístupnosti celé stránky, další role, video kurz, rozpočet z účetnictví, hlídání termínů rozpočtu a závěrečného účtu, participativní rozpočet, napojení na spisovou službu | co-umime, urovne | kód platformy codecom 2ebfad2 (apps/web/src/collections, hooks) a zkouška nad databází 24. 12. 2026: v systému nejsou | 2026-12-24 | overeno |
 | Připravujeme (na webu označené jako připravované): senzorika, IoT a živá data: senzory, technika na mapě, parkování, odjezdy spojů | co-umime | požadavek zakladatele 4. 11. 2026 | 2026-11-04 | hypoteza |
 | Připravujeme (na webu označené jako připravované): komunitní sdílení: půjčovna nářadí, sousedský bazar, spolujízda, burza brigád | co-umime | požadavek zakladatele 4. 11. 2026 | 2026-11-04 | hypoteza |
 | Připravujeme (na webu označené jako připravované): správa majetku: obecní byty, komunitní energetika, digitální pasport hřbitova | co-umime | požadavek zakladatele 4. 11. 2026 | 2026-11-04 | hypoteza |
@@ -120,7 +121,8 @@ Zkratky zdrojů: A, B, D = části `docs/pravni-dokumenty.md` (návrhy ke kontro
 | Obce jsou povinným subjektem podle zákona č. 99/2019 Sb. | bezpecnost-a-pravo, pristupnost | https://www.epravo.cz/top/zakony/sbirka-zakonu/sb/2019/99 (research/poznamky/web_obce_a_prodej.md) | 2026-11-03 | overeno |
 | Metodický pokyn DIA požaduje EN 301 549 V3.2.1, tedy WCAG 2.1 AA | bezpecnost-a-pravo, pristupnost, faq, uvod | https://www.dia.gov.cz/wp-content/uploads/2023/06/Metodicky_pokyn_-_pristupnost_internetovych_stranek_a_mobilnich_aplikaci_v1-6-DIA.pdf | 2026-11-03 | overeno |
 | Weby stavíme podle WCAG 2.2 AA | uvod, co-umime, bezpecnost-a-pravo, faq, pristupnost | CLAUDE.md, prompty 01, 06, 07 | 2026-11-04 | hypoteza |
-| Editor nepustí do publikace změnu, která rozbije přístupnost | uvod, co-umime, bezpecnost-a-pravo, faq | docs/navrh-platformy/04-admin-editor.md | 2026-11-04 | hypoteza |
+| Obrázek bez popisu editor neuloží | uvod, co-umime, bezpecnost-a-pravo, faq, urovne | kód platformy codecom 2ebfad2 (apps/web/src/collections, hooks) a zkouška nad databází 24. 12. 2026 | 2026-12-24 | overeno |
+| Barevné varianty šablon mají ověřený kontrast (všech 69 palet) | uvod, co-umime, bezpecnost-a-pravo, faq | codecom packages/tokeny/test/tokeny.test.ts | 2026-12-24 | overeno |
 | Pro firmu CodeKom zákon č. 99/2019 Sb. povinný není | pristupnost | zákon č. 99/2019 Sb. § 3 (povinné subjekty), research | 2026-11-03 | overeno |
 | Web CodeKom je v částečném souladu, úplný soulad až po testech a ručním průchodu | pristupnost | prompty/06-prezentacni-web.md (prohlášení o přístupnosti) | 2026-11-04 | hypoteza |
 | Struktura povinně zveřejňovaných informací podle vyhlášky č. 515/2020 Sb. | uvod, co-umime | https://www.epravo.cz/top/zakony/sbirka-zakonu/sb/2020/515 | 2026-11-03 | overeno |
@@ -164,7 +166,7 @@ Zkratky zdrojů: A, B, D = části `docs/pravni-dokumenty.md` (návrhy ke kontro
 | Přihlášení Identitou občana se připravuje | co-umime | docs/navrh-platformy/01 U2.1 a 05 (podmínky napojení k ověření) | 2026-11-04 | hypoteza |
 | Přizpůsobení šablony do 5 pracovních dnů | prechod | docs/navrh-platformy/03-sablony-webu.md (návrh, potvrdí zakladatel) | – | neovereno |
 | Doba migrace | prechod | chybí, [DOPLNIT] | – | neovereno |
-| Školení: Základ video kurz, Pokročilý + 1 hodina online, Advance + 2 hodiny na místě | prechod | docs/navrh-platformy/04-admin-editor.md | 2026-11-04 | hypoteza |
+| Školení: Základ příručka redaktora, Pokročilý + 1 hodina online, Advance + 2 hodiny na místě; video kurz se připravuje | prechod, uvod, cenik, prirucky | docs/navrh-platformy/04-admin-editor.md; codecom docs/prodej/postup-zakaznika.md (video kurz zatím neexistuje) | 2026-12-24 | hypoteza |
 | Společná správa více obcí (mikroregion, MAS) se připravuje | pro-koho, ukazky | docs/navrh-platformy/01-navrh-platformy.md O5, fáze B3 | 2026-11-04 | hypoteza |
 | Topení podle rozvrhu školy se připravuje | pro-koho | docs/navrh-platformy/01-navrh-platformy.md O4, fáze B2 | 2026-11-04 | hypoteza |
 | Fotografie z AI mají vždy vodoznak AI, pro čtečky obrazovky text „Ilustrační fotografie vytvořená umělou inteligencí“ | co-umime, ukazky, bezpecnost-a-pravo | docs/rozhodnuti.md 4. 11. 2026 | 2026-11-04 | overeno |

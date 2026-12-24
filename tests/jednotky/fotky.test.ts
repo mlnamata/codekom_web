@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { naHtml, nactiStranku } from '../../src/lib/obsah'
-import { BLOKY, MATICE, UROVNE } from '../../src/lib/urovne'
+import { BLOKY, MATICE, ROLE, UROVNE } from '../../src/lib/urovne'
 
 describe('fotky z AI v textech', () => {
   it('mají vodoznak a poznámku jen pro čtečky', () => {
@@ -28,9 +28,22 @@ describe('Co umíme', () => {
       [/AI navrh|zkracování|pravopis/i, 'Návrhy textu'],
       [/vlastní kód|vlastní CSS|vložený kód/i, 'Vlastní kód'],
       [/webhook/i, 'přes API'],
+      [/podstrán/i, 'Vlastní podstránky'],
+      [/fotogaleri|"Galerie|časová osa|odpočet/i, 'Fotogalerie'],
+      [/opakovan/i, 'Opakované bloky'],
+      [/mega menu/i, 'mega menu'],
+      [/jazykov/i, 'Jazykové verze'],
+      [/z účetnictví/i, 'načtený z účetního programu'],
+      [/participativ/i, 'Participativní rozpočet'],
+      [/závěrečný účet/i, 'závěrečného účtu'],
+      [/před publikací|nepustí na web/i, 'Kontrola přístupnosti celé stránky'],
     ] as const) {
       expect(urovne).not.toMatch(vUrovnich)
       expect(pripravovane).toContain(vPriprave)
     }
+  })
+
+  it('role, které systém nerozlišuje, mají stav', () => {
+    expect(ROLE.filter((r) => !r.stav).map((r) => r.role)).toEqual(['Správce obce', 'Redaktor'])
   })
 })

@@ -18,14 +18,14 @@ const OBLASTI = [...new Set(MATICE.map((r) => r.oblast))]
 export default function Urovne() {
   return (
     <div className="obal">
-      <StrankaHero nadpis="Co chcete na webu sami ovládat" popis="Úroveň určuje, co obec smí na webu změnit. Ani v nejvyšší úrovni nejde rozbít přístupnost ani povinné části webu, editor takovou změnu nepustí do publikace. Na vyšší úroveň přejdete kdykoli a obsah zůstane." />
+      <StrankaHero nadpis="Co chcete na webu sami ovládat" popis="Úroveň určuje, co obec smí na webu změnit. Úřední deska a povinné části webu jsou ve všech úrovních stejné. Na vyšší úroveň přejdete kdykoli a obsah zůstane." />
 
       <section aria-labelledby="tri-urovne" className="mt-12">
         <h2 id="tri-urovne" className="sr-only">
           Přehled tří úrovní editoru
         </h2>
         <KartyUrovni />
-        <p className="mt-4 max-w-[42em]">Skládání stránek, schvalování a vlastní vzhled z úrovní Pokročilý a Advance si dnes vyzkoušíte v ukázce. Kdy je zapneme u vaší obce, napíšeme v nabídce.</p>
+        <p className="mt-4 max-w-[42em]">Úpravu menu, skládání úvodní stránky, podweby, ankety a vlastní barvy si dnes vyzkoušíte v ukázce. Kdy je zapneme u vaší obce, napíšeme v nabídce.</p>
       </section>
 
       {/* Matice funkcí */}
@@ -35,7 +35,7 @@ export default function Urovne() {
           <Srovnani popis="Porovnání funkcí tří úrovní editoru" sloupce={UROVNE.map((u) => u.nazev)} skupiny={OBLASTI.map((o) => ({ nazev: o, radky: MATICE.filter((r) => r.oblast === o) }))} />
         </div>
         <p className="mt-6 max-w-[42em]">
-          Naplánované zveřejnění, obnovení starší verze, návrhy textu od umělé inteligence a vlastní kód zatím hotové nejsou. Najdete je v části{' '}
+          Vlastní podstránky, fotogalerie, jazykové verze, naplánované zveřejnění a další věci, které zatím hotové nejsou, najdete v části{' '}
           <Link href="/co-umime#co-pripravujeme" className="text-akcent-tmavy underline">
             Co připravujeme
           </Link>
@@ -54,7 +54,7 @@ export default function Urovne() {
               <li key={r.role} className="pt-3.5 first:pt-0">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <span className="font-bold text-text">{r.role}</span>
-                  <span className="text-[16px] text-sediva">od úrovně {r.od}</span>
+                  <span className="text-[16px] text-sediva">{r.stav ? `${r.stav}, ` : ''}od úrovně {r.od}</span>
                 </div>
                 <p className="mt-1 text-[17px]">{r.coSmi}</p>
               </li>
@@ -64,7 +64,7 @@ export default function Urovne() {
 
         <section aria-labelledby="bloky-stranek" >
           <h2 id="bloky-stranek" >
-            Bloky do stránek
+            Bloky úvodní stránky
           </h2>
           <ul className="mt-6 space-y-3.5 divide-y divide-linka text-[17px]">
             {BLOKY.map((b) => (

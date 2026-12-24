@@ -36,16 +36,16 @@ const MODULY: { nazev: string; text: string; cena: string; dodatek: string }[] =
 ]
 
 const DUVODY = [
-  { nadpis: 'Méně práce pro starostu a účetní', text: 'Základní úroveň editoru je navržená pro člověka, který má na web jednu až dvě hodiny týdně. Články, akce a dokumenty se píší do pevných míst šablony, rozvržení nejde rozbít. Lhůty hlídá systém.' },
+  { nadpis: 'Méně práce pro starostu a účetní', text: 'Základní úroveň editoru je navržená pro člověka, který má na web jednu až dvě hodiny týdně. Články, akce a dokumenty se píší do pevných míst šablony, rozvržení nejde rozbít. Konec vyvěšení na úřední desce hlídá systém.' },
   { nadpis: 'Úřední deska, na kterou se dá spolehnout', text: 'Dokument, který už na desce visel, nejde smazat. Každá změna se uloží jako nová verze. Po posledním dni vyvěšení dokument přejde do archivu, nebo z webu zmizí, je-li označený „Po sejmutí nezveřejňovat“.' },
-  { nadpis: 'Přístupnost podle zákona a data v EU', text: 'Web stavíme podle WCAG 2.2 AA, zákon o přístupnosti (č. 99/2019 Sb.) vyžaduje úroveň 2.1 AA. Editor nepustí do publikace změnu, která přístupnost rozbije. Data obce zůstávají v Evropské unii.' },
+  { nadpis: 'Přístupnost podle zákona a data v EU', text: 'Web stavíme podle WCAG 2.2 AA, zákon o přístupnosti (č. 99/2019 Sb.) vyžaduje úroveň 2.1 AA. Obrázek bez popisu editor neuloží a barevné varianty šablon mají ověřený kontrast. Data obce zůstávají v Evropské unii.' },
   { nadpis: 'Férové podmínky', text: 'Obec může smlouvu vypovědět kdykoli i bez udání důvodu. Prvních 30 dní je zkušební doba s vrácením celé ceny. Export dat je zdarma. Úřední deska běží i tehdy, když obec přestane platit.' },
 ]
 
 const KROKY = [
   ['Výběr šablony', 'Vyberete jednu z 23 šablon a jednu ze 3 barevných variant. Doporučíme tři podle velikosti a charakteru obce.'],
   ['Přizpůsobení a převod', 'Šablonu upravíme podle znaku, barev a fotek obce. Ze starého webu převedeme stránky a úřední desku s původním dnem vyvěšení.'],
-  ['Školení', 'Podle úrovně editoru video kurz, online hodina nebo dvě hodiny na místě.'],
+  ['Školení', 'Podle úrovně editoru příručka krok za krokem, hodina online nebo dvě hodiny na místě.'],
   ['Spuštění', 'Web zapneme, až ho obec zkontroluje. Doména zůstává na obci a prvních 30 dní je zkušební doba s vrácením celé ceny.'],
 ]
 

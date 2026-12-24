@@ -8,6 +8,7 @@
 
 ## Hotovo
 
+- Úrovně porovnané se systémem (24. 12. 2026): co v kódu platformy `codecom` není, je jen v části „Co připravujeme“, co je jen v ukázce, je tak označené na stránkách úrovní. Hlídá to `tests/jednotky/fotky.test.ts`, přehled pro obchod je v `docs/prirucky/obchodni-prirucka.md`.
 - Nehotové funkce editoru (23. 12. 2026): naplánované zveřejnění, obnovení starší verze, návrhy textu od AI, vlastní kód a API jsou jen v části „Co připravujeme“, hlídá to `tests/jednotky/fotky.test.ts`. Sloučeno s pravidlem `PRIPRAVUJEME`. Úroveň Advance má skutečný snímek skladatele.
 - Hloubkový test, design, chybové stránky a příručky (23. 12. 2026): nálezy a opravy jsou v `docs/audit-2026-12.md`. Nové jsou stránka 404 „konec obce“, oznámení o chybě, skutečné obrazovky produktu na úvodu, u úrovní a v Co umíme, zjednodušená kalkulačka, výběr šablon podle zaměření, příručky na webu (`/prirucky`) i v PDF, obrázek pro sdílení jako cedule. Interní příručky, grafický manuál a leták jsou v `docs/prirucky` (`pnpm manualy`). Zbývá: snímek šablony Altair má v horní liště [TELEFON] a [E-MAIL], oprava patří do codecom.
 

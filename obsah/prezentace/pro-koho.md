@@ -40,6 +40,6 @@ Společnou správu více obcí najednou zatím připravujeme. Šablona [Fomalhau
 
 ## Organizace obce
 
-Škola, školka, knihovna, hasiči nebo sportoviště mohou mít podweb ze stejné šablony, s vlastní barvou a vlastním redaktorem. Redaktor organizace píše jen do svého podwebu. Podweby jsou v úrovni Pokročilý (3 podweby) a Advance (bez omezení).
+Škola, školka, knihovna, hasiči nebo sportoviště mohou mít podweb ze stejné šablony, s vlastní barvou a vlastním redaktorem. Redaktor organizace píše jen do svého podwebu. Podweby jsou v úrovni Pokročilý (3 podweby) a Advance (bez omezení). Dnes si je vyzkoušíte v ukázce.
 
 Topení podle rozvrhu školy a přístupy pro členy spolků do budov připravujeme v modulu Chytré budovy.

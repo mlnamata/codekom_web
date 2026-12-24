@@ -1,5 +1,6 @@
 /**
- * Tři úrovně editoru. Zdroj: docs/navrh-platformy/04-admin-editor.md (stav ke 4. 11. 2026).
+ * Tři úrovně editoru. Zdroj: docs/navrh-platformy/04-admin-editor.md, porovnané s kódem platformy
+ * v repozitáři codecom 24. 12. 2026. Co v něm není, je v obsah/prezentace/co-umime.md v části Co připravujeme.
  * Ceny jsou orientační „od“, viz cenik.ts.
  */
 import { CENY_WEBU, type KlicUrovne } from './cenik'
@@ -17,6 +18,8 @@ export interface Uroven {
   /** Pořadí obrazovky, která úroveň nejlépe vystihuje (snímek na kartě). */
   hlavni: number
   podpora: string
+  /** Co z úrovně jde zatím jen vyzkoušet v ukázce administrace. */
+  vUkazce: string
 }
 
 export const UROVNE: Uroven[] = [
@@ -34,7 +37,7 @@ export const UROVNE: Uroven[] = [
       'Vyvěsíte dokument na úřední desku. Zadáte den sejmutí, záznam o vyvěšení se uloží sám.',
       'Přejmenujete a přeskládáte položky hlavního menu.',
       'Zvolíte znak obce a jednu ze 3 barevných variant šablony.',
-      'Vytvoříte až 30 podstránek ze 3 pevných typů: text, rozcestník, kontakt.',
+      'Vydáte krizové hlášení, ukáže se na webu i v aplikaci.',
     ],
     obrazovky: [
       { nazev: 'Přehled', popis: 'Nové závady, žádosti o rezervaci a dokumenty, kterým do 7 dnů končí vyvěšení.', snimek: '/produkt/navod-prehled.webp' },
@@ -42,25 +45,25 @@ export const UROVNE: Uroven[] = [
       { nazev: 'Úřední deska', popis: 'Název, číslo jednací, den vyvěšení a sejmutí. Před vyvěšením potvrdíte, že v dokumentu nejsou osobní údaje.', snimek: '/produkt/navod-deska.webp' },
     ],
     hlavni: 1,
-    podpora: 'E-mail s odpovědí do 2 pracovních dnů, video kurz.',
+    podpora: 'E-mail s odpovědí do 2 pracovních dnů, příručka redaktora krok za krokem. Video kurz připravujeme.',
+    vUkazce: 'Úpravu menu si dnes vyzkoušíte v ukázce.',
   },
   {
     klic: 'pokrocily',
     nazev: 'Pokročilý',
     princip: 'Skládám stránky',
     popis:
-      'Na stránky přidáváte a přeskládáte bloky z knihovny, upravujete menu, funguje schvalování před zveřejněním a podweby organizací obce.',
+      'Úvodní stránku skládáte z bloků, upravujete menu, funguje schvalování před zveřejněním a podweby organizací obce.',
     proKoho: 'Obec s administrativou, spolky a školou, kde na webu pracuje víc lidí.',
     uzivatele: '10 uživatelů',
     ceny: CENY_WEBU.pokrocily,
     coUdelate: [
       'Vše ze Základu.',
-      'Poskládáte úvodní stránku z bloků: přesunete je, skryjete nebo přidáte z knihovny.',
+      'Poskládáte úvodní stránku z bloků: přesunete je, skryjete nebo přidáte další.',
       'Přidáte do menu nové položky a vnoříte je do dvou úrovní.',
-      'Zapnete schvalování: redaktor napíše, starosta schválí nebo vrátí s komentářem.',
+      'Redaktor napíše, starosta schválí a zveřejní, nebo vrátí s komentářem.',
       'Dáte škole, školce nebo hasičům vlastní podweb s jejich redaktorem (3 podweby).',
       'Nastavíte vlastní hlavní barvu. Editor hned spočítá kontrast a slabou barvu nepustí.',
-      'Použijete opakované bloky, například kontakt na úřad na více stránkách najednou.',
     ],
     obrazovky: [
       { nazev: 'Skladatel úvodní stránky', popis: 'Každý blok posunete nahoru a dolů, skryjete nebo přesunete do jiného sloupce.', snimek: '/produkt/navod-skladatel.webp' },
@@ -69,13 +72,14 @@ export const UROVNE: Uroven[] = [
     ],
     hlavni: 0,
     podpora: 'E-mail a telefon s odpovědí do 1 pracovního dne, 1 hodina školení online.',
+    vUkazce: 'Skládání úvodní stránky, úpravu menu, podweby, ankety a vlastní barvu si dnes vyzkoušíte v ukázce.',
   },
   {
     klic: 'advance',
     nazev: 'Advance',
     princip: 'Upravuji skoro vše',
     popis:
-      'Volné rozvržení sekcí a sloupců, vlastní typy stránek, barvy, písma a tvary. AI asistenta na web připravujeme.',
+      'Úvodní stránku rozvrhnete do sloupců a změníte všechny barvy šablony, písmo a zaoblení. AI asistenta na web připravujeme.',
     proKoho: 'Město nebo obec s člověkem, který má na starosti komunikaci.',
     uzivatele: 'Neomezeně uživatelů',
     ceny: CENY_WEBU.advance,
@@ -84,7 +88,7 @@ export const UROVNE: Uroven[] = [
       'Rozvrhnete části úvodní stránky do 1 až 3 sloupců a vidíte, jak se poskládají.',
       'Upravíte všech 12 barev šablony, písmo a zaoblení. Kontrast se počítá živě.',
       'Připravujeme: AI asistent, který občanům odpoví z dokumentů obce a cituje je.',
-      'Nastavíte vlastní role a oprávnění po sekcích webu. Vícestupňové schvalování připravujeme.',
+      'Připravujeme: vlastní role po sekcích webu a vícestupňové schvalování.',
       'Dáte podweb každé organizaci obce, bez omezení počtu.',
     ],
     obrazovky: [
@@ -94,6 +98,7 @@ export const UROVNE: Uroven[] = [
     ],
     hlavni: 0,
     podpora: 'Vlastní kontakt s odpovědí do 4 hodin, 2 hodiny školení na místě.',
+    vUkazce: 'Rozvržení do sloupců, barvy, písmo a podweby si dnes vyzkoušíte v ukázce.',
   },
 ]
 
@@ -107,62 +112,55 @@ export interface RadekMatice {
 
 /**
  * Matice funkcí z návrhu editoru. Každá vyšší úroveň obsahuje vše z nižší.
- * Co neběží, má hodnotu „připravujeme“. Naplánované zveřejnění, obnovení verzí, návrhy textu od AI, vlastní kód (zakladatel
- * 23. 12. 2026) a API tu nejsou vůbec, jsou v obsah/prezentace/co-umime.md v části Co připravujeme.
+ * Co neběží, má hodnotu „připravujeme“, nebo tu není vůbec a je v obsah/prezentace/co-umime.md v části Co připravujeme.
+ * Hlídá to tests/jednotky/fotky.test.ts.
  */
 export const MATICE: RadekMatice[] = [
-  { oblast: 'Obsah', funkce: 'Články, akce, dokumenty, fotogalerie, zpravodaj', hodnoty: [true, true, true] },
-  { oblast: 'Obsah', funkce: 'Opakovaně použitelné bloky', hodnoty: [false, true, true] },
-  { oblast: 'Stránky', funkce: 'Nové podstránky', hodnoty: ['do 30', 'neomezeně', 'neomezeně'] },
-  { oblast: 'Stránky', funkce: 'Rozvržení stránky', hodnoty: ['3 pevné typy', 'bloky z knihovny pod sebou', 'volné sekce, 1–3 sloupce'] },
-  { oblast: 'Stránky', funkce: 'Úprava hlavního menu', hodnoty: ['přejmenovat a přeskládat', 'přidat a vnořit, 2 úrovně', 'mega menu, 3 úrovně'] },
-  { oblast: 'Stránky', funkce: 'Úvodní stránka', hodnoty: ['obsah do pevných bloků', 'přeskládat, skrýt a přidat bloky', 'volně'] },
-  { oblast: 'Vzhled', funkce: 'Znak, barvy a fotky', hodnoty: ['znak a 1 ze 3 palet', 'vlastní hlavní barva', 'všech 12 barev'] },
-  { oblast: 'Vzhled', funkce: 'Změna šablony', hodnoty: ['jednou ročně zdarma', 'kdykoli', 'kdykoli a vlastní varianta'] },
+  { oblast: 'Obsah', funkce: 'Články, akce a dokumenty', hodnoty: [true, true, true] },
+  { oblast: 'Stránky', funkce: 'Úvodní stránka', hodnoty: ['obsah v pevných blocích', 'bloky přeskládáte, skryjete a přidáte', 'navíc 1 až 3 sloupce'] },
+  { oblast: 'Stránky', funkce: 'Úprava hlavního menu', hodnoty: ['přejmenovat a přeskládat', 'přidat a vnořit, 2 úrovně', 'přidat a vnořit, 3 úrovně'] },
+  { oblast: 'Vzhled', funkce: 'Znak, barvy a písmo', hodnoty: ['znak a 1 ze 3 palet', 'vlastní hlavní barva', 'všech 12 barev, písmo a zaoblení'] },
+  { oblast: 'Vzhled', funkce: 'Změna šablony', hodnoty: ['jednou ročně zdarma', 'kdykoli', 'kdykoli'] },
   { oblast: 'Povinné', funkce: 'Úřední deska s archivem a záznamem o vyvěšení', hodnoty: [true, true, true] },
+  { oblast: 'Povinné', funkce: 'Sejmutí z desky po posledním dni vyvěšení', hodnoty: ['samo', 'samo', 'samo'] },
   { oblast: 'Povinné', funkce: 'Povinné informace, prohlášení o přístupnosti, GDPR', hodnoty: [true, true, true] },
-  { oblast: 'Povinné', funkce: 'Kontrola přístupnosti před publikací', hodnoty: ['blokuje', 'blokuje', 'blokuje'] },
-  { oblast: 'Povinné', funkce: 'Hlídání lhůt (rozpočet, závěrečný účet, sejmutí z desky)', hodnoty: [true, true, true] },
+  { oblast: 'Povinné', funkce: 'Popis u každého obrázku', hodnoty: ['povinný', 'povinný', 'povinný'] },
   { oblast: 'Uživatelé', funkce: 'Počet uživatelů', hodnoty: ['3', '10', 'neomezeně'] },
-  { oblast: 'Uživatelé', funkce: 'Role', hodnoty: ['správce, redaktor', 'a schvalovatel, deska, redaktor organizace', 'a vlastní role po sekcích'] },
+  { oblast: 'Uživatelé', funkce: 'Role', hodnoty: ['správce, redaktor', 'a redaktor organizace, další připravujeme', 'vlastní role připravujeme'] },
   { oblast: 'Uživatelé', funkce: 'Schvalování před zveřejněním', hodnoty: [false, true, 'ano, vícestupňové připravujeme'] },
   { oblast: 'Uživatelé', funkce: 'Dvoufázové přihlášení', hodnoty: ['povinné pro správce', 'povinné pro správce', 'povinné pro správce, účet Microsoft nebo Google připravujeme'] },
   { oblast: 'Organizace', funkce: 'Podweby (škola, MŠ, knihovna, hasiči)', hodnoty: [false, '3', 'neomezeně'] },
   { oblast: 'Komunikace', funkce: 'Články a krizová hlášení v aplikaci', hodnoty: [true, true, true] },
   { oblast: 'Komunikace', funkce: 'Upozornění na telefon a e-mailem', hodnoty: ['připravujeme', 'připravujeme', 'připravujeme'] },
   { oblast: 'Komunikace', funkce: 'SMS', hodnoty: ['připravujeme', 'připravujeme', 'připravujeme, s cílením podle části obce'] },
-  { oblast: 'Komunikace', funkce: 'Ankety a participativní rozpočet', hodnoty: [false, 'ankety', 'obojí'] },
-  { oblast: 'Jazyky', funkce: 'Jazykové verze', hodnoty: [false, '1 jazyk', 'neomezeně'] },
-  { oblast: 'Data', funkce: 'Rozpočet z účetnictví', hodnoty: [false, true, true] },
+  { oblast: 'Komunikace', funkce: 'Ankety', hodnoty: [false, true, true] },
   { oblast: 'AI', funkce: 'AI asistent na webu', hodnoty: [false, false, 'připravujeme'] },
   { oblast: 'Podpora', funkce: 'Kanály a odezva', hodnoty: ['e-mail, 2 pracovní dny', 'a telefon, 1 den', 'vlastní kontakt, 4 hodiny'] },
-  { oblast: 'Podpora', funkce: 'Školení', hodnoty: ['video kurz', '1 hodina online', '2 hodiny na místě'] },
+  { oblast: 'Podpora', funkce: 'Školení', hodnoty: ['příručka, video kurz připravujeme', 'a 1 hodina online', 'a 2 hodiny na místě'] },
 ]
 
-export const ROLE: { role: string; coSmi: string; od: string }[] = [
-  { role: 'Správce obce', coSmi: 'vše včetně uživatelů, vzhledu a nastavení', od: 'Základ' },
+/** `stav` má role, kterou systém ještě nerozlišuje. */
+export const ROLE: { role: string; coSmi: string; od: string; stav?: 'připravujeme' | 'zatím v ukázce' }[] = [
+  { role: 'Správce obce', coSmi: 'vše včetně uživatelů, vzhledu a nastavení; schvaluje příspěvky', od: 'Základ' },
   { role: 'Redaktor', coSmi: 'psát a upravovat obsah; v Základu i zveřejnit', od: 'Základ' },
-  { role: 'Schvalovatel', coSmi: 'schválit, vrátit s komentářem, zveřejnit', od: 'Pokročilý' },
-  { role: 'Úřední deska', coSmi: 'vyvěšovat a snímat dokumenty (v Základu to dělá správce)', od: 'Pokročilý' },
-  { role: 'Redaktor organizace', coSmi: 'jen obsah svého podwebu (škola, hasiči)', od: 'Pokročilý' },
-  { role: 'Vlastní role', coSmi: 'libovolná kombinace oprávnění po sekcích', od: 'Advance' },
+  { role: 'Redaktor organizace', coSmi: 'jen obsah svého podwebu (škola, hasiči)', od: 'Pokročilý', stav: 'zatím v ukázce' },
+  { role: 'Schvalovatel', coSmi: 'schválit, vrátit s komentářem, zveřejnit', od: 'Pokročilý', stav: 'připravujeme' },
+  { role: 'Úřední deska', coSmi: 'jen vyvěšovat a snímat dokumenty', od: 'Pokročilý', stav: 'připravujeme' },
+  { role: 'Vlastní role', coSmi: 'libovolná kombinace oprávnění po sekcích', od: 'Advance', stav: 'připravujeme' },
 ]
 
+/** Bloky úvodní stránky ze skladatele v ukázce. Bloky k doplňkům, které neběží (čidla, půjčovna, AED), tu nejsou. */
 export const BLOKY: { nazev: string; k: string; od: string }[] = [
-  { nazev: 'Text s nadpisy a odkazy', k: 'základ každé stránky', od: 'Základ' },
-  { nazev: 'Obrázek s popiskem', k: 'fotka s povinným alt textem', od: 'Základ' },
-  { nazev: 'Galerie', k: 'alba z akcí', od: 'Základ' },
-  { nazev: 'Seznam dokumentů', k: 'PDF a DOCX s velikostí a datem', od: 'Základ' },
-  { nazev: 'Kontaktní karta', k: 'osoba nebo odbor, telefon, e-mail, hodiny', od: 'Základ' },
-  { nazev: 'Upozornění', k: 'rámeček info, varování, důležité', od: 'Základ' },
-  { nazev: 'Tabulka', k: 'jednoduchá tabulka se záhlavím', od: 'Základ' },
-  { nazev: 'Otázky a odpovědi', k: 'rozbalovací seznam', od: 'Pokročilý' },
-  { nazev: 'Tlačítko s výzvou', k: 'Objednat se, Zaplatit, Podat žádost', od: 'Pokročilý' },
-  { nazev: 'Mapa s body', k: 'místo nebo trasa z mapových vrstev obce', od: 'Pokročilý' },
-  { nazev: 'Formulář', k: 'přihláška, podnět, s ochranou proti spamu', od: 'Pokročilý' },
-  { nazev: 'Časová osa', k: 'historie obce, postup stavby', od: 'Pokročilý' },
-  { nazev: 'Odpočet', k: 'do akce nebo uzávěrky', od: 'Pokročilý' },
-  { nazev: 'Sloupce a sekce s pozadím', k: 'obsah ve 2 nebo 3 sloupcích', od: 'Advance' },
+  { nazev: 'Fotka obce a uvítání', k: 'nahoře přes celou šířku', od: 'Základ' },
+  { nazev: 'Úřední deska', k: 'dokumenty, které právě visí', od: 'Základ' },
+  { nazev: 'Aktuality', k: 'nejnovější články', od: 'Základ' },
+  { nazev: 'Hlášení rozhlasu', k: 'text posledních hlášení', od: 'Základ' },
+  { nazev: 'Co nejčastěji vyřizujete', k: 'odkazy na služby úřadu', od: 'Základ' },
+  { nazev: 'Úřední hodiny a kontakt', k: 'kdy je otevřeno a kam zavolat', od: 'Základ' },
+  { nazev: 'Kalendář akcí', k: 'co se v obci chystá', od: 'Základ' },
+  { nazev: 'Mapa obce', k: 'přidáte ji ve skladateli', od: 'Pokročilý' },
+  { nazev: 'Na co se lidé ptají', k: 'otázky a odpovědi', od: 'Pokročilý' },
+  { nazev: 'Vlastní text ve sloupcích', k: 'obsah v 1 až 3 sloupcích', od: 'Advance' },
 ]
 
 export const najdiUroven = (klic: string) => UROVNE.find((u) => u.klic === klic)

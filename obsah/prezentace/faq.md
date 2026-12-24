@@ -42,7 +42,7 @@ V Evropské unii: databáze ve Frankfurtu. AI asistent, kterého připravujeme, 
 
 ### Splní web zákon o přístupnosti?
 
-Zákon č. 99/2019 Sb. vyžaduje úroveň WCAG 2.1 AA, my weby stavíme podle WCAG 2.2 AA. Editor nepustí do publikace změnu, která přístupnost rozbije. Přístupné ale musí být i dokumenty, které obec vkládá, za ty odpovídá obec.
+Zákon č. 99/2019 Sb. vyžaduje úroveň WCAG 2.1 AA, my weby stavíme podle WCAG 2.2 AA. Obrázek bez popisu editor neuloží a barevné varianty šablon mají ověřený kontrast. Přístupné ale musí být i dokumenty, které obec vkládá, za ty odpovídá obec.
 
 ### Co když na úřední desce uděláme chybu?
 
@@ -58,7 +58,7 @@ Ne. Asistenta zatím připravujeme. Vždy řekne, že je umělá inteligence, od
 
 ### Kolik času nám web zabere?
 
-Úroveň Základ je navržená pro člověka, který má na web jednu až dvě hodiny týdně. Články, akce a dokumenty se píší do pevných míst šablony a lhůty na desce hlídá systém.
+Úroveň Základ je navržená pro člověka, který má na web jednu až dvě hodiny týdně. Články, akce a dokumenty se píší do pevných míst šablony a konec vyvěšení na desce hlídá systém.
 
 ### Co když přestaneme platit?
 

@@ -16,7 +16,7 @@ Obec nedělá nic technického. Vybere šablonu, pošle znak, fotky a kontakty a
 4. **Převod úřední desky.** Dokumenty, které na desce visí, převedeme s původním dnem vyvěšení a sejmutí, aby evidence vyvěšení nezanikla. Jak přesně, domluvíme podle toho, co umí vyexportovat dosavadní systém. Záznamy ze starého systému si obec uchová podle svého spisového a skartačního plánu.
 5. **Přesměrování starých adres.** Staré odkazy na stránky a dokumenty přesměrujeme na nové, aby fungovaly z vyhledávačů i z tištěných materiálů.
 6. **Doména.** Doména obce zůstává vždy registrovaná na obec. Nastavíme ji na nový web, e-maily obce zůstanou, kde jsou.
-7. **Školení.** Podle úrovně editoru: Základ má video kurz, Pokročilý navíc 1 hodinu online, Advance navíc 2 hodiny na místě.
+7. **Školení.** Podle úrovně editoru: Základ má příručku redaktora krok za krokem, Pokročilý navíc 1 hodinu online, Advance navíc 2 hodiny na místě. Video kurz připravujeme.
 8. **Spuštění.** Web zapneme, až ho obec zkontroluje.
 
 ## Co obec dodá
