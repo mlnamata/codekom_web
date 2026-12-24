@@ -84,7 +84,7 @@ export default async function DetailUrovne({ params }: { params: Promise<{ urove
             <li key={t}>{t}</li>
           ))}
         </ul>
-        <p className="mt-6 max-w-[46em]">{u.vUkazce} Kdy to zapneme u vaší obce, napíšeme v nabídce.</p>
+        {u.vUkazce && <p className="mt-6 max-w-[46em]">{u.vUkazce} Kdy to zapneme u vaší obce, napíšeme v nabídce.</p>}
       </section>
 
       <section aria-labelledby="obrazovky-admin" className="mt-20">

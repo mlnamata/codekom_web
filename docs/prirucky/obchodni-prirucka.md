@@ -89,7 +89,7 @@ Tyhle věci web uvádí jako připravované nebo neověřené. Do nabídky patř
 - Společná správa více obcí pro mikroregion nebo MAS
 - Přihlášení Identitou občana
 - Naplánované zveřejnění, obnovení starší verze stránky, návrhy textu od umělé inteligence a vlastní kód
-- Vlastní podstránky, fotogalerii, opakované bloky, mega menu a jazykové verze
+- Fotogalerii, opakované bloky a jazykové verze
 - Rozpočet z účetnictví, hlídání termínů rozpočtu a závěrečného účtu, participativní rozpočet
 - Kontrolu přístupnosti celé stránky. Editor hlídá popis obrázků a kontrast barev, nic víc
 - Role schvalovatel a úřední deska, vlastní role a video kurz
@@ -107,8 +107,9 @@ Porovnáno s kódem platformy 24. 12. 2026.
 | --- | --- | --- |
 | Články, akce, úřední deska se záznamem o vyvěšení, krizová hlášení, závady, rezervace, poplatky | Naprogramované v systému | Ukažte v ukázce. Skutečná administrace vypadá jinak, před předvedením si ji projděte. |
 | Schvalování příspěvků správcem, druhý krok přihlášení | Naprogramované v systému | Redaktor napíše, správce zveřejní, nebo vrátí s komentářem. |
-| Úprava menu, skládání úvodní stránky, podweby, ankety, vlastní barvy a písmo | Jen v ukázce | Zapneme je podle nabídky. Termín napište, jen když ho potvrdí vývoj. |
-| Podstránky, fotogalerie, jazykové verze, rozpočet z účetnictví, participativní rozpočet | Není | Připravujeme, do ceny nepočítejte. |
+| Vlastní podstránky a hlavní menu | Naprogramované v systému | Základ má 30 podstránek a menu přejmenuje a přeskládá, Pokročilý do něj přidává a vnořuje, Advance má tři úrovně. V ukázce je menu po uložení hned na webu. |
+| Skládání úvodní stránky, podweby, ankety, vlastní barvy a písmo | Jen v ukázce | Zapneme je podle nabídky. Termín napište, jen když ho potvrdí vývoj. |
+| Fotogalerie, jazykové verze, rozpočet z účetnictví, participativní rozpočet | Není | Připravujeme, do ceny nepočítejte. |
 
 Než podepíšete první smlouvu, ověřte s vývojem, že systém běží na skutečné doméně. Ke 24. 12. 2026 je veřejně nasazená jen ukázka.
 

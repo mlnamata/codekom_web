@@ -25,7 +25,7 @@ export default function Urovne() {
           Přehled tří úrovní editoru
         </h2>
         <KartyUrovni />
-        <p className="mt-4 max-w-[42em]">Úpravu menu, skládání úvodní stránky, podweby, ankety a vlastní barvy si dnes vyzkoušíte v ukázce. Kdy je zapneme u vaší obce, napíšeme v nabídce.</p>
+        <p className="mt-4 max-w-[42em]">Skládání úvodní stránky, podweby, ankety a vlastní barvy si dnes vyzkoušíte v ukázce. Kdy je zapneme u vaší obce, napíšeme v nabídce.</p>
       </section>
 
       {/* Matice funkcí */}
@@ -35,7 +35,7 @@ export default function Urovne() {
           <Srovnani popis="Porovnání funkcí tří úrovní editoru" sloupce={UROVNE.map((u) => u.nazev)} skupiny={OBLASTI.map((o) => ({ nazev: o, radky: MATICE.filter((r) => r.oblast === o) }))} />
         </div>
         <p className="mt-6 max-w-[42em]">
-          Vlastní podstránky, fotogalerie, jazykové verze, naplánované zveřejnění a další věci, které zatím hotové nejsou, najdete v části{' '}
+          Fotogalerie, jazykové verze, naplánované zveřejnění a další věci, které zatím hotové nejsou, najdete v části{' '}
           <Link href="/co-umime#co-pripravujeme" className="text-akcent-tmavy underline">
             Co připravujeme
           </Link>

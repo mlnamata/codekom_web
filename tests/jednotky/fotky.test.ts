@@ -28,10 +28,8 @@ describe('Co umíme', () => {
       [/AI navrh|zkracování|pravopis/i, 'Návrhy textu'],
       [/vlastní kód|vlastní CSS|vložený kód/i, 'Vlastní kód'],
       [/webhook/i, 'přes API'],
-      [/podstrán/i, 'Vlastní podstránky'],
       [/fotogaleri|"Galerie|časová osa|odpočet/i, 'Fotogalerie'],
       [/opakovan/i, 'Opakované bloky'],
-      [/mega menu/i, 'mega menu'],
       [/jazykov/i, 'Jazykové verze'],
       [/z účetnictví/i, 'načtený z účetního programu'],
       [/participativ/i, 'Participativní rozpočet'],
@@ -41,6 +39,13 @@ describe('Co umíme', () => {
       expect(urovne).not.toMatch(vUrovnich)
       expect(pripravovane).toContain(vPriprave)
     }
+  })
+
+  it('hotové podstránky a menu nejsou mezi připravovanými', () => {
+    const [hotove = '', pripravovane = ''] = nactiStranku('co-umime').telo.split('## Co připravujeme')
+    expect(hotove).toContain('Vlastní podstránky')
+    expect(pripravovane).not.toMatch(/podstrán|menu/i)
+    expect(MATICE.find((r) => r.funkce.startsWith('Vlastní podstránky'))?.hodnoty[0]).toBe('do 30')
   })
 
   it('role, které systém nerozlišuje, mají stav', () => {

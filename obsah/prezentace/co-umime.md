@@ -15,6 +15,8 @@ CodeKom je jeden systém pro web obce, úřední desku, aplikaci pro občany, sl
 Pro starostu, účetní a každého, kdo web obce spravuje.
 
 - Web podle jedné z 23 šablon, každá ve 3 barevných variantách. Obsah píšete do pevných míst šablony, rozvržení nejde rozbít.
+- Vlastní podstránky, třeba o spolcích, škole nebo historii obce. Vyberete, jestli má být na stránce text, rozcestník nebo kontakty, a kam na webu patří. Odkaz se tam přidá sám.
+- Hlavní menu, ve kterém položky přejmenujete a přeskládáte. Od úrovně Pokročilý do něj přidáte i vlastní podstránky.
 - Povinně zveřejňované informace ve struktuře podle vyhlášky č. 515/2020 Sb.
 - Elektronická úřední deska s evidencí vyvěšení a sejmutí. Dokument, který už na desce visel, nejde smazat a každá změna se uloží jako nová verze.
 - Po posledním dni vyvěšení dokument přejde do archivu, nebo z webu zmizí, je-li označený „Po sejmutí nezveřejňovat“. To je výchozí volba.
@@ -98,9 +100,8 @@ Kromě Chytrých budov a AI asistenta chystáme i tyhle věci, hotové zatím ne
 - Obnovení starší verze stránky.
 - Návrhy textu od umělé inteligence: zkrácení článku, verze v prostém jazyce, popis obrázku a oprava pravopisu.
 - Vlastní kód na stránce, oddělený tak, aby nerozbil zbytek webu.
-- Vlastní podstránky ze tří typů: text, rozcestník a kontakt.
 - Fotogalerie z akcí a další bloky, například formulář, tabulka, časová osa nebo odpočet.
-- Opakované bloky, třeba kontakt na úřad na více stránkách najednou, a široké menu se sloupci (mega menu).
+- Opakované bloky, třeba kontakt na úřad na více stránkách najednou.
 - Jazykové verze webu.
 - Kontrola přístupnosti celé stránky před zveřejněním. Dnes editor hlídá popis obrázků a kontrast barev.
 - Role schvalovatel a úřední deska, vlastní role po sekcích webu a vícestupňové schvalování.

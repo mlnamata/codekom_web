@@ -19,7 +19,7 @@ export interface Uroven {
   hlavni: number
   podpora: string
   /** Co z úrovně jde zatím jen vyzkoušet v ukázce administrace. */
-  vUkazce: string
+  vUkazce?: string
 }
 
 export const UROVNE: Uroven[] = [
@@ -28,13 +28,14 @@ export const UROVNE: Uroven[] = [
     nazev: 'Základ',
     princip: 'Píšu obsah',
     popis:
-      'Články, akce, úřední deska a dokumenty jdou do pevných míst šablony. Rozvržení se nemění, takže web nejde rozbít.',
+      'Články, akce, dokumenty a vlastní podstránky jdou do pevných míst šablony. Rozvržení se nemění, takže web nejde rozbít.',
     proKoho: 'Starosta nebo účetní, který má na web jednu až dvě hodiny týdně.',
     uzivatele: '3 uživatelé',
     ceny: CENY_WEBU.zaklad,
     coUdelate: [
       'Napíšete zprávu a hned je na webu i v aplikaci.',
       'Vyvěsíte dokument na úřední desku. Zadáte den sejmutí, záznam o vyvěšení se uloží sám.',
+      'Založíte až 30 vlastních podstránek: text, rozcestník nebo kontakty.',
       'Přejmenujete a přeskládáte položky hlavního menu.',
       'Zvolíte znak obce a jednu ze 3 barevných variant šablony.',
       'Vydáte krizové hlášení, ukáže se na webu i v aplikaci.',
@@ -46,21 +47,20 @@ export const UROVNE: Uroven[] = [
     ],
     hlavni: 1,
     podpora: 'E-mail s odpovědí do 2 pracovních dnů, příručka redaktora krok za krokem. Video kurz připravujeme.',
-    vUkazce: 'Úpravu menu si dnes vyzkoušíte v ukázce.',
   },
   {
     klic: 'pokrocily',
     nazev: 'Pokročilý',
     princip: 'Skládám stránky',
     popis:
-      'Úvodní stránku skládáte z bloků, upravujete menu, funguje schvalování před zveřejněním a podweby organizací obce.',
+      'Úvodní stránku skládáte z bloků, do menu přidáváte vlastní položky, funguje schvalování před zveřejněním a podweby organizací obce.',
     proKoho: 'Obec s administrativou, spolky a školou, kde na webu pracuje víc lidí.',
     uzivatele: '10 uživatelů',
     ceny: CENY_WEBU.pokrocily,
     coUdelate: [
       'Vše ze Základu.',
       'Poskládáte úvodní stránku z bloků: přesunete je, skryjete nebo přidáte další.',
-      'Přidáte do menu nové položky a vnoříte je do dvou úrovní.',
+      'Založíte podstránek, kolik chcete. Do menu přidáte nové položky a vnoříte je do dvou úrovní.',
       'Redaktor napíše, starosta schválí a zveřejní, nebo vrátí s komentářem.',
       'Dáte škole, školce nebo hasičům vlastní podweb s jejich redaktorem (3 podweby).',
       'Nastavíte vlastní hlavní barvu. Editor hned spočítá kontrast a slabou barvu nepustí.',
@@ -68,11 +68,11 @@ export const UROVNE: Uroven[] = [
     obrazovky: [
       { nazev: 'Skladatel úvodní stránky', popis: 'Každý blok posunete nahoru a dolů, skryjete nebo přesunete do jiného sloupce.', snimek: '/produkt/navod-skladatel.webp' },
       { nazev: 'Ke schválení', popis: 'Fronta příspěvků, které čekají na schválení, s možností vrátit s komentářem.', snimek: '/produkt/navod-schvalovani.webp' },
-      { nazev: 'Stránky a menu', popis: 'Název, pořadí a vnoření položek hlavního menu.', snimek: '/produkt/navod-menu-pokrocily.webp' },
+      { nazev: 'Stránky a menu', popis: 'Název, cíl, pořadí a vnoření položek hlavního menu. Pod ním zakládáte vlastní podstránky.', snimek: '/produkt/navod-menu-pokrocily.webp' },
     ],
     hlavni: 0,
     podpora: 'E-mail a telefon s odpovědí do 1 pracovního dne, 1 hodina školení online.',
-    vUkazce: 'Skládání úvodní stránky, úpravu menu, podweby, ankety a vlastní barvu si dnes vyzkoušíte v ukázce.',
+    vUkazce: 'Skládání úvodní stránky, podweby, ankety a vlastní barvu si dnes vyzkoušíte v ukázce.',
   },
   {
     klic: 'advance',
@@ -118,7 +118,8 @@ export interface RadekMatice {
 export const MATICE: RadekMatice[] = [
   { oblast: 'Obsah', funkce: 'Články, akce a dokumenty', hodnoty: [true, true, true] },
   { oblast: 'Stránky', funkce: 'Úvodní stránka', hodnoty: ['obsah v pevných blocích', 'bloky přeskládáte, skryjete a přidáte', 'navíc 1 až 3 sloupce'] },
-  { oblast: 'Stránky', funkce: 'Úprava hlavního menu', hodnoty: ['přejmenovat a přeskládat', 'přidat a vnořit, 2 úrovně', 'přidat a vnořit, 3 úrovně'] },
+  { oblast: 'Stránky', funkce: 'Vlastní podstránky (text, rozcestník, kontakt)', hodnoty: ['do 30', 'neomezeně', 'neomezeně'] },
+  { oblast: 'Stránky', funkce: 'Úprava hlavního menu', hodnoty: ['přejmenovat a přeskládat', 'přidat a vnořit, 2 úrovně', 'navíc 3 úrovně v panelu se sloupci'] },
   { oblast: 'Vzhled', funkce: 'Znak, barvy a písmo', hodnoty: ['znak a 1 ze 3 palet', 'vlastní hlavní barva', 'všech 12 barev, písmo a zaoblení'] },
   { oblast: 'Vzhled', funkce: 'Změna šablony', hodnoty: ['jednou ročně zdarma', 'kdykoli', 'kdykoli'] },
   { oblast: 'Povinné', funkce: 'Úřední deska s archivem a záznamem o vyvěšení', hodnoty: [true, true, true] },

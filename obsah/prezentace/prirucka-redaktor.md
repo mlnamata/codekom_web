@@ -117,11 +117,27 @@ Platí pro: obce s modulem Digitální úřad.
 
 Platí pro: všechny úrovně. Přidávat a vnořovat položky jde od úrovně Pokročilý.
 
-![Seznam položek menu s tlačítky Nahoru a Dolů.](/produkt/navod-menu.webp)
+![Položky hlavního menu s názvem, stránkou, na kterou vedou, a tlačítky Nahoru a Dolů.](/produkt/navod-menu.webp)
 
 1. V menu zvolte „Stránky a menu“.
 2. Název položky přepište přímo v poli. Používejte slova, která hledají občané: „Odpady“ místo „Odpadové hospodářství“.
 3. Pořadí změníte tlačítky „Nahoru“ a „Dolů“. Nahoru patří to, co lidé hledají nejčastěji.
+4. Od úrovně Pokročilý přidáte tlačítkem „Přidat položku“ odkaz na podstránku nebo jinou část webu. Tlačítko „Vnořit“ ho zařadí pod položku nad ním.
+5. Zvolte „Uložit menu“. Na webu je změna hned.
+
+## Založit podstránku
+
+Platí pro: všechny úrovně. V Základu jich může být nejvýš 30, výš je počet neomezený.
+
+![Formulář podstránky s názvem, typem, umístěním na webu, úvodem a textem.](/produkt/navod-podstranka.webp)
+
+1. V menu zvolte „Stránky a menu“ a dole najděte „Přidat podstránku“.
+2. Vyplňte název. Adresa stránky se z něj vytvoří sama.
+3. Vyberte typ. Text je běžná stránka, rozcestník má seznam odkazů a kontakt seznam lidí nebo míst.
+4. V poli „Kde na webu bude“ vyberte část webu. Odkaz na podstránku se tam přidá sám.
+5. Napište úvod a obsah a zvolte „Zveřejnit stránku“.
+
+Podstránku, na kterou vede menu nebo která má pod sebou další stránky, systém smazat nenechá. Nejdřív ji odeberte z menu a smažte stránky pod ní.
 
 ## Pozvat dalšího člověka
 
